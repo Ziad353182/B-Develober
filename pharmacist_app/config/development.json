@@ -1,0 +1,7 @@
+{
+  "ENVIRONMENT": "development",
+  "API_BASE_URL": "https://dev.api.example.com/api/v1",
+  "CONNECT_TIMEOUT_MS": 30000,
+  "RECEIVE_TIMEOUT_MS": 30000,
+  "ENABLE_VERBOSE_LOGGING": true
+}

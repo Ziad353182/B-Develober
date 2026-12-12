@@ -1,0 +1,7 @@
+{
+  "ENVIRONMENT": "production",
+  "API_BASE_URL": "https://api.example.com/api/v1",
+  "CONNECT_TIMEOUT_MS": 20000,
+  "RECEIVE_TIMEOUT_MS": 20000,
+  "ENABLE_VERBOSE_LOGGING": false
+}

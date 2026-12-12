@@ -1,0 +1,39 @@
+{
+  "@@locale": "en",
+  "appTitle": "Patient",
+  "@appTitle": {
+    "description": "Application name shown in the task switcher and on screen"
+  },
+  "errorNetwork": "No internet connection. Check your network and try again.",
+  "@errorNetwork": {
+    "description": "Shown when the device cannot reach the server"
+  },
+  "errorTimeout": "The connection is taking too long. Please try again.",
+  "@errorTimeout": {
+    "description": "Shown when a request exceeds the configured timeout"
+  },
+  "errorServer": "Something went wrong on our side. Please try again later.",
+  "@errorServer": {
+    "description": "Shown when the backend answers with an error status"
+  },
+  "errorUnauthorized": "Your session has ended. Please sign in again.",
+  "@errorUnauthorized": {
+    "description": "Shown when the session expired or was revoked"
+  },
+  "errorForbidden": "You do not have permission to do this.",
+  "@errorForbidden": {
+    "description": "Shown when the account lacks the required permission"
+  },
+  "errorValidation": "Please check the information you entered.",
+  "@errorValidation": {
+    "description": "Shown when the backend rejects submitted fields"
+  },
+  "errorUnexpected": "An unexpected error occurred.",
+  "@errorUnexpected": {
+    "description": "Fallback error message"
+  },
+  "actionRetry": "Try again",
+  "@actionRetry": {
+    "description": "Label of the button that repeats a failed operation"
+  }
+}
