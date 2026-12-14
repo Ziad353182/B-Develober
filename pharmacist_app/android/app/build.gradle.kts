@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.bdeveloper.pharmacist_app"
-    compileSdk = flutter.compileSdkVersion
+    // 37, not the Flutter default: permission_handler_android compiles
+    // against 37 and the build refuses a lower compileSdk than its plugins.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
