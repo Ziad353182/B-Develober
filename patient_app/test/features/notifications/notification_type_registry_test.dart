@@ -72,14 +72,15 @@ void main() {
     test('routes known types to the current home route', () {
       for (final type in NotificationTypeRegistry.knownTypes) {
         expect(
-          NotificationTypeRegistry.routeFor(
-            type: type,
-            relatedId: 'order-001',
-          ),
+          NotificationTypeRegistry.routeFor(type: type, relatedId: 'order-001'),
           '/',
           reason: type,
         );
-        expect(NotificationTypeRegistry.routeFor(type: type), '/', reason: type);
+        expect(
+          NotificationTypeRegistry.routeFor(type: type),
+          '/',
+          reason: type,
+        );
       }
     });
 

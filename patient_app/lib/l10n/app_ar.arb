@@ -8,5 +8,20 @@
   "errorForbidden": "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
   "errorValidation": "يرجى مراجعة البيانات المُدخلة.",
   "errorUnexpected": "حدث خطأ غير متوقع.",
-  "actionRetry": "إعادة المحاولة"
+  "actionRetry": "إعادة المحاولة",
+  "notificationsTitle": "الإشعارات",
+  "notificationsEmptyTitle": "لا توجد إشعارات بعد",
+  "notificationsEmptyMessage": "أول ما يوصلك تحديث عن طلباتك، هتلاقيه هنا.",
+  "notificationsUnreadLabel": "لديك {count} إشعارات غير مقروءة",
+  "@notificationsUnreadLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsPermissionTitle": "إشعارات التطبيق",
+  "notificationsPermissionMessage": "فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.",
+  "notificationsPermissionAction": "تفعيل الإشعارات",
+  "permissionOpenSettings": "فتح الإعدادات"
 }
