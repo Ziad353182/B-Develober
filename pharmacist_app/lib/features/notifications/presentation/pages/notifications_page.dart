@@ -209,9 +209,9 @@ class _UnreadBadge extends StatelessWidget {
           color: AppColors.actionSecondary,
           borderRadius: AppRadius.allFull,
         ),
-        alignment: Alignment.center,
         child: Text(
           count > 99 ? '99+' : '$count',
+          textAlign: TextAlign.center,
           style: AppTypography.captionSmallSemiBold.copyWith(
             color: AppColors.textOnDark,
           ),
