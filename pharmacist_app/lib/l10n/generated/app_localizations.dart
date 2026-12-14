@@ -140,17 +140,215 @@ abstract class AppLocalizations {
   /// **'Please check the information you entered.'**
   String get errorValidation;
 
+  /// Shown when secure storage or preferences fail to read or write
+  ///
+  /// In en, this message translates to:
+  /// **'The app could not save your data on this device.'**
+  String get errorStorage;
+
   /// Fallback error message
   ///
   /// In en, this message translates to:
   /// **'An unexpected error occurred.'**
   String get errorUnexpected;
 
+  /// Title of the empty state, shown when a request succeeded and returned no items
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get stateEmptyTitle;
+
+  /// Title of the error state, shown above the failure message
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get stateErrorTitle;
+
+  /// Title of the offline state, shown when the device cannot reach the server
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline'**
+  String get stateOfflineTitle;
+
   /// Label of the button that repeats a failed operation
   ///
   /// In en, this message translates to:
   /// **'Try again'**
   String get actionRetry;
+
+  /// Dismisses a dialog without performing its action
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// Performs the action a confirmation dialog describes
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get actionConfirm;
+
+  /// Dismisses an informational dialog
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get actionOk;
+
+  /// Tooltip of the button that closes a sheet or a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionClose;
+
+  /// Tooltip of the button that empties a search field
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get actionClear;
+
+  /// Placeholder and label of a search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get actionSearch;
+
+  /// Tooltip of the control that reveals a password
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get actionShowPassword;
+
+  /// Tooltip of the control that hides a password
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get actionHidePassword;
+
+  /// Placeholder of a select field with no value chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get actionSelect;
+
+  /// Accessibility label of a progress indicator
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get actionLoading;
+
+  /// Shown when a required field is left empty
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get validationRequired;
+
+  /// Shown when a mobile number does not match the Egyptian format
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid mobile number, for example 01012345678.'**
+  String get validationPhone;
+
+  /// Shown when an email address is malformed
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get validationEmail;
+
+  /// Shown when a password is shorter than the minimum
+  ///
+  /// In en, this message translates to:
+  /// **'The password must be at least {count} characters.'**
+  String validationPasswordLength(int count);
+
+  /// Shown when a password confirmation differs from the password
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords do not match.'**
+  String get validationPasswordMatch;
+
+  /// Shown when a numeric field contains something other than a number
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number.'**
+  String get validationNumber;
+
+  /// Shown when a number is below the allowed minimum
+  ///
+  /// In en, this message translates to:
+  /// **'The value must be at least {value}.'**
+  String validationMinimum(int value);
+
+  /// Shown when a number is above the allowed maximum
+  ///
+  /// In en, this message translates to:
+  /// **'The value must be at most {value}.'**
+  String validationMaximum(int value);
+
+  /// Shown when a text field is shorter than the minimum length
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least {count} characters.'**
+  String validationMinLength(int count);
+
+  /// Name of the Arabic language, always written in Arabic
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// Name of the English language, always written in English
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// Title of the screen shown when the installed version is below the required minimum
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get updateRequiredTitle;
+
+  /// Body of the forced update screen
+  ///
+  /// In en, this message translates to:
+  /// **'This version is no longer supported. Update the app to continue.'**
+  String get updateRequiredMessage;
+
+  /// Body of the optional update prompt
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available.'**
+  String get updateAvailableMessage;
+
+  /// Title shown when a device permission was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Permission needed'**
+  String get permissionDeniedTitle;
+
+  /// Sends the user to the system settings page for this app
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get permissionOpenSettings;
+
+  /// Accessibility label shown in place of an image that failed to load
+  ///
+  /// In en, this message translates to:
+  /// **'Image unavailable'**
+  String get imageUnavailable;
+
+  /// Title shown when a deep link points at a route that does not exist
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get routeNotFoundTitle;
+
+  /// Body of the unknown-route screen
+  ///
+  /// In en, this message translates to:
+  /// **'This link does not open anything in the app. It may be out of date.'**
+  String get routeNotFoundMessage;
 }
 
 class _AppLocalizationsDelegate

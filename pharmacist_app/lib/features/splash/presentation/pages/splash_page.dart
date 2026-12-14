@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/config/app_config.dart';
-import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/tokens/tokens.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
 /// First screen of the application.
@@ -20,7 +20,7 @@ class SplashPage extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
@@ -30,7 +30,7 @@ class SplashPage extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 if (!config.isProduction) ...<Widget>[
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     config.environment,
                     style: Theme.of(context).textTheme.labelMedium,

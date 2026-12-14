@@ -1,56 +1,39 @@
-import 'package:flutter_localizations/flutter_localizations.dart'
-    hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pharmacist_app/core/localization/app_localization_config.dart';
 import 'package:pharmacist_app/features/splash/presentation/pages/splash_page.dart';
-import 'package:pharmacist_app/l10n/generated/app_localizations.dart';
 
-/// Wraps [child] in the localisation and theming the application provides,
-/// so a screen can be tested without starting the whole app.
-Widget _harness(Widget child, {Locale locale = AppLocalizationConfig.arabic}) =>
-    MaterialApp(
-      locale: locale,
-      localizationsDelegates: const <LocalizationsDelegate<Object>>[
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
-      supportedLocales: AppLocalizationConfig.supportedLocales,
-      home: child,
-    );
+import 'support/test_harness.dart';
 
 void main() {
-  testWidgets('entry point renders the Arabic title right to left', (
+  testWidgets('the entry screen renders the Arabic title right to left', (
     tester,
   ) async {
-    await tester.pumpWidget(_harness(const SplashPage()));
+    // Arabic is the product's primary language, so this is the default case
+    // rather than a variant.
+    await tester.pumpWidget(testHarness(const SplashPage()));
     await tester.pumpAndSettle();
 
-    final localizations = await AppLocalizations.delegate.load(
-      AppLocalizationConfig.arabic,
-    );
+    final l10n = await loadLocalizations(AppLocalizationConfig.arabic);
 
-    expect(find.text(localizations.appTitle), findsOneWidget);
+    expect(find.text(l10n.appTitle), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.byType(SplashPage))),
       TextDirection.rtl,
     );
   });
 
-  testWidgets('entry point renders the English title left to right', (
+  testWidgets('the entry screen renders the English title left to right', (
     tester,
   ) async {
     await tester.pumpWidget(
-      _harness(const SplashPage(), locale: AppLocalizationConfig.english),
+      testHarness(const SplashPage(), locale: AppLocalizationConfig.english),
     );
     await tester.pumpAndSettle();
 
-    final localizations = await AppLocalizations.delegate.load(
-      AppLocalizationConfig.english,
-    );
+    final l10n = await loadLocalizations(AppLocalizationConfig.english);
 
-    expect(find.text(localizations.appTitle), findsOneWidget);
+    expect(find.text(l10n.appTitle), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.byType(SplashPage))),
       TextDirection.ltr,

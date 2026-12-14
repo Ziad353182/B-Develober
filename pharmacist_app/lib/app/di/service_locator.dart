@@ -2,60 +2,163 @@ import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/app_info/app_info.dart';
 import '../../core/config/app_config.dart';
+import '../../core/error/crash_reporter.dart';
 import '../../core/error/failure_mapper.dart';
 import '../../core/error/failure_message_resolver.dart';
+import '../../core/lifecycle/app_lifecycle_observer.dart';
+import '../../core/localization/app_formatters.dart';
+import '../../core/localization/locale_controller.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/auth_token_provider.dart';
 import '../../core/network/dio_factory.dart';
 import '../../core/network/network_exception_mapper.dart';
+import '../../core/network/network_status.dart';
+import '../../core/network/token_refresh_coordinator.dart';
 import '../../core/notifications/push_notification_service.dart';
+import '../../core/permissions/permission_service.dart';
 import '../../core/storage/key_value_storage_service.dart';
 import '../../core/storage/secure_storage_service.dart';
 
 /// The single service locator instance of the application.
 final GetIt serviceLocator = GetIt.instance;
 
-/// Composition root: the one place that knows which implementation
-/// satisfies each interface.
+/// Composition root: the one place that knows which implementation satisfies
+/// each interface.
 ///
-/// Registrations are written by hand rather than generated, which keeps the
-/// wiring readable and avoids a code generation step for something that
-/// changes once per feature.
+/// Registrations are written **by hand**. No `injectable`, no annotations, no
+/// generated wiring. The whole graph is forty lines that can be read top to
+/// bottom, the order of construction is visible, and nothing has to be
+/// regenerated to add a dependency. Keep it that way: a generator earns its
+/// place when the graph is too large to read, and this one is not.
+///
+/// Features register their own dependencies through [registerFeatureModules],
+/// so this file does not grow a section per feature.
 Future<void> configureDependencies() async {
+  await _registerCore();
+  await registerFeatureModules();
+}
+
+/// Everything the application needs before any feature exists.
+///
+/// The order matters and is deliberate: configuration and logging first,
+/// because everything else reports through them; then the asynchronous platform
+/// handshakes; then the HTTP stack, which depends on all of the above.
+Future<void> _registerCore() async {
   final config = AppConfig.fromEnvironment();
   final logger = ConsoleAppLogger(isVerbose: config.enableVerboseLogging);
+  final crashReporter = LoggingCrashReporter(logger);
 
-  // Preferences resolve eagerly: the plugin needs an asynchronous handshake
-  // with the platform before its first synchronous read.
+  // Both need an asynchronous handshake with the platform before their first
+  // synchronous read, so they are resolved here rather than lazily.
   final preferences = await SharedPreferences.getInstance();
+  final appInfo = await _loadAppInfo(logger);
 
-  // Placeholder credentials source until the authentication feature
-  // supplies the real one.
+  final storage = SharedPreferencesStorageService(preferences);
+
+  // `intl` needs its locale data before the first `DateFormat`; see
+  // `AppFormatters.ensureLocaleData`.
+  await AppFormatters.ensureLocaleData();
+
+  // The language is restored before the HTTP stack is built, because the
+  // `Accept-Language` header reads from this controller.
+  final localeController = LocaleController(storage, logger)..restore();
+
+  // Placeholders until the authentication feature supplies the real ones.
+  // Named so that reading this file makes clear what is not wired yet.
   const tokenProvider = UnauthenticatedTokenProvider();
-  final dio = DioFactory(config, logger, tokenProvider).create();
+  final refreshCoordinator = TokenRefreshCoordinator(
+    const UnavailableTokenRefresher(),
+    logger,
+  );
+
+  final dio = DioFactory(
+    config: config,
+    logger: logger,
+    tokenProvider: tokenProvider,
+    refreshCoordinator: refreshCoordinator,
+    appInfo: appInfo,
+    languageTag: () => localeController.languageTag,
+  ).create();
+
   final pushNotifications = NoopPushNotificationService(logger);
+  final networkStatus = ConnectivityNetworkStatus();
+  final lifecycleObserver = AppLifecycleObserver(logger)..attach();
 
   serviceLocator
     ..registerSingleton<AppConfig>(config)
     ..registerSingleton<AppLogger>(logger)
-    ..registerSingleton<KeyValueStorageService>(
-      SharedPreferencesStorageService(preferences),
-    )
+    ..registerSingleton<CrashReporter>(crashReporter)
+    ..registerSingleton<AppInfo>(appInfo)
+    ..registerSingleton<KeyValueStorageService>(storage)
     ..registerSingleton<SecureStorageService>(
       FlutterSecureStorageService.withDefaults(),
     )
+    ..registerSingleton<LocaleController>(localeController)
     ..registerSingleton<AuthTokenProvider>(tokenProvider)
+    ..registerSingleton<TokenRefreshCoordinator>(refreshCoordinator)
     ..registerSingleton<NetworkExceptionMapper>(const NetworkExceptionMapper())
     ..registerSingleton<Dio>(dio)
     ..registerSingleton<ApiClient>(ApiClient(dio))
+    ..registerSingleton<NetworkStatus>(networkStatus)
+    ..registerSingleton<PermissionService>(const DevicePermissionService())
     ..registerSingleton<FailureMapper>(const FailureMapper())
     ..registerSingleton<FailureMessageResolver>(const FailureMessageResolver())
+    ..registerSingleton<AppLifecycleObserver>(lifecycleObserver)
     ..registerSingleton<PushNotificationService>(pushNotifications);
 
   await pushNotifications.initialize();
 }
 
+/// The seam features register through.
+///
+/// Each feature exposes one `registerXModule()` function next to its code and
+/// adds a call here. The point is that a feature's wiring lives with the
+/// feature, and this file stays a list of what the app is made of rather than a
+/// transcript of every screen's dependencies.
+///
+/// A feature module registers its data sources, repositories and use cases as
+/// singletons and its cubits as factories — a cubit holds the state of one
+/// screen, and a singleton cubit is the same screen's state leaking into the
+/// next visit to it.
+///
+/// ```dart
+/// Future<void> registerFeatureModules() async {
+///   registerAuthenticationModule();
+///   registerOrdersModule();
+/// }
+/// ```
+// ignore: no-empty-block
+Future<void> registerFeatureModules() async {
+  // Nothing yet: no feature has been built.
+}
+
+/// Reads the bundle identity, tolerating a platform that cannot supply it.
+///
+/// A failure here must not stop the app: the version is used for a header and
+/// for the update gate, and neither is worth refusing to launch over.
+Future<AppInfo> _loadAppInfo(AppLogger logger) async {
+  try {
+    return await AppInfo.load();
+  } on Object catch (error, stackTrace) {
+    logger.warning(
+      'Could not read the package info; falling back to an unknown version',
+      error: error,
+      stackTrace: stackTrace,
+    );
+    return AppInfo.unknown();
+  }
+}
+
 /// Releases every registration. Used by widget tests between cases.
-Future<void> resetDependencies() => serviceLocator.reset();
+Future<void> resetDependencies() async {
+  if (serviceLocator.isRegistered<AppLifecycleObserver>()) {
+    serviceLocator<AppLifecycleObserver>().detach();
+  }
+  if (serviceLocator.isRegistered<NetworkStatus>()) {
+    await serviceLocator<NetworkStatus>().dispose();
+  }
+  await serviceLocator.reset();
+}
