@@ -67,4 +67,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionOpenSettings => 'Open settings';
+
+  @override
+  String get notificationsStaleMessage =>
+      'Showing saved notifications. Check your connection and try again.';
 }

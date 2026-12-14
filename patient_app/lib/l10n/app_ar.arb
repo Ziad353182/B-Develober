@@ -23,5 +23,6 @@
   "notificationsPermissionTitle": "إشعارات التطبيق",
   "notificationsPermissionMessage": "فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.",
   "notificationsPermissionAction": "تفعيل الإشعارات",
-  "permissionOpenSettings": "فتح الإعدادات"
+  "permissionOpenSettings": "فتح الإعدادات",
+  "notificationsStaleMessage": "عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى."
 }

@@ -50,5 +50,9 @@
   "notificationsPermissionTitle": "App notifications",
   "notificationsPermissionMessage": "Turn on app notifications so order updates and important messages reach you in time.",
   "notificationsPermissionAction": "Turn on notifications",
-  "permissionOpenSettings": "Open settings"
+  "permissionOpenSettings": "Open settings",
+  "notificationsStaleMessage": "Showing saved notifications. Check your connection and try again.",
+  "@notificationsStaleMessage": {
+    "description": "Shown above the inbox when the list comes from the saved cache because the connection failed"
+  }
 }

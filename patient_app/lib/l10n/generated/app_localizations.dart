@@ -196,6 +196,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open settings'**
   String get permissionOpenSettings;
+
+  /// Shown above the inbox when the list comes from the saved cache because the connection failed
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved notifications. Check your connection and try again.'**
+  String get notificationsStaleMessage;
 }
 
 class _AppLocalizationsDelegate

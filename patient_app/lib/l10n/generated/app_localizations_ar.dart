@@ -65,4 +65,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get permissionOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get notificationsStaleMessage =>
+      'عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى.';
 }

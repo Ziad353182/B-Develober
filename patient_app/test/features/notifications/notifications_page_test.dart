@@ -133,10 +133,13 @@ final class _FakeNotificationService implements LocalNotificationService {
   Future<void> dispose() async {}
 }
 
-NotificationsCubit _cubitFor(NotificationRemoteDataSource remote) {
+NotificationsCubit _cubitFor(
+  NotificationRemoteDataSource remote, {
+  NotificationLocalDataSource? local,
+}) {
   final repository = NotificationRepositoryImpl(
     remote: remote,
-    local: _MemoryLocalDataSource(),
+    local: local ?? _MemoryLocalDataSource(),
     retryDelay: (_) async {},
   );
   return NotificationsCubit(
@@ -343,6 +346,65 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(service.settingsCalls, 1);
+    });
+
+    testWidgets('a stale list shows the saved-copy indicator', (tester) async {
+      final local = _MemoryLocalDataSource()
+        ..items = <AppNotification>[
+          AppNotification(
+            id: 'cached-001',
+            title: 'رسالة محفوظة',
+            body: 'محفوظة من قبل.',
+            type: 'patient_system_alert',
+            createdAt: DateTime.utc(2026, 12, 14, 8),
+          ),
+        ];
+      final cubit = _cubitFor(
+        MockPatientNotificationRemoteDataSource(simulateFailure: true),
+        local: local,
+      );
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        _harness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await _l10n();
+      expect(find.text(l10n.notificationsStaleMessage), findsOneWidget);
+      expect(find.text('رسالة محفوظة'), findsOneWidget);
+    });
+
+    testWidgets('a fresh list shows no stale indicator', (tester) async {
+      final cubit = _cubitFor(MockPatientNotificationRemoteDataSource());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        _harness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await _l10n();
+      expect(find.text(l10n.notificationsStaleMessage), findsNothing);
+      expect(find.byType(ListTile), findsWidgets);
     });
   });
 }
