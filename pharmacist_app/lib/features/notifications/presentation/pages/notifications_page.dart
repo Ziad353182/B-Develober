@@ -92,6 +92,8 @@ class _NotificationsPageState extends State<NotificationsPage> {
   }
 
   void _open(AppNotification notification) {
+    // Navigation does not wait for the read write: a failure stays on the
+    // cubit and shows as a banner when the user returns to this inbox.
     _cubit.markAsRead(notification.id);
     final route = NotificationTypeRegistry.routeFor(
       type: notification.type,

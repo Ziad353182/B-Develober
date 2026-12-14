@@ -35,6 +35,29 @@ final class _MemoryLocalDataSource implements NotificationLocalDataSource {
   Future<void> clear() async => items = <AppNotification>[];
 }
 
+final class _GatedMarkLocal implements NotificationLocalDataSource {
+  final Completer<void> markGate = Completer<void>();
+  bool markStarted = false;
+  List<AppNotification> items = <AppNotification>[];
+
+  @override
+  Future<List<AppNotification>> readAll() async => List.of(items);
+
+  @override
+  Future<void> writeAll(List<AppNotification> notifications) async {
+    items = List.of(notifications);
+  }
+
+  @override
+  Future<void> markAsRead(String id) async {
+    markStarted = true;
+    await markGate.future;
+  }
+
+  @override
+  Future<void> clear() async => items = <AppNotification>[];
+}
+
 final class _EmptyRemote implements NotificationRemoteDataSource {
   @override
   Future<List<AppNotification>> fetchNotifications() async =>
@@ -439,6 +462,49 @@ void main() {
         logger.warnings.join('\n'),
         contains('Notification permission check failed'),
       );
+    });
+
+    testWidgets('navigation does not wait for a failing mark as read', (
+      tester,
+    ) async {
+      final local = _GatedMarkLocal();
+      final cubit = _cubitFor(
+        MockPharmacistNotificationRemoteDataSource(),
+        local: local,
+      );
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      final opened = <String>[];
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: opened.add,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('طلب روشتة جديد'));
+      await tester.pump();
+
+      // The route opened while the write was still pending.
+      expect(local.markStarted, isTrue);
+      expect(opened, <String>['/requests/req-001']);
+
+      local.markGate.completeError(StateError('cache write failed'));
+      await tester.pumpAndSettle();
+
+      // The failure surfaces on the inbox instead of being swallowed.
+      expect(
+        find.text('Could not mark the notification as read.'),
+        findsOneWidget,
+      );
+      expect(find.text('3'), findsOneWidget);
     });
   });
 }
