@@ -1,11 +1,30 @@
 /// Exceptions raised by the data layer.
 ///
 /// They never cross into the presentation layer: the repositories translate
-/// them into a [Failure] so that the UI depends on one error vocabulary only.
+/// them into a `Failure` so that the UI depends on one error vocabulary only.
+///
+/// [errorCode] and [serverMessage] mirror the fields on `Failure` so the
+/// translation is a move, not a reconstruction: anything the backend told us
+/// survives the trip to the screen.
 sealed class AppException implements Exception {
-  const AppException(this.message, {this.cause, this.stackTrace});
+  const AppException(
+    this.message, {
+    this.errorCode,
+    this.serverMessage,
+    this.cause,
+    this.stackTrace,
+  });
 
+  /// Developer facing description. Goes to the log, never to a screen.
   final String message;
+
+  /// The backend's machine readable `error_code`, when it sent one.
+  final String? errorCode;
+
+  /// The backend's own localised sentence, when it sent one. This is what the
+  /// user should read, because it is specific in a way a bundled string is not.
+  final String? serverMessage;
+
   final Object? cause;
   final StackTrace? stackTrace;
 
@@ -28,25 +47,35 @@ class ServerException extends AppException {
   const ServerException(
     super.message, {
     required this.statusCode,
-    this.errorCode,
+    super.errorCode,
+    super.serverMessage,
     super.cause,
     super.stackTrace,
   });
 
   final int? statusCode;
-
-  /// Machine readable code supplied by the backend, when present.
-  final String? errorCode;
 }
 
 /// The session is missing, expired or was revoked.
 class UnauthorizedException extends AppException {
-  const UnauthorizedException(super.message, {super.cause, super.stackTrace});
+  const UnauthorizedException(
+    super.message, {
+    super.errorCode,
+    super.serverMessage,
+    super.cause,
+    super.stackTrace,
+  });
 }
 
 /// The account lacks the permission required by the requested operation.
 class ForbiddenException extends AppException {
-  const ForbiddenException(super.message, {super.cause, super.stackTrace});
+  const ForbiddenException(
+    super.message, {
+    super.errorCode,
+    super.serverMessage,
+    super.cause,
+    super.stackTrace,
+  });
 }
 
 /// The backend rejected the payload and returned per field messages.
@@ -54,6 +83,8 @@ class ValidationException extends AppException {
   const ValidationException(
     super.message, {
     this.fieldErrors = const <String, List<String>>{},
+    super.errorCode,
+    super.serverMessage,
     super.cause,
     super.stackTrace,
   });
@@ -64,6 +95,11 @@ class ValidationException extends AppException {
 /// Reading from or writing to device storage failed.
 class CacheException extends AppException {
   const CacheException(super.message, {super.cause, super.stackTrace});
+}
+
+/// The caller abandoned the request before it finished.
+class CancelledException extends AppException {
+  const CancelledException(super.message, {super.cause, super.stackTrace});
 }
 
 /// Anything the layers above could not classify.

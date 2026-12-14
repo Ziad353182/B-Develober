@@ -7,6 +7,67 @@
   "errorUnauthorized": "انتهت الجلسة. يرجى تسجيل الدخول مرة أخرى.",
   "errorForbidden": "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
   "errorValidation": "يرجى مراجعة البيانات المُدخلة.",
+  "errorStorage": "تعذّر حفظ البيانات على هذا الجهاز.",
   "errorUnexpected": "حدث خطأ غير متوقع.",
-  "actionRetry": "إعادة المحاولة"
+  "stateEmptyTitle": "لا توجد بيانات بعد",
+  "stateErrorTitle": "حدث خطأ ما",
+  "stateOfflineTitle": "أنت غير متصل بالإنترنت",
+  "actionRetry": "إعادة المحاولة",
+  "actionCancel": "إلغاء",
+  "actionConfirm": "تأكيد",
+  "actionOk": "حسنًا",
+  "actionClose": "إغلاق",
+  "actionClear": "مسح",
+  "actionSearch": "بحث",
+  "actionShowPassword": "إظهار كلمة المرور",
+  "actionHidePassword": "إخفاء كلمة المرور",
+  "actionSelect": "اختر",
+  "actionLoading": "جارٍ التحميل",
+  "validationRequired": "هذا الحقل مطلوب.",
+  "validationPhone": "أدخل رقم هاتف محمول صحيحًا، مثل ٠١٠١٢٣٤٥٦٧٨.",
+  "validationEmail": "أدخل بريدًا إلكترونيًا صحيحًا.",
+  "validationPasswordLength": "يجب ألا تقل كلمة المرور عن {count} أحرف.",
+  "@validationPasswordLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "validationPasswordMatch": "كلمتا المرور غير متطابقتين.",
+  "validationNumber": "أدخل رقمًا صحيحًا.",
+  "validationMinimum": "يجب ألا تقل القيمة عن {value}.",
+  "@validationMinimum": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "validationMaximum": "يجب ألا تزيد القيمة عن {value}.",
+  "@validationMaximum": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "validationMinLength": "أدخل {count} أحرف على الأقل.",
+  "@validationMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "updateRequiredTitle": "التحديث مطلوب",
+  "updateRequiredMessage": "هذا الإصدار لم يعد مدعومًا. حدّث التطبيق للمتابعة.",
+  "updateAvailableMessage": "يتوفر إصدار جديد من التطبيق.",
+  "permissionDeniedTitle": "الإذن مطلوب",
+  "permissionOpenSettings": "فتح الإعدادات",
+  "imageUnavailable": "تعذّر عرض الصورة",
+  "routeNotFoundTitle": "الصفحة غير موجودة",
+  "routeNotFoundMessage": "هذا الرابط لا يفتح أي شيء في التطبيق. قد يكون قديماً."
 }
