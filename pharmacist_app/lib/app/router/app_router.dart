@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/extensions/context_extensions.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/presentation/widgets/widgets.dart';
+<import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 import 'app_routes.dart';
 
@@ -63,6 +64,12 @@ abstract final class AppRouter {
           path: AppRoutes.splashPath,
           name: AppRoutes.splashName,
           builder: (context, state) => const SplashPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.notificationsPath,
+          name: AppRoutes.notificationsName,
+          builder: (context, state) =>
+              NotificationsPage(onOpenRoute: (route) => context.push(route)),
         ),
       ],
       errorBuilder: (context, state) {

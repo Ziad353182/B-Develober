@@ -146,4 +146,29 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get routeNotFoundMessage =>
       'هذا الرابط لا يفتح أي شيء في التطبيق. قد يكون قديماً.';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsEmptyTitle => 'لا توجد إشعارات بعد';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'أول ما يوصلك تحديث عن طلباتك أو حسابك، هتلاقيه هنا.';
+
+  @override
+  String notificationsUnreadLabel(String count) {
+    return 'لديك $count إشعارات غير مقروءة';
+  }
+
+  @override
+  String get notificationsPermissionTitle => 'إشعارات التطبيق';
+
+  @override
+  String get notificationsPermissionMessage =>
+      'فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.';
+
+  @override
+  String get notificationsPermissionAction => 'تفعيل الإشعارات';
 }

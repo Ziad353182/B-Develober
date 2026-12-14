@@ -1,0 +1,337 @@
+import 'dart:async';
+
+import 'package:flutter_notification_kit/flutter_notification_kit.dart';
+import 'package:flutter_notification_kit/src/data/notification_repository_impl.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
+import 'package:pharmacist_app/features/notifications/data/mock_notification_remote_data_source.dart';
+import 'package:pharmacist_app/features/notifications/presentation/pages/notifications_page.dart';
+
+import '../../support/test_harness.dart';
+
+final class _MemoryLocalDataSource implements NotificationLocalDataSource {
+  List<AppNotification> items = <AppNotification>[];
+
+  @override
+  Future<List<AppNotification>> readAll() async => List.of(items);
+
+  @override
+  Future<void> writeAll(List<AppNotification> notifications) async {
+    items = List.of(notifications);
+  }
+
+  @override
+  Future<void> markAsRead(String id) async {
+    items = <AppNotification>[
+      for (final item in items)
+        item.id == id ? item.copyWith(isRead: true) : item,
+    ];
+  }
+
+  @override
+  Future<void> clear() async => items = <AppNotification>[];
+}
+
+final class _EmptyRemote implements NotificationRemoteDataSource {
+  @override
+  Future<List<AppNotification>> fetchNotifications() async =>
+      const <AppNotification>[];
+}
+
+final class _FakeNotificationService implements LocalNotificationService {
+  _FakeNotificationService(this.status);
+
+  NotificationPermissionStatus status;
+  int requestCalls = 0;
+  int settingsCalls = 0;
+  NotificationPermissionStatus requestResult =
+      NotificationPermissionStatus.granted;
+
+  @override
+  Future<NotificationPermissionStatus> permissionStatus() async => status;
+
+  @override
+  Future<NotificationPermissionStatus> requestPermission() async {
+    requestCalls++;
+    status = requestResult;
+    return status;
+  }
+
+  @override
+  Future<bool> openNotificationSettings() async {
+    settingsCalls++;
+    return true;
+  }
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  bool get isInitialized => true;
+
+  @override
+  bool get schedulingEnabled => false;
+
+  @override
+  Stream<NotificationLink> get links => const Stream<NotificationLink>.empty();
+
+  @override
+  Future<NotificationLink?> initialLink() async => null;
+
+  @override
+  Future<void> show(AppNotification notification, {int? badgeNumber}) async {}
+
+  @override
+  Future<void> schedule(
+    ScheduledAppNotification scheduled, {
+    bool requireExactAlarm = true,
+  }) async {}
+
+  @override
+  Future<void> cancel(int notificationId) async {}
+
+  @override
+  Future<void> cancelAll() async {}
+
+  @override
+  Future<List<int>> pendingNotificationIds() async => const <int>[];
+
+  @override
+  Future<bool> canScheduleExactNotifications() async => false;
+
+  @override
+  Future<bool> requestExactAlarmsPermission() async => false;
+
+  @override
+  Future<void> dispose() async {}
+}
+
+NotificationsCubit _cubitFor(NotificationRemoteDataSource remote) {
+  final repository = NotificationRepositoryImpl(
+    remote: remote,
+    local: _MemoryLocalDataSource(),
+    retryDelay: (_) async {},
+  );
+  return NotificationsCubit(
+    getNotifications: GetNotifications(repository),
+    markAsRead: MarkAsRead(repository),
+  );
+}
+
+void main() {
+  group('NotificationsPage', () {
+    testWidgets('shows the seeded list with the unread badge', (tester) async {
+      final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.byType(AppListTile), findsWidgets);
+      expect(find.text(l10n.notificationsTitle), findsOneWidget);
+      // Three seeded unread items, drawn as the badge count.
+      expect(find.text('3'), findsOneWidget);
+    });
+
+    testWidgets('tapping a notification marks it read and opens its route', (
+      tester,
+    ) async {
+      final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      final opened = <String>[];
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: opened.add,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('طلب روشتة جديد'));
+      await tester.pumpAndSettle();
+
+      expect(opened, <String>['/requests/req-001']);
+      expect(find.text('2'), findsOneWidget);
+    });
+
+    testWidgets('an unknown type never navigates', (tester) async {
+      final remote = _UnknownRemote();
+      final cubit = _cubitFor(remote);
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      final opened = <String>[];
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: opened.add,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.textContaining('رسالة غامضة'));
+      await tester.pumpAndSettle();
+
+      expect(opened, isEmpty);
+    });
+
+    testWidgets('shows the empty state', (tester) async {
+      final cubit = _cubitFor(_EmptyRemote());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.text(l10n.notificationsEmptyTitle), findsOneWidget);
+    });
+
+    testWidgets('shows the error state with a retry that reloads', (
+      tester,
+    ) async {
+      final cubit = _cubitFor(
+        MockPharmacistNotificationRemoteDataSource(simulateFailure: true),
+      );
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.text(l10n.actionRetry), findsOneWidget);
+
+      await tester.tap(find.text(l10n.actionRetry));
+      await tester.pumpAndSettle();
+
+      // Still failing, so the retry is offered again rather than a list.
+      expect(find.text(l10n.actionRetry), findsOneWidget);
+      expect(find.byType(AppListTile), findsNothing);
+    });
+
+    testWidgets('permission banner is neutral and requests on tap', (
+      tester,
+    ) async {
+      final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.denied,
+      )..requestResult = NotificationPermissionStatus.granted;
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.text(l10n.notificationsPermissionMessage), findsOneWidget);
+      expect(service.requestCalls, 0);
+
+      await tester.tap(find.text(l10n.notificationsPermissionAction));
+      await tester.pumpAndSettle();
+
+      expect(service.requestCalls, 1);
+      expect(find.text(l10n.notificationsPermissionMessage), findsNothing);
+    });
+
+    testWidgets('a permanently denied result opens settings on the next tap', (
+      tester,
+    ) async {
+      final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.denied,
+      )..requestResult = NotificationPermissionStatus.permanentlyDenied;
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      await tester.tap(find.text(l10n.notificationsPermissionAction));
+      await tester.pumpAndSettle();
+
+      // The banner copy never claims a permanent denial.
+      expect(find.text(l10n.notificationsPermissionMessage), findsOneWidget);
+      expect(find.text(l10n.permissionOpenSettings), findsOneWidget);
+
+      await tester.tap(find.text(l10n.permissionOpenSettings));
+      await tester.pumpAndSettle();
+
+      expect(service.settingsCalls, 1);
+    });
+  });
+}
+
+final class _UnknownRemote implements NotificationRemoteDataSource {
+  @override
+  Future<List<AppNotification>> fetchNotifications() async => <AppNotification>[
+    AppNotification(
+      id: 'unknown-001',
+      title: 'رسالة غامضة',
+      body: 'نوع لم يعرفه التطبيق بعد.',
+      type: 'future_type',
+      relatedId: 'req-001',
+      createdAt: DateTime.utc(2026, 12, 14, 9),
+    ),
+  ];
+}

@@ -10,4 +10,6 @@
 abstract final class AppRoutes {
   static const String splashPath = '/';
   static const String splashName = 'splash';
+  static const String notificationsPath = '/notifications';
+  static const String notificationsName = 'notifications';
 }
