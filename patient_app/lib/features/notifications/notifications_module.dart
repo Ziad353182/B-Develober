@@ -16,6 +16,19 @@ import '../../core/logging/app_logger.dart';
 import 'data/mock_notification_remote_data_source.dart';
 import 'domain/notification_type_registry.dart';
 
+/// Routes kit warnings through the app logger. Messages keep the kit's own
+/// wording, which carries ids and statuses only, never notification content.
+final class AppLoggerNotificationLogger implements NotificationLogger {
+  const AppLoggerNotificationLogger(this._logger);
+
+  final AppLogger _logger;
+
+  @override
+  void warning(String message, [Object? error]) {
+    _logger.warning(message, error: error);
+  }
+}
+
 /// Wiring for the notifications feature, following the composition-root
 /// pattern in service_locator.dart: the repository is a singleton behind
 /// the kit interface, the cubit is a factory because each inbox visit owns
@@ -40,10 +53,15 @@ Future<void> registerNotificationsModule() async {
   Hive.init(directory.path);
   final box = await Hive.openBox<String>('patient_notifications');
 
+  final NotificationLogger logger = serviceLocator.isRegistered<AppLogger>()
+      ? AppLoggerNotificationLogger(serviceLocator<AppLogger>())
+      : const NoopNotificationLogger();
+
   final notificationService = FlutterLocalNotificationService(config: config);
   final repository = NotificationRepositoryImpl(
     remote: MockPatientNotificationRemoteDataSource(),
-    local: HiveNotificationLocalDataSource(box: box),
+    local: HiveNotificationLocalDataSource(box: box, logger: logger),
+    logger: logger,
     maxCacheAge: config.cacheMaxAge,
     maxCachedItems: config.cacheMaxItems,
   );
@@ -55,7 +73,7 @@ Future<void> registerNotificationsModule() async {
       MockPatientNotificationRemoteDataSource(),
     )
     ..registerSingleton<NotificationLocalDataSource>(
-      HiveNotificationLocalDataSource(box: box),
+      HiveNotificationLocalDataSource(box: box, logger: logger),
     )
     ..registerSingleton<NotificationRepository>(repository)
     ..registerSingleton<GetNotifications>(GetNotifications(repository))
@@ -64,6 +82,7 @@ Future<void> registerNotificationsModule() async {
       () => NotificationsCubit(
         getNotifications: serviceLocator<GetNotifications>(),
         markAsRead: serviceLocator<MarkAsRead>(),
+        logger: logger,
       ),
     );
 
