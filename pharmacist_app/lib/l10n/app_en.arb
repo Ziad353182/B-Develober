@@ -28,12 +28,164 @@
   "@errorValidation": {
     "description": "Shown when the backend rejects submitted fields"
   },
+  "errorStorage": "The app could not save your data on this device.",
+  "@errorStorage": {
+    "description": "Shown when secure storage or preferences fail to read or write"
+  },
   "errorUnexpected": "An unexpected error occurred.",
   "@errorUnexpected": {
     "description": "Fallback error message"
   },
+  "stateEmptyTitle": "Nothing here yet",
+  "@stateEmptyTitle": {
+    "description": "Title of the empty state, shown when a request succeeded and returned no items"
+  },
+  "stateErrorTitle": "Something went wrong",
+  "@stateErrorTitle": {
+    "description": "Title of the error state, shown above the failure message"
+  },
+  "stateOfflineTitle": "You are offline",
+  "@stateOfflineTitle": {
+    "description": "Title of the offline state, shown when the device cannot reach the server"
+  },
   "actionRetry": "Try again",
   "@actionRetry": {
     "description": "Label of the button that repeats a failed operation"
+  },
+  "actionCancel": "Cancel",
+  "@actionCancel": {
+    "description": "Dismisses a dialog without performing its action"
+  },
+  "actionConfirm": "Confirm",
+  "@actionConfirm": {
+    "description": "Performs the action a confirmation dialog describes"
+  },
+  "actionOk": "OK",
+  "@actionOk": {
+    "description": "Dismisses an informational dialog"
+  },
+  "actionClose": "Close",
+  "@actionClose": {
+    "description": "Tooltip of the button that closes a sheet or a dialog"
+  },
+  "actionClear": "Clear",
+  "@actionClear": {
+    "description": "Tooltip of the button that empties a search field"
+  },
+  "actionSearch": "Search",
+  "@actionSearch": {
+    "description": "Placeholder and label of a search field"
+  },
+  "actionShowPassword": "Show password",
+  "@actionShowPassword": {
+    "description": "Tooltip of the control that reveals a password"
+  },
+  "actionHidePassword": "Hide password",
+  "@actionHidePassword": {
+    "description": "Tooltip of the control that hides a password"
+  },
+  "actionSelect": "Select",
+  "@actionSelect": {
+    "description": "Placeholder of a select field with no value chosen"
+  },
+  "actionLoading": "Loading",
+  "@actionLoading": {
+    "description": "Accessibility label of a progress indicator"
+  },
+  "validationRequired": "This field is required.",
+  "@validationRequired": {
+    "description": "Shown when a required field is left empty"
+  },
+  "validationPhone": "Enter a valid mobile number, for example 01012345678.",
+  "@validationPhone": {
+    "description": "Shown when a mobile number does not match the Egyptian format"
+  },
+  "validationEmail": "Enter a valid email address.",
+  "@validationEmail": {
+    "description": "Shown when an email address is malformed"
+  },
+  "validationPasswordLength": "The password must be at least {count} characters.",
+  "@validationPasswordLength": {
+    "description": "Shown when a password is shorter than the minimum",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "validationPasswordMatch": "The two passwords do not match.",
+  "@validationPasswordMatch": {
+    "description": "Shown when a password confirmation differs from the password"
+  },
+  "validationNumber": "Enter a valid number.",
+  "@validationNumber": {
+    "description": "Shown when a numeric field contains something other than a number"
+  },
+  "validationMinimum": "The value must be at least {value}.",
+  "@validationMinimum": {
+    "description": "Shown when a number is below the allowed minimum",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "validationMaximum": "The value must be at most {value}.",
+  "@validationMaximum": {
+    "description": "Shown when a number is above the allowed maximum",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "validationMinLength": "Enter at least {count} characters.",
+  "@validationMinLength": {
+    "description": "Shown when a text field is shorter than the minimum length",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Name of the Arabic language, always written in Arabic"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of the English language, always written in English"
+  },
+  "updateRequiredTitle": "Update required",
+  "@updateRequiredTitle": {
+    "description": "Title of the screen shown when the installed version is below the required minimum"
+  },
+  "updateRequiredMessage": "This version is no longer supported. Update the app to continue.",
+  "@updateRequiredMessage": {
+    "description": "Body of the forced update screen"
+  },
+  "updateAvailableMessage": "A new version is available.",
+  "@updateAvailableMessage": {
+    "description": "Body of the optional update prompt"
+  },
+  "permissionDeniedTitle": "Permission needed",
+  "@permissionDeniedTitle": {
+    "description": "Title shown when a device permission was refused"
+  },
+  "permissionOpenSettings": "Open settings",
+  "@permissionOpenSettings": {
+    "description": "Sends the user to the system settings page for this app"
+  },
+  "imageUnavailable": "Image unavailable",
+  "@imageUnavailable": {
+    "description": "Accessibility label shown in place of an image that failed to load"
+  },
+  "routeNotFoundTitle": "Page not found",
+  "@routeNotFoundTitle": {
+    "description": "Title shown when a deep link points at a route that does not exist"
+  },
+  "routeNotFoundMessage": "This link does not open anything in the app. It may be out of date.",
+  "@routeNotFoundMessage": {
+    "description": "Body of the unknown-route screen"
   }
 }
