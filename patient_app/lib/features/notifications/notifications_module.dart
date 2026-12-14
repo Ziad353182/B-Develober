@@ -13,6 +13,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../app/di/service_locator.dart';
 import '../../core/logging/app_logger.dart';
+import 'data/in_memory_notification_local_data_source.dart';
 import 'data/mock_notification_remote_data_source.dart';
 import 'domain/notification_type_registry.dart';
 
@@ -43,24 +44,30 @@ final class AppLoggerNotificationLogger implements NotificationLogger {
 /// clears the inbox is still an open senior and backend decision, so
 /// `NotificationRepository.clear()` is intentionally not called on logout;
 /// when the backend lands, notifications are scoped per account there.
-Future<void> registerNotificationsModule() async {
+Future<void> registerNotificationsModule({
+  Future<NotificationLocalDataSource> Function(NotificationLogger logger)?
+  loadLocalDataSource,
+  LocalNotificationService Function(NotificationKitConfig config)?
+  createNotificationService,
+}) async {
   if (serviceLocator.isRegistered<NotificationRepository>()) {
     return;
   }
 
   final config = NotificationTypeRegistry.kitConfig();
-  final directory = await getApplicationDocumentsDirectory();
-  Hive.init(directory.path);
-  final box = await Hive.openBox<String>('patient_notifications');
-
   final NotificationLogger logger = serviceLocator.isRegistered<AppLogger>()
       ? AppLoggerNotificationLogger(serviceLocator<AppLogger>())
       : const NoopNotificationLogger();
 
-  final notificationService = FlutterLocalNotificationService(config: config);
+  final local = await _loadLocalSafely(loadLocalDataSource, logger);
+
+  final remote = MockPatientNotificationRemoteDataSource();
+  final notificationService =
+      createNotificationService?.call(config) ??
+      FlutterLocalNotificationService(config: config);
   final repository = NotificationRepositoryImpl(
-    remote: MockPatientNotificationRemoteDataSource(),
-    local: HiveNotificationLocalDataSource(box: box, logger: logger),
+    remote: remote,
+    local: local,
     logger: logger,
     maxCacheAge: config.cacheMaxAge,
     maxCachedItems: config.cacheMaxItems,
@@ -69,12 +76,8 @@ Future<void> registerNotificationsModule() async {
   serviceLocator
     ..registerSingleton<NotificationKitConfig>(config)
     ..registerSingleton<LocalNotificationService>(notificationService)
-    ..registerSingleton<NotificationRemoteDataSource>(
-      MockPatientNotificationRemoteDataSource(),
-    )
-    ..registerSingleton<NotificationLocalDataSource>(
-      HiveNotificationLocalDataSource(box: box, logger: logger),
-    )
+    ..registerSingleton<NotificationRemoteDataSource>(remote)
+    ..registerSingleton<NotificationLocalDataSource>(local)
     ..registerSingleton<NotificationRepository>(repository)
     ..registerSingleton<GetNotifications>(GetNotifications(repository))
     ..registerSingleton<MarkAsRead>(MarkAsRead(repository))
@@ -99,4 +102,33 @@ Future<void> registerNotificationsModule() async {
       );
     }
   }
+}
+
+/// A cache setup failure must never block launch: the inbox still loads
+/// from the remote, with session-only storage for this launch and no retry.
+Future<NotificationLocalDataSource> _loadLocalSafely(
+  Future<NotificationLocalDataSource> Function(NotificationLogger logger)?
+  loadLocalDataSource,
+  NotificationLogger logger,
+) async {
+  try {
+    return await (loadLocalDataSource?.call(logger) ??
+        _hiveLocalDataSource(logger));
+  } on Object catch (error) {
+    logger.warning(
+      'Notification cache setup failed. Using session-only storage '
+      'for this launch.',
+      error,
+    );
+    return InMemoryNotificationLocalDataSource();
+  }
+}
+
+Future<NotificationLocalDataSource> _hiveLocalDataSource(
+  NotificationLogger logger,
+) async {
+  final directory = await getApplicationDocumentsDirectory();
+  Hive.init(directory.path);
+  final box = await Hive.openBox<String>('patient_notifications');
+  return HiveNotificationLocalDataSource(box: box, logger: logger);
 }
