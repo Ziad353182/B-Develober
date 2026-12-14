@@ -174,4 +174,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsPermissionAction => 'Turn on notifications';
+
+  @override
+  String get notificationsStaleMessage =>
+      'Showing saved notifications. Check your connection and try again.';
 }

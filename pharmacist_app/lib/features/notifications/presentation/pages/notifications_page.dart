@@ -119,6 +119,14 @@ class _NotificationsPageState extends State<NotificationsPage> {
                   ),
                 ),
               ],
+              if (state case NotificationsLoaded(:final isStale)
+                  when isStale) ...[
+                const SizedBox(height: AppSpacing.sm),
+                AppStatusBanner(
+                  message: l10n.notificationsStaleMessage,
+                  status: AppStatus.warning,
+                ),
+              ],
               if (state is NotificationsMarkAsReadFailed) ...[
                 const SizedBox(height: AppSpacing.sm),
                 AppStatusBanner(
