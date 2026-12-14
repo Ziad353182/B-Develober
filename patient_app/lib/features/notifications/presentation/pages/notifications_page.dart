@@ -260,9 +260,9 @@ class _UnreadBadge extends StatelessWidget {
           color: colorScheme.error,
           borderRadius: BorderRadius.circular(9),
         ),
-        alignment: Alignment.center,
         child: Text(
           count > 99 ? '99+' : '$count',
+          textAlign: TextAlign.center,
           style: TextStyle(color: colorScheme.onError),
         ),
       ),

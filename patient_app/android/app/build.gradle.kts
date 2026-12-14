@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.bdeveloper.patient_app"
-    compileSdk = flutter.compileSdkVersion
+    // 37, not the Flutter default: flutter_local_notifications (pulled in by
+    // the kit) requires compiling against API 37 or later.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
