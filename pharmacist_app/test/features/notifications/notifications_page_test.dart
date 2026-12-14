@@ -58,6 +58,44 @@ final class _GatedMarkLocal implements NotificationLocalDataSource {
   Future<void> clear() async => items = <AppNotification>[];
 }
 
+final class _FailingMarkLocalDataSource implements NotificationLocalDataSource {
+  List<AppNotification> items = <AppNotification>[];
+
+  @override
+  Future<List<AppNotification>> readAll() async => List.of(items);
+
+  @override
+  Future<void> writeAll(List<AppNotification> notifications) async {
+    items = List.of(notifications);
+  }
+
+  @override
+  Future<void> markAsRead(String id) async {
+    throw StateError('cache write failed');
+  }
+
+  @override
+  Future<void> clear() async => items = <AppNotification>[];
+}
+
+final class _BulkRemote implements NotificationRemoteDataSource {
+  _BulkRemote(this.count);
+
+  final int count;
+
+  @override
+  Future<List<AppNotification>> fetchNotifications() async => <AppNotification>[
+    for (var i = 0; i < count; i++)
+      AppNotification(
+        id: 'bulk-$i',
+        title: 'Item $i',
+        body: 'Body $i',
+        type: 'system_alert',
+        createdAt: DateTime.utc(2026, 12, 14, 9),
+      ),
+  ];
+}
+
 final class _EmptyRemote implements NotificationRemoteDataSource {
   @override
   Future<List<AppNotification>> fetchNotifications() async =>
@@ -505,6 +543,116 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('3'), findsOneWidget);
+    });
+
+    testWidgets('the unread badge caps at 99+ above ninety nine', (
+      tester,
+    ) async {
+      final cubit = _cubitFor(_BulkRemote(100));
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('99+'), findsOneWidget);
+    });
+
+    testWidgets('the unread badge shows the exact count at ninety nine', (
+      tester,
+    ) async {
+      final cubit = _cubitFor(_BulkRemote(99));
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('99'), findsOneWidget);
+      expect(find.text('99+'), findsNothing);
+    });
+
+    testWidgets('a mark as read failure shows its banner', (tester) async {
+      final cubit = _cubitFor(
+        MockPharmacistNotificationRemoteDataSource(),
+        local: _FailingMarkLocalDataSource(),
+      );
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('طلب روشتة جديد'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Could not mark the notification as read.'),
+        findsOneWidget,
+      );
+      // Still unread: the badge count did not move.
+      expect(find.text('3'), findsOneWidget);
+    });
+
+    testWidgets('a passive permanent denial offers settings only', (
+      tester,
+    ) async {
+      final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.permanentlyDenied,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.text(l10n.permissionOpenSettings), findsOneWidget);
+      expect(service.requestCalls, 0);
+
+      await tester.tap(find.text(l10n.permissionOpenSettings));
+      await tester.pumpAndSettle();
+
+      expect(service.settingsCalls, 1);
+      expect(service.requestCalls, 0);
     });
   });
 }
