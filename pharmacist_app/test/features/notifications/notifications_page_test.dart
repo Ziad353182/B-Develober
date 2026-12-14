@@ -4,6 +4,8 @@ import 'package:flutter_notification_kit/flutter_notification_kit.dart';
 import 'package:flutter_notification_kit/src/data/notification_repository_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pharmacist_app/app/di/service_locator.dart';
+import 'package:pharmacist_app/core/logging/app_logger.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/features/notifications/data/mock_notification_remote_data_source.dart';
 import 'package:pharmacist_app/features/notifications/presentation/pages/notifications_page.dart';
@@ -47,9 +49,15 @@ final class _FakeNotificationService implements LocalNotificationService {
   int settingsCalls = 0;
   NotificationPermissionStatus requestResult =
       NotificationPermissionStatus.granted;
+  bool permissionStatusThrows = false;
 
   @override
-  Future<NotificationPermissionStatus> permissionStatus() async => status;
+  Future<NotificationPermissionStatus> permissionStatus() async {
+    if (permissionStatusThrows) {
+      throw StateError('permission check unavailable');
+    }
+    return status;
+  }
 
   @override
   Future<NotificationPermissionStatus> requestPermission() async {
@@ -105,6 +113,24 @@ final class _FakeNotificationService implements LocalNotificationService {
 
   @override
   Future<void> dispose() async {}
+}
+
+final class _FakeAppLogger implements AppLogger {
+  final List<String> warnings = <String>[];
+
+  @override
+  void debug(String message, {Object? context}) {}
+
+  @override
+  void info(String message, {Object? context}) {}
+
+  @override
+  void warning(String message, {Object? error, StackTrace? stackTrace}) {
+    warnings.add(message);
+  }
+
+  @override
+  void error(String message, {Object? error, StackTrace? stackTrace}) {}
 }
 
 NotificationsCubit _cubitFor(
@@ -380,6 +406,39 @@ void main() {
       final l10n = await loadLocalizations(const Locale('ar'));
       expect(find.text(l10n.notificationsStaleMessage), findsNothing);
       expect(find.byType(AppListTile), findsWidgets);
+    });
+
+    testWidgets('a failing permission check is logged and stays hidden', (
+      tester,
+    ) async {
+      final logger = _FakeAppLogger();
+      serviceLocator.registerSingleton<AppLogger>(logger);
+      addTearDown(() => serviceLocator.unregister<AppLogger>());
+
+      final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      )..permissionStatusThrows = true;
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.text(l10n.notificationsPermissionMessage), findsNothing);
+      expect(find.byType(AppListTile), findsWidgets);
+      expect(
+        logger.warnings.join('\n'),
+        contains('Notification permission check failed'),
+      );
     });
   });
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/di/service_locator.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/logging/app_logger.dart';
 import '../../../../core/presentation/widgets/widgets.dart';
 import '../../../../core/theme/tokens/tokens.dart';
 import '../../domain/notification_type_registry.dart';
@@ -60,9 +61,21 @@ class _NotificationsPageState extends State<NotificationsPage> {
   }
 
   Future<void> _checkPermission() async {
-    final status = await _notificationService.permissionStatus();
-    if (mounted) {
-      setState(() => _permission = status);
+    try {
+      final status = await _notificationService.permissionStatus();
+      if (mounted) {
+        setState(() => _permission = status);
+      }
+    } on Object catch (error, stackTrace) {
+      // A passive check failure leaves the banner hidden instead of
+      // surfacing as an unhandled error from initState.
+      if (serviceLocator.isRegistered<AppLogger>()) {
+        serviceLocator<AppLogger>().warning(
+          'Notification permission check failed',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
     }
   }
 
