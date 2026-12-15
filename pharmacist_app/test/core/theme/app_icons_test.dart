@@ -26,7 +26,10 @@ void main() {
         .listSync()
         .whereType<File>()
         .map((file) => file.path.replaceAll(r'\', '/'))
-        .where((path) => path.endsWith('.svg'))
+        .where(
+          (path) =>
+              path.endsWith('.svg') && !path.split('/').last.startsWith('._'),
+        )
         .toList(growable: false);
 
     final pubspec = loadYaml(File('pubspec.yaml').readAsStringSync()) as Map;
@@ -48,7 +51,13 @@ void main() {
     // case the icon is missing only in a built app — never in a test.
     final undeclared = AppIcons.all
         .map((icon) => icon.assetPath)
-        .where((path) => !declaredAssets.contains(path))
+        .where(
+          (path) => !declaredAssets.any(
+            (asset) =>
+                asset == path ||
+                (asset.endsWith('/') && path.startsWith(asset)),
+          ),
+        )
         .toSet();
 
     expect(undeclared, isEmpty, reason: 'assets missing from the pubspec');
