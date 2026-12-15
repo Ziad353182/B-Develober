@@ -130,16 +130,76 @@ flutter:
           weight: 700
 
   assets:
-    # Images
-    - assets/images/
-
-    # Icons. Keep macOS `._` sidecars out of this directory because every file
-    # in a directory declaration is included as an asset.
-    - assets/icons/
-
-    # Loading animation pieces. The 1.2 MB source.svg is kept at
-    # assets/animations/source.svg, outside this bundled directory.
-    - assets/animations/loading/
+    # Declare files individually so macOS `._` sidecars are not bundled.
+    - assets/images/ad-image_test.png
+    - assets/images/profile-image-test.png
+    - assets/icons/arrows_clockwise.svg
+    - assets/icons/arrows_down_up.svg
+    - assets/icons/asclepius.svg
+    - assets/icons/bell.svg
+    - assets/icons/calendar_blank.svg
+    - assets/icons/camera.svg
+    - assets/icons/caret_down.svg
+    - assets/icons/caret_left.svg
+    - assets/icons/caret_right.svg
+    - assets/icons/caret_up.svg
+    - assets/icons/chat_circle_text.svg
+    - assets/icons/check.svg
+    - assets/icons/check_circle.svg
+    - assets/icons/clock.svg
+    - assets/icons/copy_simple.svg
+    - assets/icons/cube.svg
+    - assets/icons/dots_three_vertical.svg
+    - assets/icons/eye.svg
+    - assets/icons/eye_slash.svg
+    - assets/icons/factory.svg
+    - assets/icons/faders.svg
+    - assets/icons/file_text.svg
+    - assets/icons/gear.svg
+    - assets/icons/headset.svg
+    - assets/icons/image.svg
+    - assets/icons/info.svg
+    - assets/icons/list.svg
+    - assets/icons/list_checks.svg
+    - assets/icons/lock_key.svg
+    - assets/icons/magnifying_glass.svg
+    - assets/icons/map_pin.svg
+    - assets/icons/microphone.svg
+    - assets/icons/minus.svg
+    - assets/icons/note.svg
+    - assets/icons/package.svg
+    - assets/icons/paper_plane_tilt.svg
+    - assets/icons/pencil.svg
+    - assets/icons/phone.svg
+    - assets/icons/pill.svg
+    - assets/icons/plus.svg
+    - assets/icons/receipt.svg
+    - assets/icons/robot.svg
+    - assets/icons/scales.svg
+    - assets/icons/share_network.svg
+    - assets/icons/shield_check.svg
+    - assets/icons/sign_out.svg
+    - assets/icons/storefront.svg
+    - assets/icons/tag.svg
+    - assets/icons/translate.svg
+    - assets/icons/trash.svg
+    - assets/icons/tray_arrow_down.svg
+    - assets/icons/user.svg
+    - assets/icons/users.svg
+    - assets/icons/warehouse.svg
+    - assets/icons/warning.svg
+    - assets/icons/warning_circle.svg
+    - assets/icons/wifi_slash.svg
+    - assets/icons/x.svg
+    - assets/icons/x_circle.svg
+    - assets/animations/loading/basket.png
+    - assets/animations/loading/item_1.png
+    - assets/animations/loading/item_2.png
+    - assets/animations/loading/item_3.png
+    - assets/animations/loading/item_4.png
+    - assets/animations/loading/item_5.png
+    - assets/animations/loading/item_6.png
+    - assets/animations/loading/item_7.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:

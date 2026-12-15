@@ -73,42 +73,47 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
                 alignment: AlignmentDirectional.center,
                 clipBehavior: Clip.none,
                 children: <Widget>[
-                  const SizedBox.expand(
+                  SizedBox.expand(
                     child: DecoratedBox(
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         color: AppColors.surfaceWhite,
                         shape: BoxShape.circle,
                         border: AppBorders.all,
                       ),
                       child: Center(
-                        child: AppIcon(
-                          AppIcons.notification,
-                          size: AppDimensions.iconSm,
-                          color: AppColors.iconBlack,
-                        ),
-                      ),
-                    ),
-                  ),
-                  PositionedDirectional(
-                    top: 0,
-                    end: 0,
-                    child: Container(
-                      constraints: const BoxConstraints(
-                        minWidth: AppSpacing.md,
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.xxs,
-                      ),
-                      decoration: const BoxDecoration(
-                        color: AppColors.statusErrorBase,
-                        borderRadius: AppRadius.pill,
-                      ),
-                      child: Text(
-                        localizations.homeNotificationCountTest,
-                        textDirection: TextDirection.ltr,
-                        textAlign: TextAlign.center,
-                        style: AppTypography.captionXxSmallMedium.copyWith(
-                          color: AppColors.textOnDark,
+                        child: Stack(
+                          alignment: AlignmentDirectional.center,
+                          clipBehavior: Clip.none,
+                          children: <Widget>[
+                            const AppIcon(
+                              AppIcons.notification,
+                              size: AppDimensions.iconSm,
+                              color: AppColors.iconBlack,
+                            ),
+                            PositionedDirectional(
+                              top: -5,
+                              end: -5,
+                              child: Container(
+                                constraints: const BoxConstraints(
+                                  minWidth: AppSpacing.md,
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.xxs,
+                                ),
+                                decoration: const BoxDecoration(
+                                  color: AppColors.statusErrorBase,
+                                  borderRadius: AppRadius.pill,
+                                ),
+                                child: Text(
+                                  localizations.homeNotificationCountTest,
+                                  textDirection: TextDirection.ltr,
+                                  textAlign: TextAlign.center,
+                                  style: AppTypography.captionXxSmallMedium
+                                      .copyWith(color: AppColors.textOnDark),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
