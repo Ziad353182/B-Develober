@@ -43,6 +43,9 @@ dependencies:
   # today, which makes a date format change arrive with an unrelated upgrade.
   intl: ^0.20.3
   flutter_bloc: ^9.1.3
+  # Direct, not transitive: feature states extend Equatable in app code, so
+  # the app owns this constraint instead of inheriting flutter_bloc's.
+  equatable: ^3.0.0
   go_router: ^18.2.0
   get_it: ^9.3.0
   dio: ^5.11.1
@@ -68,6 +71,7 @@ dependencies:
   # Supplies the running version and build number to the client-info header and
   # to the force-update gate.
   package_info_plus: ^10.2.2
+  skeletonizer: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -134,9 +138,12 @@ flutter:
   # a non-APFS volume where macOS writes `._` sidecars that a directory entry
   # would bundle and `flutter_svg` would then fail to parse.
   assets:
+    - assets/illustrations/credit_request_failure.png
+    - assets/illustrations/credit_request_success.png
     - assets/icons/arrows_clockwise.svg
     - assets/icons/arrows_down_up.svg
     - assets/icons/asclepius.svg
+    - assets/icons/basket.svg
     - assets/icons/bell.svg
     - assets/icons/calendar_blank.svg
     - assets/icons/camera.svg
@@ -158,6 +165,7 @@ flutter:
     - assets/icons/file_text.svg
     - assets/icons/gear.svg
     - assets/icons/headset.svg
+    - assets/icons/house.svg
     - assets/icons/image.svg
     - assets/icons/info.svg
     - assets/icons/list.svg
