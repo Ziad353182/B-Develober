@@ -9,6 +9,9 @@
 *.iml
 *.iws
 
+# Local project guidance
+/.github/skills/flutter-ui-rules/SKILL.md
+
 # Flutter and Dart build output
 **/build/
 **/.dart_tool/
