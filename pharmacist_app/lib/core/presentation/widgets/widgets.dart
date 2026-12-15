@@ -12,6 +12,7 @@ export 'app_card.dart';
 export 'app_dialog.dart';
 export 'app_dropdown_field.dart';
 export 'app_icon_button.dart';
+export 'app_image_carousel.dart';
 export 'app_list_tile.dart';
 export 'app_loading_indicator.dart';
 export 'app_message_state.dart';

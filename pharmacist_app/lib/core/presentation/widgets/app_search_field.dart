@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/context_extensions.dart';
 import '../../theme/tokens/tokens.dart';
-
 import 'media/app_icon.dart';
 
 /// A search field that waits for the typing to stop.
@@ -124,6 +123,7 @@ class _AppSearchFieldState extends State<AppSearchField> {
         decoration: InputDecoration(
           hintText: widget.hint ?? l10n.actionSearch,
           fillColor: widget.enabled ? colors.surfaceWhite : colors.surfaceGrey,
+          filled: true,
           prefixIcon: AppIcon(
             AppIcons.search,
             size: AppDimensions.iconSm,
@@ -133,8 +133,11 @@ class _AppSearchFieldState extends State<AppSearchField> {
             minWidth: AppDimensions.iconMd + AppSpacing.md,
             minHeight: AppDimensions.iconMd,
           ),
-          suffixIcon: _hasText
-              ? IconButton(
+          suffixIcon: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              if (_hasText)
+                IconButton(
                   icon: const AppIcon(
                     AppIcons.clear,
                     size: AppDimensions.iconSm,
@@ -142,11 +145,57 @@ class _AppSearchFieldState extends State<AppSearchField> {
                   color: colors.textGrey,
                   tooltip: l10n.actionClear,
                   onPressed: _clear,
-                )
-              : null,
+                ),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
+                child: ExcludeSemantics(
+                  child: SizedBox.square(
+                    dimension: AppDimensions.buttonHeightSmall,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceAccent,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: AppIcon(
+                          AppIcons.microphone,
+                          size: AppDimensions.iconSm,
+                          color: AppColors.iconAccent,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
           suffixIconConstraints: const BoxConstraints(
             minWidth: AppDimensions.minTapTarget,
             minHeight: AppDimensions.minTapTarget,
+          ),
+          border: const OutlineInputBorder(
+            borderRadius: AppRadius.allFull,
+            borderSide: AppBorders.side,
+          ),
+          enabledBorder: const OutlineInputBorder(
+            borderRadius: AppRadius.allFull,
+            borderSide: AppBorders.side,
+          ),
+          focusedBorder: const OutlineInputBorder(
+            borderRadius: AppRadius.allFull,
+            borderSide: AppBorders.sideBrandHairline,
+          ),
+          disabledBorder: const OutlineInputBorder(
+            borderRadius: AppRadius.allFull,
+            borderSide: AppBorders.side,
+          ),
+          errorBorder: const OutlineInputBorder(
+            borderRadius: AppRadius.allFull,
+            borderSide: AppBorders.sideError,
+          ),
+          focusedErrorBorder: const OutlineInputBorder(
+            borderRadius: AppRadius.allFull,
+            borderSide: AppBorders.sideError,
           ),
         ),
       ),
