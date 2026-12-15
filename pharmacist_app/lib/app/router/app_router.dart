@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/extensions/context_extensions.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/presentation/widgets/widgets.dart';
-import '../../features/splash/presentation/pages/splash_page.dart';
+import '../../features/home/presentation/pages/home_page.dart';
+// import '../../features/splash/presentation/pages/splash_page.dart';
 import 'app_routes.dart';
 
 /// Reports whether there is a signed-in session, and notifies on a change.
@@ -54,16 +55,22 @@ abstract final class AppRouter {
     final status = authenticationStatus ?? UnknownAuthenticationStatus();
 
     return GoRouter(
-      initialLocation: AppRoutes.splashPath,
+      initialLocation: AppRoutes.homePath,
+      // initialLocation: AppRoutes.splashPath,
       refreshListenable: status,
       observers: <NavigatorObserver>[AppRouteObserver(logger)],
       redirect: (context, state) => _redirect(status, state),
       routes: <RouteBase>[
         GoRoute(
-          path: AppRoutes.splashPath,
-          name: AppRoutes.splashName,
-          builder: (context, state) => const SplashPage(),
+          path: AppRoutes.homePath,
+          name: AppRoutes.homeName,
+          builder: (context, state) => const HomePage(),
         ),
+        // GoRoute(
+        //   path: AppRoutes.splashPath,
+        //   name: AppRoutes.splashName,
+        //   builder: (context, state) => const SplashPage(),
+        // ),
       ],
       errorBuilder: (context, state) {
         // The path is a diagnostic, not something to put on screen: a deep
@@ -77,25 +84,23 @@ abstract final class AppRouter {
 
   /// The authentication gate.
   ///
-  /// Deliberately minimal while there are no feature routes: it has nowhere to
-  /// send anyone. The shape is here — and the paths each feature must declare
-  /// are named in the comments — so adding the sign-in screen is filling in two
-  /// constants rather than redesigning the router.
+  /// Deliberately minimal while there is no sign-in route: it has nowhere to
+  /// send anyone. Once the authentication feature declares a login path and
+  /// route, this can redirect unauthenticated users there.
   static String? _redirect(AuthenticationStatus status, GoRouterState state) {
     // Nothing is decided until the session has been read from secure storage.
     if (!status.isResolved) {
       return null;
     }
 
-    // Once the auth feature declares `AppRoutes.loginPath` and the first
-    // protected route, this becomes:
+    // Once the auth feature declares `AppRoutes.loginPath` and its route, this
+    // becomes:
     //
     //   final isOnLogin = state.matchedLocation == AppRoutes.loginPath;
     //   if (!status.isAuthenticated && !isOnLogin) return AppRoutes.loginPath;
     //   if (status.isAuthenticated && isOnLogin) return AppRoutes.homePath;
     //
-    // It is not written now because both constants would be invented, and a
-    // guessed path is one the deep links and push payloads have to match later.
+    // It is not written now because the login path and route are not defined.
     return null;
   }
 }
