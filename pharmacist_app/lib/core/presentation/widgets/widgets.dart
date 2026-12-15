@@ -6,6 +6,7 @@
 /// deliberately complete enough that it never has to.
 library;
 
+export 'app_bottom_navigation_bar.dart';
 export 'app_bottom_sheet.dart';
 export 'app_button.dart';
 export 'app_card.dart';
@@ -20,6 +21,7 @@ export 'app_scaffold.dart';
 export 'app_search_field.dart';
 export 'app_selection_controls.dart';
 export 'app_shimmer.dart';
+export 'app_skeleton.dart';
 export 'app_snack_bar.dart';
 export 'app_status_banner.dart';
 export 'app_status_pill.dart';

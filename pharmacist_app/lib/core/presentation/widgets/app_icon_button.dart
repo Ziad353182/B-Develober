@@ -24,7 +24,9 @@ class AppIconButton extends StatelessWidget {
     this.iconColor,
     this.backgroundColor,
     this.iconSize = AppDimensions.iconMd,
+    this.tileSize = AppDimensions.iconButtonSize,
     this.showBorder = false,
+    this.circular = false,
     super.key,
   });
 
@@ -35,18 +37,26 @@ class AppIconButton extends StatelessWidget {
 
   final VoidCallback? onPressed;
 
-  /// Number shown in the corner badge. `null` or zero hides it; anything above
-  /// 99 renders as `99+`, because the count stops being useful before the
-  /// badge stops fitting.
+  /// Number shown in the corner badge. `null` or a non-positive count hides
+  /// it; anything above 99 renders as `99+`, because the count stops being
+  /// useful before the badge stops fitting.
   final int? badgeCount;
 
   final Color? iconColor;
   final Color? backgroundColor;
   final double iconSize;
 
+  /// Painted tile edge. Defaults to the design's 44; the header back ring
+  /// passes its own size. The tap target stays at the platform minimum.
+  final double tileSize;
+
   /// Draws the design's hairline around the tile, for a button that sits on a
   /// white surface and needs an edge to read as a control.
   final bool showBorder;
+
+  /// Rounds the tile into the circle the header back button is drawn as,
+  /// instead of the small radius every other icon button keeps.
+  final bool circular;
 
   @override
   Widget build(BuildContext context) {
@@ -56,15 +66,23 @@ class AppIconButton extends StatelessWidget {
         ? (iconColor ?? colors.iconBlack)
         : colors.iconLightGrey;
 
+    final glyph = AppIcon(icon, size: iconSize, color: resolvedIconColor);
+
     final tile = Container(
-      height: AppDimensions.iconButtonSize,
-      width: AppDimensions.iconButtonSize,
+      height: tileSize,
+      width: tileSize,
       decoration: BoxDecoration(
         color: backgroundColor ?? AppColors.transparent,
-        borderRadius: AppRadius.allSm,
+        borderRadius: circular ? AppRadius.allFull : AppRadius.allSm,
         border: showBorder ? AppBorders.all : null,
       ),
-      child: AppIcon(icon, size: iconSize, color: resolvedIconColor),
+      // The tile's tight size would stretch a bordered-circle glyph to
+      // fill it; the header back caret is drawn at iconSize instead.
+      child: circular
+          ? Center(
+              child: SizedBox.square(dimension: iconSize, child: glyph),
+            )
+          : glyph,
     );
 
     return Tooltip(
@@ -83,7 +101,7 @@ class AppIconButton extends StatelessWidget {
                 minWidth: AppDimensions.minTapTarget,
               ),
               child: Center(
-                child: badgeCount == null || badgeCount == 0
+                child: badgeCount == null || badgeCount! <= 0
                     ? tile
                     : Stack(
                         clipBehavior: Clip.none,

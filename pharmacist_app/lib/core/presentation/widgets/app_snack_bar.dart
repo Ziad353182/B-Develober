@@ -28,6 +28,23 @@ abstract final class AppSnackBar {
   static void error(BuildContext context, String message) =>
       _show(context, message: message, status: AppStatus.error);
 
+  /// The offline toast: unlike the four-second confirmations above it stays
+  /// until [hide] clears it, because it reports a state, not an event.
+  static void offline(BuildContext context, String message) => _show(
+    context,
+    message: message,
+    status: AppStatus.warning,
+    icon: AppIcons.offline,
+    // No indefinite duration exists; ten years outlives any session, and
+    // recovery hides the toast explicitly.
+    duration: const Duration(days: 3650),
+  );
+
+  /// Clears whatever is on screen, the counterpart [offline] is hidden with
+  /// when the connection comes back.
+  static void hide(BuildContext context) =>
+      ScaffoldMessenger.of(context).removeCurrentSnackBar();
+
   /// Reports a [Failure], preferring the backend's own message.
   ///
   /// A cancellation is swallowed: the user abandoned the request themselves and
@@ -58,6 +75,8 @@ abstract final class AppSnackBar {
     required AppStatus status,
     String? actionLabel,
     VoidCallback? onActionPressed,
+    AppIconData? icon,
+    Duration? duration,
   }) {
     final messenger = ScaffoldMessenger.of(context);
     final palette = status.resolve(context);
@@ -65,14 +84,15 @@ abstract final class AppSnackBar {
     messenger
       // See the class comment: replace rather than queue.
       ..removeCurrentSnackBar()
-      // Duration left at Material's default, which is the four seconds
-      // `AppDurations.snackBar` records.
+      // The four seconds `AppDurations.snackBar` records, unless the caller
+      // asked for a state instead of an event (the offline toast).
       ..showSnackBar(
         SnackBar(
+          duration: duration ?? AppDurations.snackBar,
           content: Row(
             children: <Widget>[
               AppIcon(
-                _iconFor(status),
+                icon ?? _iconFor(status),
                 size: AppDimensions.iconSm,
                 color: palette.base,
               ),

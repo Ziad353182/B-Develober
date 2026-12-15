@@ -22,6 +22,7 @@ class AppScaffold extends StatelessWidget {
     this.leading,
     this.actions = const <Widget>[],
     this.bottomBar,
+    this.bottomBarFullBleed = false,
     this.showBackButton = true,
     this.onBack,
     this.backgroundColor,
@@ -45,6 +46,12 @@ class AppScaffold extends StatelessWidget {
   /// Pinned above the bottom safe area: the primary action of a form, or a
   /// total. Gets its own padding and the design's hairline above it.
   final Widget? bottomBar;
+
+  /// Places [bottomBar] edge to edge, with no surface, hairline or padding
+  /// of its own: the bar paints its own, as the bottom navigation bar does.
+  /// The form chrome above would draw a second straight edge through its
+  /// notch. The bar is then responsible for the bottom inset itself.
+  final bool bottomBarFullBleed;
 
   final bool showBackButton;
 
@@ -106,38 +113,99 @@ class AppScaffold extends StatelessWidget {
       ),
       bottomNavigationBar: bottomBar == null
           ? null
-          : _BottomBar(child: bottomBar!),
+          : _BottomBar(
+              fullBleed: bottomBarFullBleed,
+              // Read here, above the Scaffold: the Scaffold strips the
+              // bottom view inset for everything below it, so the bar
+              // could never see the keyboard from inside.
+              bottomInset: context.keyboardInset,
+              child: bottomBar!,
+            ),
     );
   }
 
+  // A page that supplies its own back shows the button even with nothing
+  // under it to pop to: a cold deep link is a root with no stack.
   bool _showsLeading(BuildContext context) =>
-      leading != null || (showBackButton && Navigator.of(context).canPop());
+      leading != null ||
+      (showBackButton && (onBack != null || Navigator.of(context).canPop()));
 
-  PreferredSizeWidget _header(BuildContext context) => AppBar(
-    title: title == null ? null : Text(title!),
-    automaticallyImplyLeading: false,
-    leading:
-        leading ??
-        (showBackButton && Navigator.of(context).canPop()
-            ? AppIconButton(
-                // The glyph is marked directional, so it flips in Arabic.
-                icon: AppIcons.back,
-                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                onPressed: onBack ?? Navigator.of(context).pop,
-              )
-            : null),
-    actions: actions,
-  );
+  PreferredSizeWidget _header(BuildContext context) {
+    final showsLeading = _showsLeading(context);
+    // The leading slot is the page padding plus the padded tap target, so
+    // the back tile sits inset like every other edge of the page instead of
+    // flush against the screen. The trailing slot mirrors it when the page
+    // has no actions: a centered title is centered between its slots, so
+    // without the mirror the title sits half a leading slot off screen
+    // center and long names run under the back button.
+    const leadingWidth = AppSpacing.md + AppDimensions.minTapTarget;
+    final colors = context.appColors;
+
+    return AppBar(
+      // Tall enough for the 48 tap target the back button pads out to; the
+      // theme's 44 is the painted tile alone and clipped its own target.
+      toolbarHeight: AppDimensions.minTapTarget,
+      title: title == null
+          ? null
+          : Text(
+              title!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+            ),
+      centerTitle: true,
+      automaticallyImplyLeading: false,
+      leadingWidth: showsLeading ? leadingWidth : null,
+      leading: !showsLeading
+          ? null
+          : Padding(
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
+              child:
+                  leading ??
+                  AppIconButton(
+                    // The glyph is marked directional, so it flips in Arabic.
+                    // The drawn back control is a bordered circle on white.
+                    icon: AppIcons.back,
+                    iconSize: AppDimensions.headerBackIconSize,
+                    tileSize: AppDimensions.headerBackTileSize,
+                    tooltip: MaterialLocalizations.of(context)
+                        .backButtonTooltip,
+                    onPressed: onBack ?? Navigator.of(context).pop,
+                    showBorder: true,
+                    circular: true,
+                    backgroundColor: colors.surfaceWhite,
+                  ),
+            ),
+      actions: <Widget>[
+        ...actions,
+        if (actions.isEmpty && showsLeading)
+          const SizedBox(width: leadingWidth),
+      ],
+    );
+  }
 }
 
 /// The pinned bar at the foot of a page.
 class _BottomBar extends StatelessWidget {
-  const _BottomBar({required this.child});
+  const _BottomBar({
+    required this.child,
+    required this.fullBleed,
+    required this.bottomInset,
+  });
 
   final Widget child;
+  final bool fullBleed;
+
+  /// The keyboard height, captured by [AppScaffold] above the Scaffold.
+  /// Without it the pinned bar stays at the screen bottom and the
+  /// keyboard, a separate window on Android, covers the primary action.
+  final double bottomInset;
 
   @override
   Widget build(BuildContext context) {
+    if (fullBleed) {
+      return child;
+    }
     final colors = context.appColors;
     final screenSize = context.screenSize;
 
@@ -153,7 +221,7 @@ class _BottomBar extends StatelessWidget {
             AppResponsive.horizontalPadding(screenSize),
             AppSpacing.sm,
             AppResponsive.horizontalPadding(screenSize),
-            AppSpacing.sm,
+            AppSpacing.sm + bottomInset,
           ),
           child: child,
         ),

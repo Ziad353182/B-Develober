@@ -3,9 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../error/failure.dart';
 import '../../../error/failure_message_resolver.dart';
 import '../../../extensions/context_extensions.dart';
+import '../../../theme/tokens/tokens.dart';
 import '../../state/view_state.dart';
+import '../app_list_tile.dart';
 import '../app_message_state.dart';
-import '../app_shimmer.dart';
+import '../app_skeleton.dart';
 
 /// Renders a [ViewState], so no screen writes the switch.
 ///
@@ -68,7 +70,24 @@ class ViewStateBuilder<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) => state.when(
     initial: () => onInitial?.call(context) ?? const SizedBox.shrink(),
-    loading: () => onLoading?.call(context) ?? const AppListShimmer(),
+    loading: () =>
+        onLoading?.call(context) ??
+        AppSkeleton(
+          child: ListView.separated(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+            itemCount: 5,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            separatorBuilder: (context, index) =>
+                const SizedBox(height: AppSpacing.sm),
+            itemBuilder: (context, index) => const AppListTile(
+              title: 'رسالة جديدة',
+              subtitle: 'وصلتك رسالة جديدة الآن. افتحها لقراءة التفاصيل كاملة والرد عليها في الوقت المتاح.',
+              leadingIcon: AppIcons.notification,
+              showChevron: true,
+            ),
+          ),
+        ),
     success: (data) => onSuccess(context, data),
     empty: () =>
         onEmpty?.call(context) ??

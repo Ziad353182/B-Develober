@@ -92,10 +92,12 @@ class AppNetworkImage extends StatelessWidget {
           color: colors.surfaceGrey,
           borderRadius: borderRadius,
         ),
-        child: AppIcon(
-          AppIcons.gallery,
-          size: AppDimensions.iconMd,
-          color: colors.textLightGrey,
+        child: Center(
+          child: AppIcon(
+            AppIcons.gallery,
+            size: AppDimensions.iconMd,
+            color: colors.textLightGrey,
+          ),
         ),
       ),
     );

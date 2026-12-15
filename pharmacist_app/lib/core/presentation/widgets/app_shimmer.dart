@@ -149,38 +149,3 @@ class AppShimmerBox extends StatelessWidget {
           );
   }
 }
-
-/// A skeleton for a list of cards.
-///
-/// The default for a list that is loading for the first time: it shows how much
-/// is coming, which a spinner does not.
-class AppListShimmer extends StatelessWidget {
-  const AppListShimmer({
-    this.itemCount = 5,
-    this.itemHeight = 96,
-    this.padding = const EdgeInsets.symmetric(vertical: AppSpacing.md),
-    super.key,
-  });
-
-  final int itemCount;
-  final double itemHeight;
-  final EdgeInsetsGeometry padding;
-
-  @override
-  Widget build(BuildContext context) => AppShimmer(
-    // The skeleton is decoration: the loading state is announced once by the
-    // indicator, so a screen reader must not read five grey boxes.
-    child: ExcludeSemantics(
-      child: ListView.separated(
-        padding: padding,
-        itemCount: itemCount,
-        physics: const NeverScrollableScrollPhysics(),
-        shrinkWrap: true,
-        separatorBuilder: (context, index) =>
-            const SizedBox(height: AppSpacing.sm),
-        itemBuilder: (context, index) =>
-            AppShimmerBox(height: itemHeight, borderRadius: AppRadius.card),
-      ),
-    ),
-  );
-}
