@@ -146,4 +146,367 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get routeNotFoundMessage =>
       'هذا الرابط لا يفتح أي شيء في التطبيق. قد يكون قديماً.';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navCart => 'السلة';
+
+  @override
+  String get navPrescriptionRequest => 'طلب روشتة';
+
+  @override
+  String get navAccount => 'حسابي';
+
+  @override
+  String get requestsTitle => 'طلبات روشتة';
+
+  @override
+  String get requestFilterAll => 'الكل';
+
+  @override
+  String get requestFilterNew => 'جديدة';
+
+  @override
+  String get requestFilterDelivered => 'تم التسليم';
+
+  @override
+  String get requestFilterCancelled => 'ملغي';
+
+  @override
+  String get requestReviewPrescription => 'راجع الروشتة';
+
+  @override
+  String requestNumberLabel(String number) {
+    return 'طلب دواء $number';
+  }
+
+  @override
+  String requestAreaAndDistance(String area, String distance) {
+    return '$area · يبعد $distance';
+  }
+
+  @override
+  String requestMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count دقيقة',
+      many: 'منذ $count دقيقة',
+      few: 'منذ $count دقائق',
+      two: 'منذ دقيقتين',
+      one: 'منذ دقيقة واحدة',
+      zero: 'منذ لحظات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestCountdownBadge(String remaining) {
+    return 'متبقي $remaining د';
+  }
+
+  @override
+  String get requestResponseExpired => 'انتهى وقت الرد';
+
+  @override
+  String get requestsEmptyTitle => 'لم يتم ارسال طلبات بعد!';
+
+  @override
+  String get requestsEmptyMessage =>
+      'أول ما مريض يبعتلك روشتة، هتلاقي طلبه هنا.';
+
+  @override
+  String get requestDistanceMetre => 'متر';
+
+  @override
+  String get requestDistanceKilometre => 'كم';
+
+  @override
+  String get requestDetailsTitle => 'تفاصيل الطلب';
+
+  @override
+  String get attachedPrescriptionTitle => 'الروشتة المرفقة';
+
+  @override
+  String get attachedPrescriptionHint =>
+      'راجع الروشتة يدويًا ثم حدّد توفر كل دواء وسعره.';
+
+  @override
+  String get patientNotesTitle => 'ملاحظات المريض';
+
+  @override
+  String get availabilityTitle => 'توفر السلع';
+
+  @override
+  String get availabilityFull => 'متوفر';
+
+  @override
+  String get availabilityPartial => 'جزئي';
+
+  @override
+  String get availabilityUnavailable => 'غير متوفر';
+
+  @override
+  String get prescriptionPriceLabel => 'سعر الروشتة';
+
+  @override
+  String get prescriptionPriceHint => 'السعر بالجنية المصري';
+
+  @override
+  String get pharmacistNotesLabel => 'ملاحظات الصيدلي';
+
+  @override
+  String get pharmacistNotesHint =>
+      'اكتب ملاحظة للمريض في حالة توفر بديل او توضيح';
+
+  @override
+  String get sendOfferAction => 'ارسال العرض';
+
+  @override
+  String get availabilityRequiredMessage => 'اختر توفر السلع أولًا.';
+
+  @override
+  String get priceRequiredMessage => 'السعر مطلوب عند توفر الروشتة كاملة.';
+
+  @override
+  String get pricePositiveMessage => 'أدخل سعرًا أكبر من صفر.';
+
+  @override
+  String get priceNotAllowedMessage => 'السعر يظهر فقط عند توفر الروشتة كاملة.';
+
+  @override
+  String get sendSuccessTitle => 'تم إرسال ردك';
+
+  @override
+  String get sendSuccessMessage =>
+      'في انتظار اختيار المريض. إذا اختار صيدليتك ستصلك بياناته وروشتته وعنوانه.';
+
+  @override
+  String get viewRequestAction => 'عرض الطلب';
+
+  @override
+  String get backToOffersAction => 'العودة للعروض';
+
+  @override
+  String get sendFailureTitle => 'فشل ارسال الرد';
+
+  @override
+  String get sendFailureMessage =>
+      'حصلت مشكلة واحنا بنبعت ردك. جرب تاني، وهتكمل من حيث وقفت.';
+
+  @override
+  String get retrySendAction => 'اعادة المحاولة';
+
+  @override
+  String get orderStatusTitle => 'حالة الطلب';
+
+  @override
+  String get orderStatusChosen => 'تم الاختيار';
+
+  @override
+  String get orderStatusPreparing => 'قيد التجهيز';
+
+  @override
+  String get orderStatusReady => 'جاهز للاستلام';
+
+  @override
+  String get orderStatusDelivered => 'تم التسليم';
+
+  @override
+  String orderTodayAt(String time) {
+    return 'اليوم، $time';
+  }
+
+  @override
+  String get orderSummaryTitle => 'ملخص الطلب';
+
+  @override
+  String get onePrescriptionImage => 'صورة واحدة';
+
+  @override
+  String get viewPrescriptionAction => 'عرض الروشتة';
+
+  @override
+  String get notesTitle => 'ملاحظات';
+
+  @override
+  String get noNotesText => 'لا يوجد';
+
+  @override
+  String get patientInfoTitle => 'بيانات المريض';
+
+  @override
+  String get patientNameLabel => 'الاسم';
+
+  @override
+  String get patientPhoneLabel => 'رقم الهاتف';
+
+  @override
+  String get patientAddressLabel => 'العنوان';
+
+  @override
+  String get openOnMapAction => 'فتح علي الخريطة';
+
+  @override
+  String get contactHiddenMessage =>
+      'بيانات المريض تظهر بعد اختيار المريض لصيدليتك.';
+
+  @override
+  String get chatOpenTooltip => 'محادثة المريض';
+
+  @override
+  String chatTitle(String name) {
+    return 'محادثة $name';
+  }
+
+  @override
+  String get chatToday => 'اليوم';
+
+  @override
+  String get chatInputHint => 'اكتب رسالتك...';
+
+  @override
+  String get chatSendTooltip => 'إرسال الرسالة';
+
+  @override
+  String get warehouseSearchHint => 'ابحث عن دواء';
+
+  @override
+  String get creditCardTitle => 'الشراء الآجل';
+
+  @override
+  String get creditNotActivatedForPharmacy => 'غير مفعّل لصيدليتك';
+
+  @override
+  String get creditCardDescription =>
+      'اطلب من المخزن فتح الآجل لصيدليتك، المخزن هو اللي يحدد المدة والشروط، وبتتفقوا عليها خارج المنصة.';
+
+  @override
+  String get creditRequestActivationAction => 'طلب تفعيل الآجل';
+
+  @override
+  String get creditBadgeNotActivatedSummary => 'الآجل غير مفعّل';
+
+  @override
+  String get creditBadgeActive => 'الآجل مفعّل';
+
+  @override
+  String get creditBadgeRequested => 'الآجل قيد المراجعة';
+
+  @override
+  String get creditBadgeRejected => 'الآجل مرفوض';
+
+  @override
+  String get warehouseProductsTitle => 'منتجات المخزن';
+
+  @override
+  String warehouseProductsCount(int count) {
+    return '$count منتج';
+  }
+
+  @override
+  String discountBadgeLabel(String percent) {
+    return 'خصم $percent%';
+  }
+
+  @override
+  String get pricePerPackSuffix => 'للعلبة';
+
+  @override
+  String get currencyPoundShort => 'ج.م';
+
+  @override
+  String warehouseLowStockNote(int count) {
+    return 'متبقي $count عبوة';
+  }
+
+  @override
+  String get addToCartAction => 'أضف للسلة';
+
+  @override
+  String get warehouseSearchEmptyTitle => 'لا توجد نتائج مطابقة';
+
+  @override
+  String get warehouseSearchEmptyMessage =>
+      'لا توجد منتجات مطابقة لبحثك. جرّب كلمة أخرى.';
+
+  @override
+  String get creditRequestTitle => 'طلب تفعيل الآجل';
+
+  @override
+  String warehouseCoverText(String distance, String covers) {
+    return '$distance • يغطي $covers';
+  }
+
+  @override
+  String get creditNotesLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get creditNotesHint => 'اكتب أي معلومة تساعد في مراجعة الطلب';
+
+  @override
+  String get creditInfoMessage =>
+      'هيتبعت طلبك مع بيانات صيدليتك للمخزن. المخزن هو اللي يحدد مدة الآجل وشروطه، وبتتفقوا عليها خارج المنصة. تقدر تكمل الطلب الحالي نقدًا لحد ما يرد.';
+
+  @override
+  String get sendCreditRequestAction => 'إرسال طلب التفعيل';
+
+  @override
+  String get backToPaymentAction => 'رجوع للدفع';
+
+  @override
+  String get creditBackToPaymentAction => 'العودة للدفع';
+
+  @override
+  String get creditBlockedActiveMessage =>
+      'الآجل مفعّل لصيدليتك مع هذا المخزن بالفعل، فلا تحتاج لإرسال طلب جديد.';
+
+  @override
+  String get creditBlockedRequestedMessage =>
+      'تم إرسال طلب تفعيل الآجل بالفعل، وفي انتظار رد المخزن.';
+
+  @override
+  String get creditRequestSuccessTitle => 'تم إرسال طلب الشراء الآجل';
+
+  @override
+  String get creditRequestSuccessMessage =>
+      'هنبلغك أول ما المخزن يرد على طلبك، لحد وقتها تقدر تكمل الطلب نقدًا.';
+
+  @override
+  String get creditRequestErrorTitle => 'فشل ارسال الطلب';
+
+  @override
+  String get creditRequestErrorMessage =>
+      'حصلت مشكلة أثناء إرسال طلبك للمخزن. جرّب تاني.';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsEmptyTitle => 'لا توجد إشعارات بعد';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'أول ما يوصلك تحديث عن طلباتك أو حسابك، هتلاقيه هنا.';
+
+  @override
+  String notificationsUnreadLabel(String count) {
+    return 'لديك $count إشعارات غير مقروءة';
+  }
+
+  @override
+  String get notificationsPermissionTitle => 'إشعارات التطبيق';
+
+  @override
+  String get notificationsPermissionMessage =>
+      'فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.';
+
+  @override
+  String get notificationsPermissionAction => 'تفعيل الإشعارات';
+
+  @override
+  String get notificationsStaleMessage =>
+      'عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى.';
 }

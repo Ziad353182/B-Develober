@@ -149,4 +149,367 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get routeNotFoundMessage =>
       'This link does not open anything in the app. It may be out of date.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCart => 'Cart';
+
+  @override
+  String get navPrescriptionRequest => 'Prescription request';
+
+  @override
+  String get navAccount => 'Account';
+
+  @override
+  String get requestsTitle => 'Prescription requests';
+
+  @override
+  String get requestFilterAll => 'All';
+
+  @override
+  String get requestFilterNew => 'New';
+
+  @override
+  String get requestFilterDelivered => 'Delivered';
+
+  @override
+  String get requestFilterCancelled => 'Cancelled';
+
+  @override
+  String get requestReviewPrescription => 'Review prescription';
+
+  @override
+  String requestNumberLabel(String number) {
+    return 'Medicine request $number';
+  }
+
+  @override
+  String requestAreaAndDistance(String area, String distance) {
+    return '$area · $distance away';
+  }
+
+  @override
+  String requestMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '1 minute ago',
+      zero: 'Just now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestCountdownBadge(String remaining) {
+    return '$remaining min left';
+  }
+
+  @override
+  String get requestResponseExpired => 'Response window closed';
+
+  @override
+  String get requestsEmptyTitle => 'No requests yet!';
+
+  @override
+  String get requestsEmptyMessage =>
+      'When a patient sends you a prescription, you will find the request here.';
+
+  @override
+  String get requestDistanceMetre => 'm';
+
+  @override
+  String get requestDistanceKilometre => 'km';
+
+  @override
+  String get requestDetailsTitle => 'Request details';
+
+  @override
+  String get attachedPrescriptionTitle => 'Attached prescription';
+
+  @override
+  String get attachedPrescriptionHint =>
+      'Review the prescription manually, then set each medicine availability and price.';
+
+  @override
+  String get patientNotesTitle => 'Patient notes';
+
+  @override
+  String get availabilityTitle => 'Item availability';
+
+  @override
+  String get availabilityFull => 'Available';
+
+  @override
+  String get availabilityPartial => 'Partial';
+
+  @override
+  String get availabilityUnavailable => 'Unavailable';
+
+  @override
+  String get prescriptionPriceLabel => 'Prescription price';
+
+  @override
+  String get prescriptionPriceHint => 'Price in Egyptian pounds';
+
+  @override
+  String get pharmacistNotesLabel => 'Pharmacist notes';
+
+  @override
+  String get pharmacistNotesHint =>
+      'Write a note to the patient when an alternative or clarification is available';
+
+  @override
+  String get sendOfferAction => 'Send offer';
+
+  @override
+  String get availabilityRequiredMessage =>
+      'Choose the item availability first.';
+
+  @override
+  String get priceRequiredMessage =>
+      'A price is required when the full prescription is available.';
+
+  @override
+  String get pricePositiveMessage => 'Enter a price greater than zero.';
+
+  @override
+  String get priceNotAllowedMessage =>
+      'A price is shown only when the full prescription is available.';
+
+  @override
+  String get sendSuccessTitle => 'Your reply was sent';
+
+  @override
+  String get sendSuccessMessage =>
+      'Waiting for the patient to choose. If they pick your pharmacy, you will receive their details, prescription and address.';
+
+  @override
+  String get viewRequestAction => 'View request';
+
+  @override
+  String get backToOffersAction => 'Back to offers';
+
+  @override
+  String get sendFailureTitle => 'Sending failed';
+
+  @override
+  String get sendFailureMessage =>
+      'Something went wrong while sending your reply. Try again and you will continue where you stopped.';
+
+  @override
+  String get retrySendAction => 'Try again';
+
+  @override
+  String get orderStatusTitle => 'Order status';
+
+  @override
+  String get orderStatusChosen => 'Chosen';
+
+  @override
+  String get orderStatusPreparing => 'Preparing';
+
+  @override
+  String get orderStatusReady => 'Ready for pickup';
+
+  @override
+  String get orderStatusDelivered => 'Delivered';
+
+  @override
+  String orderTodayAt(String time) {
+    return 'Today, $time';
+  }
+
+  @override
+  String get orderSummaryTitle => 'Order summary';
+
+  @override
+  String get onePrescriptionImage => 'One image';
+
+  @override
+  String get viewPrescriptionAction => 'View prescription';
+
+  @override
+  String get notesTitle => 'Notes';
+
+  @override
+  String get noNotesText => 'None';
+
+  @override
+  String get patientInfoTitle => 'Patient details';
+
+  @override
+  String get patientNameLabel => 'Name';
+
+  @override
+  String get patientPhoneLabel => 'Phone number';
+
+  @override
+  String get patientAddressLabel => 'Address';
+
+  @override
+  String get openOnMapAction => 'Open on map';
+
+  @override
+  String get contactHiddenMessage =>
+      'Patient details appear after the patient chooses your pharmacy.';
+
+  @override
+  String get chatOpenTooltip => 'Patient chat';
+
+  @override
+  String chatTitle(String name) {
+    return 'Chat with $name';
+  }
+
+  @override
+  String get chatToday => 'Today';
+
+  @override
+  String get chatInputHint => 'Write your message...';
+
+  @override
+  String get chatSendTooltip => 'Send message';
+
+  @override
+  String get warehouseSearchHint => 'Search for a medicine';
+
+  @override
+  String get creditCardTitle => 'Credit purchase';
+
+  @override
+  String get creditNotActivatedForPharmacy => 'Not activated for your pharmacy';
+
+  @override
+  String get creditCardDescription =>
+      'Ask the warehouse to open credit for your pharmacy. The warehouse sets the term and the conditions, and you agree them off-platform.';
+
+  @override
+  String get creditRequestActivationAction => 'Request credit activation';
+
+  @override
+  String get creditBadgeNotActivatedSummary => 'Credit not activated';
+
+  @override
+  String get creditBadgeActive => 'Credit activated';
+
+  @override
+  String get creditBadgeRequested => 'Credit under review';
+
+  @override
+  String get creditBadgeRejected => 'Credit rejected';
+
+  @override
+  String get warehouseProductsTitle => 'Warehouse products';
+
+  @override
+  String warehouseProductsCount(int count) {
+    return '$count products';
+  }
+
+  @override
+  String discountBadgeLabel(String percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String get pricePerPackSuffix => 'per pack';
+
+  @override
+  String get currencyPoundShort => 'EGP';
+
+  @override
+  String warehouseLowStockNote(int count) {
+    return 'Only $count packs left';
+  }
+
+  @override
+  String get addToCartAction => 'Add to cart';
+
+  @override
+  String get warehouseSearchEmptyTitle => 'No matching results';
+
+  @override
+  String get warehouseSearchEmptyMessage =>
+      'No products match your search. Try another word.';
+
+  @override
+  String get creditRequestTitle => 'Request credit activation';
+
+  @override
+  String warehouseCoverText(String distance, String covers) {
+    return '$distance • covers $covers';
+  }
+
+  @override
+  String get creditNotesLabel => 'Notes (optional)';
+
+  @override
+  String get creditNotesHint => 'Write anything that helps review the request';
+
+  @override
+  String get creditInfoMessage =>
+      'Your request will be sent to the warehouse with your pharmacy details. The warehouse sets the credit term and conditions, and you agree them off-platform. You can complete the current order in cash until they reply.';
+
+  @override
+  String get sendCreditRequestAction => 'Send activation request';
+
+  @override
+  String get backToPaymentAction => 'Back to payment';
+
+  @override
+  String get creditBackToPaymentAction => 'Back to payment';
+
+  @override
+  String get creditBlockedActiveMessage =>
+      'Credit is already activated for your pharmacy with this warehouse, so you do not need to send a new request.';
+
+  @override
+  String get creditBlockedRequestedMessage =>
+      'A credit activation request was already sent and is waiting for the warehouse reply.';
+
+  @override
+  String get creditRequestSuccessTitle => 'Credit request sent';
+
+  @override
+  String get creditRequestSuccessMessage =>
+      'We will notify you as soon as the warehouse replies to your request. Until then you can complete the order in cash.';
+
+  @override
+  String get creditRequestErrorTitle => 'Request failed to send';
+
+  @override
+  String get creditRequestErrorMessage =>
+      'Something went wrong while sending your request to the warehouse. Try again.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications yet';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'Updates about your orders or account will appear here.';
+
+  @override
+  String notificationsUnreadLabel(String count) {
+    return 'You have $count unread notifications';
+  }
+
+  @override
+  String get notificationsPermissionTitle => 'App notifications';
+
+  @override
+  String get notificationsPermissionMessage =>
+      'Turn on app notifications so order updates and important messages reach you in time.';
+
+  @override
+  String get notificationsPermissionAction => 'Turn on notifications';
+
+  @override
+  String get notificationsStaleMessage =>
+      'Showing saved notifications. Check your connection and try again.';
 }

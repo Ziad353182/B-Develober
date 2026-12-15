@@ -4,7 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/extensions/context_extensions.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/presentation/widgets/widgets.dart';
+import '../../core/theme/tokens/tokens.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
+import '../../features/warehouse/presentation/pages/credit_request_page.dart';
+import '../../features/warehouse/presentation/pages/warehouse_details_page.dart';
 import 'app_routes.dart';
 
 /// Reports whether there is a signed-in session, and notifies on a change.
@@ -64,6 +67,109 @@ abstract final class AppRouter {
           name: AppRoutes.splashName,
           builder: (context, state) => const SplashPage(),
         ),
+        GoRoute(
+          path: '/warehouses/:warehouseId/credit-request',
+          name: AppRoutes.creditRequestName,
+          builder: (context, state) {
+            final warehouseId = state.pathParameters['warehouseId']!;
+            void backToPayment() {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(AppRoutes.warehouseDetailsPath(warehouseId));
+              }
+            }
+
+            return PopScope(
+              // A cold deep link has nothing underneath, so system back would
+              // otherwise close the app. Route it through the form's own back,
+              // which lands on the warehouse.
+              canPop: context.canPop(),
+              onPopInvokedWithResult: (didPop, _) {
+                if (!didPop) {
+                  backToPayment();
+                }
+              },
+              child: CreditRequestPage(
+                warehouseId: warehouseId,
+                // A cold deep link has nothing underneath to pop to, so back
+                // lands on the warehouse instead of assuming a stack.
+                onBackToPayment: backToPayment,
+              ),
+            );
+          },
+        ),
+        GoRoute(
+          path: '/warehouses/:warehouseId',
+          name: AppRoutes.warehouseDetailsName,
+          builder: (context, state) {
+            final warehouseId = state.pathParameters['warehouseId']!;
+            void backToHome() {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(AppRoutes.homePath);
+              }
+            }
+
+            return PopScope(
+              // Until the warehouse entry decision lands, a cold deep link
+              // to this page has nothing under it: the button shows as
+              // designed and back lands on home instead of hiding.
+              canPop: context.canPop(),
+              onPopInvokedWithResult: (didPop, _) {
+                if (!didPop) {
+                  backToHome();
+                }
+              },
+              child: WarehouseDetailsPage(
+                warehouseId: warehouseId,
+                onBackToHome: backToHome,
+                onRequestCredit: () async {
+                  await context.push(AppRoutes.creditRequestPath(warehouseId));
+                },
+              ),
+            );
+          },
+        ),
+        // The shell owns the bottom navigation bar: list screens are its
+        // branches and show it; a detail route declared outside the shell
+        // opens over the stack without it.
+        StatefulShellRoute.indexedStack(
+          builder: (context, state, navigationShell) {
+            final selected =
+                AppBottomNavDestination.values[navigationShell.currentIndex];
+
+            return AppScaffold(
+              bottomBarFullBleed: true,
+              bottomBar: AppBottomNavigationBar(
+                selectedDestination: selected,
+                onDestinationSelected: (destination) =>
+                    navigationShell.goBranch(
+                      destination.index,
+                      initialLocation:
+                          destination.index == navigationShell.currentIndex,
+                    ),
+                // Badge counts arrive with the state that owns them; until
+                // then both stay null and no badge is drawn.
+              ),
+              body: navigationShell,
+            );
+          },
+          branches: <StatefulShellBranch>[
+            for (final destination in AppBottomNavDestination.values)
+              StatefulShellBranch(
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: _pathOf(destination),
+                    name: _nameOfDestination(destination),
+                    builder: (context, state) =>
+                        _ShellPlaceholderPage(destination: destination),
+                  ),
+                ],
+              ),
+          ],
+        ),
       ],
       errorBuilder: (context, state) {
         // The path is a diagnostic, not something to put on screen: a deep
@@ -74,6 +180,22 @@ abstract final class AppRouter {
       },
     );
   }
+
+  static String _pathOf(AppBottomNavDestination destination) =>
+      switch (destination) {
+        AppBottomNavDestination.home => AppRoutes.homePath,
+        AppBottomNavDestination.cart => AppRoutes.cartPath,
+        AppBottomNavDestination.prescriptionRequest => AppRoutes.requestsPath,
+        AppBottomNavDestination.account => AppRoutes.accountPath,
+      };
+
+  static String _nameOfDestination(AppBottomNavDestination destination) =>
+      switch (destination) {
+        AppBottomNavDestination.home => AppRoutes.homeName,
+        AppBottomNavDestination.cart => AppRoutes.cartName,
+        AppBottomNavDestination.prescriptionRequest => AppRoutes.requestsName,
+        AppBottomNavDestination.account => AppRoutes.accountName,
+      };
 
   /// The authentication gate.
   ///
@@ -135,6 +257,31 @@ class AppRouteObserver extends NavigatorObserver {
       return 'unknown';
     }
     return settings.name ?? 'unnamed';
+  }
+}
+
+/// Stands in a shell branch until its feature screen exists.
+///
+/// The branch and its path are real, so navigation, deep links and the bar's
+/// selected state can be exercised now; the page itself carries no behaviour
+/// a feature would have to undo.
+class _ShellPlaceholderPage extends StatelessWidget {
+  const _ShellPlaceholderPage({required this.destination});
+
+  final AppBottomNavDestination destination;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final label = switch (destination) {
+      AppBottomNavDestination.home => l10n.navHome,
+      AppBottomNavDestination.cart => l10n.navCart,
+      AppBottomNavDestination.prescriptionRequest =>
+        l10n.navPrescriptionRequest,
+      AppBottomNavDestination.account => l10n.navAccount,
+    };
+
+    return Center(child: Text(label, style: AppTypography.pageTitle));
   }
 }
 

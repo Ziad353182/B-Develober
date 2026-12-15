@@ -187,5 +187,245 @@
   "routeNotFoundMessage": "This link does not open anything in the app. It may be out of date.",
   "@routeNotFoundMessage": {
     "description": "Body of the unknown-route screen"
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Label of the home destination in the bottom navigation bar"
+  },
+  "navCart": "Cart",
+  "@navCart": {
+    "description": "Label of the cart destination in the bottom navigation bar"
+  },
+  "navPrescriptionRequest": "Prescription request",
+  "@navPrescriptionRequest": {
+    "description": "Label of the raised centre destination in the bottom navigation bar"
+  },
+  "navAccount": "Account",
+  "@navAccount": {
+    "description": "Label of the account destination in the bottom navigation bar"
+  },
+  "requestsTitle": "Prescription requests",
+  "@requestsTitle": {
+    "description": "Title of the prescription request list screen"
+  },
+  "requestFilterAll": "All",
+  "@requestFilterAll": {
+    "description": "Filter chip showing every prescription request"
+  },
+  "requestFilterNew": "New",
+  "@requestFilterNew": {
+    "description": "Filter chip showing only new prescription requests"
+  },
+  "requestFilterDelivered": "Delivered",
+  "@requestFilterDelivered": {
+    "description": "Filter chip showing delivered prescription requests"
+  },
+  "requestFilterCancelled": "Cancelled",
+  "@requestFilterCancelled": {
+    "description": "Filter chip showing cancelled prescription requests"
+  },
+  "requestReviewPrescription": "Review prescription",
+  "@requestReviewPrescription": {
+    "description": "Button on a request card that opens the request details"
+  },
+  "requestNumberLabel": "Medicine request {number}",
+  "@requestNumberLabel": {
+    "description": "Request identifier line on a request card",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "requestAreaAndDistance": "{area} · {distance} away",
+  "@requestAreaAndDistance": {
+    "description": "Area and distance line on a request card",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "requestMinutesAgo": "{count, plural, =0{Just now} =1{1 minute ago} other{{count} minutes ago}}",
+  "@requestMinutesAgo": {
+    "description": "How long ago a request arrived, on its card",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestCountdownBadge": "{remaining} min left",
+  "@requestCountdownBadge": {
+    "description": "Countdown badge on a new request card, remaining response time as minutes:seconds",
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "requestResponseExpired": "Response window closed",
+  "@requestResponseExpired": {
+    "description": "Badge shown on a request whose response deadline has passed"
+  },
+  "requestsEmptyTitle": "No requests yet!",
+  "@requestsEmptyTitle": {
+    "description": "Title of the empty prescription request list"
+  },
+  "requestsEmptyMessage": "When a patient sends you a prescription, you will find the request here.",
+  "@requestsEmptyMessage": {
+    "description": "Explanation under the empty prescription request list title"
+  },
+  "requestDistanceMetre": "m",
+  "@requestDistanceMetre": {
+    "description": "Unit word for a distance under one kilometre"
+  },
+  "requestDistanceKilometre": "km",
+  "@requestDistanceKilometre": {
+    "description": "Unit word for a distance of one kilometre or more"
+  },
+  "requestDetailsTitle": "Request details",
+  "attachedPrescriptionTitle": "Attached prescription",
+  "attachedPrescriptionHint": "Review the prescription manually, then set each medicine availability and price.",
+  "patientNotesTitle": "Patient notes",
+  "availabilityTitle": "Item availability",
+  "availabilityFull": "Available",
+  "availabilityPartial": "Partial",
+  "availabilityUnavailable": "Unavailable",
+  "prescriptionPriceLabel": "Prescription price",
+  "prescriptionPriceHint": "Price in Egyptian pounds",
+  "pharmacistNotesLabel": "Pharmacist notes",
+  "pharmacistNotesHint": "Write a note to the patient when an alternative or clarification is available",
+  "sendOfferAction": "Send offer",
+  "availabilityRequiredMessage": "Choose the item availability first.",
+  "priceRequiredMessage": "A price is required when the full prescription is available.",
+  "pricePositiveMessage": "Enter a price greater than zero.",
+  "priceNotAllowedMessage": "A price is shown only when the full prescription is available.",
+  "sendSuccessTitle": "Your reply was sent",
+  "sendSuccessMessage": "Waiting for the patient to choose. If they pick your pharmacy, you will receive their details, prescription and address.",
+  "viewRequestAction": "View request",
+  "backToOffersAction": "Back to offers",
+  "sendFailureTitle": "Sending failed",
+  "sendFailureMessage": "Something went wrong while sending your reply. Try again and you will continue where you stopped.",
+  "retrySendAction": "Try again",
+  "orderStatusTitle": "Order status",
+  "orderStatusChosen": "Chosen",
+  "orderStatusPreparing": "Preparing",
+  "orderStatusReady": "Ready for pickup",
+  "orderStatusDelivered": "Delivered",
+  "orderTodayAt": "Today, {time}",
+  "@orderTodayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSummaryTitle": "Order summary",
+  "onePrescriptionImage": "One image",
+  "viewPrescriptionAction": "View prescription",
+  "notesTitle": "Notes",
+  "noNotesText": "None",
+  "patientInfoTitle": "Patient details",
+  "patientNameLabel": "Name",
+  "patientPhoneLabel": "Phone number",
+  "patientAddressLabel": "Address",
+  "openOnMapAction": "Open on map",
+  "contactHiddenMessage": "Patient details appear after the patient chooses your pharmacy.",
+  "chatOpenTooltip": "Patient chat",
+  "chatTitle": "Chat with {name}",
+  "@chatTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatToday": "Today",
+  "chatInputHint": "Write your message...",
+  "chatSendTooltip": "Send message",
+  "warehouseSearchHint": "Search for a medicine",
+  "creditCardTitle": "Credit purchase",
+  "creditNotActivatedForPharmacy": "Not activated for your pharmacy",
+  "creditCardDescription": "Ask the warehouse to open credit for your pharmacy. The warehouse sets the term and the conditions, and you agree them off-platform.",
+  "creditRequestActivationAction": "Request credit activation",
+  "creditBadgeNotActivatedSummary": "Credit not activated",
+  "creditBadgeActive": "Credit activated",
+  "creditBadgeRequested": "Credit under review",
+  "creditBadgeRejected": "Credit rejected",
+  "warehouseProductsTitle": "Warehouse products",
+  "warehouseProductsCount": "{count} products",
+  "@warehouseProductsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discountBadgeLabel": "{percent}% off",
+  "@discountBadgeLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerPackSuffix": "per pack",
+  "currencyPoundShort": "EGP",
+  "warehouseLowStockNote": "Only {count} packs left",
+  "@warehouseLowStockNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addToCartAction": "Add to cart",
+  "warehouseSearchEmptyTitle": "No matching results",
+  "warehouseSearchEmptyMessage": "No products match your search. Try another word.",
+  "creditRequestTitle": "Request credit activation",
+  "warehouseCoverText": "{distance} • covers {covers}",
+  "@warehouseCoverText": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "covers": {
+        "type": "String"
+      }
+    }
+  },
+  "creditNotesLabel": "Notes (optional)",
+  "creditNotesHint": "Write anything that helps review the request",
+  "creditInfoMessage": "Your request will be sent to the warehouse with your pharmacy details. The warehouse sets the credit term and conditions, and you agree them off-platform. You can complete the current order in cash until they reply.",
+  "sendCreditRequestAction": "Send activation request",
+  "backToPaymentAction": "Back to payment",
+  "creditBackToPaymentAction": "Back to payment",
+  "creditBlockedActiveMessage": "Credit is already activated for your pharmacy with this warehouse, so you do not need to send a new request.",
+  "creditBlockedRequestedMessage": "A credit activation request was already sent and is waiting for the warehouse reply.",
+  "creditRequestSuccessTitle": "Credit request sent",
+  "creditRequestSuccessMessage": "We will notify you as soon as the warehouse replies to your request. Until then you can complete the order in cash.",
+  "creditRequestErrorTitle": "Request failed to send",
+  "creditRequestErrorMessage": "Something went wrong while sending your request to the warehouse. Try again.",
+  "notificationsTitle": "Notifications",
+  "notificationsEmptyTitle": "No notifications yet",
+  "notificationsEmptyMessage": "Updates about your orders or account will appear here.",
+  "notificationsUnreadLabel": "You have {count} unread notifications",
+  "@notificationsUnreadLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsPermissionTitle": "App notifications",
+  "notificationsPermissionMessage": "Turn on app notifications so order updates and important messages reach you in time.",
+  "notificationsPermissionAction": "Turn on notifications",
+  "notificationsStaleMessage": "Showing saved notifications. Check your connection and try again.",
+  "@notificationsStaleMessage": {
+    "description": "Shown above the inbox when the list comes from the saved cache because the connection failed"
   }
 }
