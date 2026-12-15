@@ -2,6 +2,8 @@
 
 How we build the pharmacy platform. Any team member or AI assistant reads this before touching code.
 
+Technical references that stay beside the code, read them for depth: `pharmacist_app/docs/core-foundation.md` explains every core piece and why, `pharmacist_app/docs/feature-template.md` is the copyable skeleton for a new feature. This memory bank is the layer above them: progress, decisions, ownership, state. Neither replaces the other.
+
 ## Stack
 
 - Flutter and Dart, latest stable only. Check pub.dev at addition time, never add a package from memory, never add an old or deprecated package.
