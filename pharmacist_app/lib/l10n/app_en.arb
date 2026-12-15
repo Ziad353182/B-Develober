@@ -4,6 +4,26 @@
   "@appTitle": {
     "description": "Application name shown in the task switcher and on screen"
   },
+  "homeGreeting": "Good morning",
+  "@homeGreeting": {
+    "description": "Greeting shown in the pharmacist home header"
+  },
+  "homeNotificationsLabel": "Notifications",
+  "@homeNotificationsLabel": {
+    "description": "Accessibility label for notifications in the home header"
+  },
+  "homeSearchHint": "Search for a medicine or pharmacy",
+  "@homeSearchHint": {
+    "description": "Hint shown inside the pharmacist home search field"
+  },
+  "homeUserNameTest": "ahmed",
+  "@homeUserNameTest": {
+    "description": "Temporary sample home-screen name; remove when real profile data is connected."
+  },
+  "homeNotificationCountTest": "13",
+  "@homeNotificationCountTest": {
+    "description": "Temporary sample home-screen notification count; remove when real data is connected."
+  },
   "errorNetwork": "No internet connection. Check your network and try again.",
   "@errorNetwork": {
     "description": "Shown when the device cannot reach the server"

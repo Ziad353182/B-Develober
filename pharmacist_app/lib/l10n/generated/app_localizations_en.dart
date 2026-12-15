@@ -13,6 +13,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Pharmacist';
 
   @override
+  String get homeGreeting => 'Good morning';
+
+  @override
+  String get homeNotificationsLabel => 'Notifications';
+
+  @override
+  String get homeSearchHint => 'Search for a medicine or pharmacy';
+
+  @override
+  String get homeUserNameTest => 'ahmed';
+
+  @override
+  String get homeNotificationCountTest => '13';
+
+  @override
   String get errorNetwork =>
       'No internet connection. Check your network and try again.';
 

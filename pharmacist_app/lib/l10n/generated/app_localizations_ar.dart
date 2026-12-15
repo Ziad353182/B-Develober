@@ -13,6 +13,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'الصيدلي';
 
   @override
+  String get homeGreeting => 'صباح الخير';
+
+  @override
+  String get homeNotificationsLabel => 'الإشعارات';
+
+  @override
+  String get homeSearchHint => 'ابحث عن دواء أو صيدلية';
+
+  @override
+  String get homeUserNameTest => 'ahmed';
+
+  @override
+  String get homeNotificationCountTest => '13';
+
+  @override
   String get errorNetwork =>
       'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم حاول مرة أخرى.';
 

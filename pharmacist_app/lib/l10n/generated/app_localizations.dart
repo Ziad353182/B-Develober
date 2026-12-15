@@ -104,6 +104,36 @@ abstract class AppLocalizations {
   /// **'Pharmacist'**
   String get appTitle;
 
+  /// Greeting shown in the pharmacist home header
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGreeting;
+
+  /// Accessibility label for notifications in the home header
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotificationsLabel;
+
+  /// Hint shown inside the pharmacist home search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a medicine or pharmacy'**
+  String get homeSearchHint;
+
+  /// Temporary sample home-screen name; remove when real profile data is connected.
+  ///
+  /// In en, this message translates to:
+  /// **'ahmed'**
+  String get homeUserNameTest;
+
+  /// Temporary sample home-screen notification count; remove when real data is connected.
+  ///
+  /// In en, this message translates to:
+  /// **'13'**
+  String get homeNotificationCountTest;
+
   /// Shown when the device cannot reach the server
   ///
   /// In en, this message translates to:

@@ -1,6 +1,11 @@
 {
   "@@locale": "ar",
   "appTitle": "الصيدلي",
+  "homeGreeting": "صباح الخير",
+  "homeNotificationsLabel": "الإشعارات",
+  "homeSearchHint": "ابحث عن دواء أو صيدلية",
+  "homeUserNameTest": "ahmed",
+  "homeNotificationCountTest": "13",
   "errorNetwork": "لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم حاول مرة أخرى.",
   "errorTimeout": "الاتصال يستغرق وقتًا طويلًا. يرجى المحاولة مرة أخرى.",
   "errorServer": "حدث خطأ لدينا. يرجى المحاولة لاحقًا.",

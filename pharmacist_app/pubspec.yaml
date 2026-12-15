@@ -134,6 +134,7 @@ flutter:
   # a non-APFS volume where macOS writes `._` sidecars that a directory entry
   # would bundle and `flutter_svg` would then fail to parse.
   assets:
+    - assets/images/
     - assets/icons/arrows_clockwise.svg
     - assets/icons/arrows_down_up.svg
     - assets/icons/asclepius.svg
