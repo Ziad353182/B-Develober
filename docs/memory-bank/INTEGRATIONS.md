@@ -1,5 +1,7 @@
 # Integrations
 
+Last updated: 2026-12-15.
+
 | Integration | Owner | Status | Failure behavior |
 |---|---|---|---|
 | Backend API | Backend team | Contract not delivered | Mock repositories behind domain ports |

@@ -1,5 +1,7 @@
 # Project
 
+Last updated: 2026-12-15.
+
 Pharmacy platform connecting pharmacies, drug warehouses, and patients.
 
 ## Apps

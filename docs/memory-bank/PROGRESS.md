@@ -1,6 +1,8 @@
 # Progress
 
-Last updated 2026-12-15. Facts with evidence only.
+Last updated: 2026-12-15.
+
+Facts with evidence only.
 
 ## Done
 

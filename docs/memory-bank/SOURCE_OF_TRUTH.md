@@ -1,5 +1,7 @@
 # Source of Truth
 
+Last updated: 2026-12-15.
+
 Which file owns which fact, and what wins in a conflict.
 
 | Fact | Owner file |

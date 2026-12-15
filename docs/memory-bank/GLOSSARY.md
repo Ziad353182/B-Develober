@@ -1,5 +1,7 @@
 # Glossary
 
+Last updated: 2026-12-15.
+
 One name per concept, Arabic and English, with the canonical code identifier. Use these names in code, docs, and chat. New terms get added here in the same change that introduces them.
 
 | Term | Arabic | Meaning | Code name |

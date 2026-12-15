@@ -1,5 +1,7 @@
 # Compliance
 
+Last updated: 2026-12-15.
+
 Regulated-domain boundaries. Owner sign-off required for changes here. Last reviewed 2026-12-15, pending senior confirmation of regulator specifics.
 
 Hard rules:

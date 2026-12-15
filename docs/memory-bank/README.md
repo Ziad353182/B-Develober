@@ -1,5 +1,7 @@
 # Memory Bank
 
+Last updated: 2026-12-15.
+
 This folder is the shared memory of the pharmacy platform project. It exists so every team member, and any AI assistant working with them, starts from the same facts instead of guessing.
 
 ## Read order
@@ -14,6 +16,14 @@ This folder is the shared memory of the pharmacy platform project. It exists so 
 8. `GLOSSARY.md` - one name per concept, Arabic and English, canonical code names.
 9. `ENVIRONMENTS.md` - backend, config, secrets handling, test accounts.
 10. `KNOWN_ISSUES.md` - latent problems, tech debt, do-not-touch list.
+11. `SOURCE_OF_TRUTH.md` - which file owns which fact, and what wins in a conflict.
+12. `HANDOFFS.md` - work transitions between people and AI sessions.
+13. `API_CONTRACTS.md` - backend contract state; unknown until backend delivers.
+14. `SECURITY.md` - secrets, patient data, and access boundaries.
+15. `TESTING.md` - test strategy, quality gates, and what done means.
+16. `COMPLIANCE.md` - regulated-domain boundaries and sign-off.
+17. `DOMAIN_RULES.md` - numbered, testable business rules.
+18. `INTEGRATIONS.md` - external services, owners, and failure behavior.
 
 ## Precedence when files disagree
 
@@ -33,7 +43,7 @@ DECISIONS over PROJECT over INSTRUCTIONS over FEATURES over PROGRESS over OPEN_Q
 - If a fact is not in this bank or the code, say unknown and add it to OPEN_QUESTIONS. Never infer.
 - Forbidden without a recorded accepted decision: schema or contract changes, new dependencies, touching auth or prescription flows, editing another owner's shared files.
 - Report format: files touched, assumptions made, evidence, items needing verification, next owner.
-- Every file header carries last verified date, verified by, and verified against commit, PR, or named person. A pull request that changes behavior updates the relevant file, checked in review.
+- Every file header carries its last updated date; claims inside carry their evidence, a commit, PR, test count, or named person. A pull request that changes behavior updates the relevant file, checked in review.
 
 ## Onboarding check
 

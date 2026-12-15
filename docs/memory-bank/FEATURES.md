@@ -1,5 +1,7 @@
 # Features
 
+Last updated: 2026-12-15.
+
 Complete feature and module inventory for both apps. Status words: PLANNED, READY, IN_PROGRESS, BLOCKED, IN_REVIEW, VERIFIED, DONE, CANCELLED. DONE means behavior, tests, and acceptance verified. Update this file in the same pull request that changes a status. Owner unknown is written as unknown, never guessed.
 
 ## Pharmacist app, 23 modules planned

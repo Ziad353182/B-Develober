@@ -1,5 +1,7 @@
 # Known Issues
 
+Last updated: 2026-12-15.
+
 Latent problems, tech debt, and do-not-touch knowledge. Newest first, with owner and unblock condition.
 
 - CI tests pharmacist_app only, even for patient_app changes. Seen on PR #6 check naming. Owner: team. Unblock: senior confirms CI matrix.

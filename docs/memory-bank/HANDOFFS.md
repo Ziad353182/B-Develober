@@ -1,5 +1,7 @@
 # Handoffs
 
+Last updated: 2026-12-15.
+
 Work transitions so context survives people and AI sessions. Newest first.
 
 Format per entry: date, from, to, what changed, why, evidence commit or PR, tests run, remaining work, risks, next owner and next action.

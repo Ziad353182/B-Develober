@@ -1,5 +1,7 @@
 # Open Questions
 
+Last updated: 2026-12-15.
+
 Questions waiting on a named owner. When answered, move the answer to DECISIONS.md with date and delete the question here.
 
 ## Senior and product

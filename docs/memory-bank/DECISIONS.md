@@ -1,5 +1,7 @@
 # Decisions
 
+Last updated: 2026-12-15.
+
 Settled decisions, newest first. Format: date, decision, decided by, replaces.
 
 - 2026-12-15: Loading skeletons use the skeletonizer package through one shared wrapper. Decided with senior agreement, confirmed by Mustafa. Replaces custom AppListShimmer as the target standard.

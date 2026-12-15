@@ -1,5 +1,7 @@
 # Domain Rules
 
+Last updated: 2026-12-15.
+
 Numbered, testable business rules. Reference the ID in code comments and tests. Source: requirements document and senior answers, dates in DECISIONS.md.
 
 - DR-01 Total price required and shown only when prescription available in full. Partial and unavailable carry no total price.

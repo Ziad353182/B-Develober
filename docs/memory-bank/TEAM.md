@@ -1,5 +1,7 @@
 # Team
 
+Last updated: 2026-12-15.
+
 | Person | Role | Owns |
 |---|---|---|
 | Ziad | Senior | Architecture and product decisions, final review, merges |
