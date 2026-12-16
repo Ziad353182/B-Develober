@@ -181,8 +181,7 @@ class _CreditSuccessView extends StatelessWidget {
 
     return AppScaffold(
       showBackButton: false,
-      body: Align(
-        alignment: const Alignment(0, 0.55),
+      body: _CenteredScrollBody(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -233,8 +232,7 @@ class _CreditErrorView extends StatelessWidget {
 
     return AppScaffold(
       showBackButton: false,
-      body: Align(
-        alignment: const Alignment(0, 0.55),
+      body: _CenteredScrollBody(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -268,6 +266,26 @@ class _CreditErrorView extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Keeps the success and failure cards at the design's lower-centre
+/// alignment while letting them scroll on short screens or large text.
+class _CenteredScrollBody extends StatelessWidget {
+  const _CenteredScrollBody({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Align(alignment: const Alignment(0, 0.55), child: child),
         ),
       ),
     );

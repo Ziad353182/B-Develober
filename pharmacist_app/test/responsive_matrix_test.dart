@@ -150,6 +150,7 @@ void main() {
 
   const geometries = <(String, Size)>[
     ('320 portrait', Size(320, 640)),
+    ('360 portrait', Size(360, 780)),
     ('375 portrait', Size(375, 812)),
     ('430 portrait', Size(430, 932)),
     ('320 landscape', Size(640, 320)),
@@ -253,8 +254,14 @@ void main() {
     registerWarehouseModule();
   }
 
-  Future<void> driveSendOffer(WidgetTester tester, Size size) async {
-    final chip = find.text('متوفر');
+  Future<void> driveSendOffer(
+    WidgetTester tester,
+    Size size, {
+    String availableLabel = 'متوفر',
+    String priceHint = 'السعر بالجنية المصري',
+    String sendLabel = 'ارسال العرض',
+  }) async {
+    final chip = find.text(availableLabel);
     await reveal(tester, chip, size);
     // On the surface is not enough: in landscape the chip can sit under
     // the fixed bottom button. ensureVisible lifts it into the scroll
@@ -263,14 +270,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(chip.first);
     await tester.pumpAndSettle();
-    final priceField = find.widgetWithText(
-      TextFormField,
-      'السعر بالجنية المصري',
-    );
+    final priceField = find.widgetWithText(TextFormField, priceHint);
     await reveal(tester, priceField, size);
     await tester.enterText(priceField, '250');
     await tester.pumpAndSettle();
-    final sendButton = find.text('ارسال العرض');
+    final sendButton = find.text(sendLabel);
     await reveal(tester, sendButton, size);
     await tester.tap(sendButton.first);
     await tester.pumpAndSettle();
@@ -795,6 +799,403 @@ void main() {
         lessThanOrEqualTo(640),
         reason: 'card width ${card.width} exceeds cap at $size',
       );
+    }
+  });
+
+  // English walk over every section 4 and 7 screen at 1.3 text scale,
+  // from 320 up to tablet width.
+  testWidgets('matrix english walk at 320, 360, 375 and tablet, scale 1.3', (
+    tester,
+  ) async {
+    const scale = 1.3;
+    const sizes = <(String, Size)>[
+      ('320', Size(320, 640)),
+      ('360', Size(360, 780)),
+      ('375', Size(375, 812)),
+      ('tablet', Size(768, 1024)),
+    ];
+    final l10n = await loadLocalizations(AppLocalizationConfig.english);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    for (final (sizeName, size) in sizes) {
+      setCombo(tester, size, scale);
+
+      // 01 loaded request list.
+      var label = 'en 01 $sizeName';
+      await usePatientMock();
+      await tester.pumpWidget(
+        harness(
+          PatientRequestListPage(onReviewRequest: (_) {}),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expectClean(tester, label);
+      expect(find.text(l10n.requestsTitle), findsWidgets);
+      await expectVisible(
+        tester,
+        find.text(l10n.requestReviewPrescription),
+        label,
+        size,
+        scroll: true,
+      );
+      expectClean(tester, label);
+
+      // 02 empty request list.
+      label = 'en 02 $sizeName';
+      await resetDependencies();
+      serviceLocator.registerSingleton<PatientRequestRepository>(
+        _EmptyRepository(),
+      );
+      registerPatientRequestModule();
+      await tester.pumpWidget(
+        harness(
+          PatientRequestListPage(onReviewRequest: (_) {}),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expectClean(tester, label);
+      await expectVisible(
+        tester,
+        find.text(l10n.requestsEmptyTitle),
+        label,
+        size,
+      );
+      await expectVisible(
+        tester,
+        find.text(l10n.requestsEmptyMessage),
+        label,
+        size,
+      );
+      expectClean(tester, label);
+
+      // 03 reply form.
+      label = 'en 03 $sizeName';
+      await usePatientMock();
+      await tester.pumpWidget(
+        harness(
+          PatientRequestDetailsPage(
+            requestId: 'req-001',
+            onOpenChosenOrder: (_) {},
+          ),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expectClean(tester, label);
+      await expectVisible(
+        tester,
+        find.text(l10n.attachedPrescriptionTitle),
+        label,
+        size,
+        scroll: true,
+      );
+      await expectVisible(tester, find.text(l10n.sendOfferAction), label, size);
+      expectClean(tester, label);
+
+      // 04 offer sent.
+      label = 'en 04 $sizeName';
+      await usePatientMock();
+      await tester.pumpWidget(
+        harness(
+          PatientRequestDetailsPage(
+            requestId: 'req-001',
+            onOpenChosenOrder: (_) {},
+          ),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await driveSendOffer(
+        tester,
+        size,
+        availableLabel: l10n.availabilityFull,
+        priceHint: l10n.prescriptionPriceHint,
+        sendLabel: l10n.sendOfferAction,
+      );
+      expectClean(tester, label);
+      await expectVisible(
+        tester,
+        find.text(l10n.sendSuccessTitle),
+        label,
+        size,
+        scroll: true,
+      );
+      await expectVisible(
+        tester,
+        find.text(l10n.viewRequestAction),
+        label,
+        size,
+        scroll: true,
+      );
+      expectClean(tester, label);
+
+      // 05 offer send failed.
+      label = 'en 05 $sizeName';
+      await resetDependencies();
+      serviceLocator.registerSingleton<PatientRequestRepository>(
+        _FailFirstSendRepository(MockPatientRequestRepository()),
+      );
+      registerPatientRequestModule();
+      await tester.pumpWidget(
+        harness(
+          PatientRequestDetailsPage(
+            requestId: 'req-001',
+            onOpenChosenOrder: (_) {},
+          ),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await driveSendOffer(
+        tester,
+        size,
+        availableLabel: l10n.availabilityFull,
+        priceHint: l10n.prescriptionPriceHint,
+        sendLabel: l10n.sendOfferAction,
+      );
+      expectClean(tester, label);
+      await expectVisible(
+        tester,
+        find.text(l10n.sendFailureTitle),
+        label,
+        size,
+        scroll: true,
+      );
+      await expectVisible(
+        tester,
+        find.text(l10n.actionRetry),
+        label,
+        size,
+        scroll: true,
+      );
+      expectClean(tester, label);
+
+      // 06 chosen order.
+      label = 'en 06 $sizeName';
+      await usePatientMock();
+      await tester.pumpWidget(
+        harness(
+          const ChosenOrderPage(requestId: 'req-001'),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expectClean(tester, label);
+      await expectVisible(
+        tester,
+        find.text(l10n.orderStatusTitle),
+        label,
+        size,
+        scroll: true,
+      );
+      await expectVisible(
+        tester,
+        find.text(l10n.orderSummaryTitle),
+        label,
+        size,
+        scroll: true,
+      );
+      await expectVisible(
+        tester,
+        find.text(l10n.patientInfoTitle),
+        label,
+        size,
+        scroll: true,
+      );
+      expectClean(tester, label);
+
+      // 07 chat sheet.
+      label = 'en 07 $sizeName';
+      await usePatientMock();
+      await tester.pumpWidget(
+        harness(
+          const ChosenOrderPage(requestId: 'req-001'),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('chosenOpenChat')));
+      await tester.pumpAndSettle();
+      expectClean(tester, label);
+      final chatField = find.widgetWithText(TextField, l10n.chatInputHint);
+      expect(chatField, findsOneWidget, reason: label);
+      final chatRect = tester.getRect(chatField);
+      expect(
+        chatRect.top >= -1 && chatRect.bottom <= size.height + 1,
+        isTrue,
+        reason: '$label chat input off surface: $chatRect',
+      );
+      await expectVisible(
+        tester,
+        find.byKey(const Key('chatSendButton')),
+        label,
+        size,
+      );
+      expectClean(tester, label);
+
+      // Section 7 screen 01: warehouse details.
+      label = 'en s7-01 $sizeName';
+      await useWarehouseMock();
+      await tester.pumpWidget(
+        harness(
+          WarehouseDetailsPage(
+            warehouseId: MockWarehouseRepository.primaryWarehouseId,
+            onRequestCredit: () async {},
+          ),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expectClean(tester, label);
+      await expectVisible(
+        tester,
+        find.text(l10n.creditRequestActivationAction),
+        label,
+        size,
+        scroll: true,
+      );
+      await expectVisible(
+        tester,
+        find.text(l10n.addToCartAction),
+        label,
+        size,
+        scroll: true,
+      );
+      expectClean(tester, label);
+
+      // Section 7 screen 02: credit request form.
+      label = 'en s7-02 $sizeName';
+      await useWarehouseMock();
+      await tester.pumpWidget(
+        harness(
+          CreditRequestPage(
+            warehouseId: MockWarehouseRepository.primaryWarehouseId,
+            onBackToPayment: () {},
+          ),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expectClean(tester, label);
+      await expectVisible(
+        tester,
+        find.text(l10n.creditNotesLabel),
+        label,
+        size,
+        scroll: true,
+      );
+      await expectVisible(
+        tester,
+        find.text(l10n.sendCreditRequestAction),
+        label,
+        size,
+      );
+      expectClean(tester, label);
+
+      // Section 7 screen 03: credit request sent.
+      label = 'en s7-03 $sizeName';
+      await useWarehouseMock();
+      await tester.pumpWidget(
+        harness(
+          CreditRequestPage(
+            warehouseId: MockWarehouseRepository.primaryWarehouseId,
+            onBackToPayment: () {},
+          ),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.sendCreditRequestAction));
+      await tester.pumpAndSettle();
+      expectClean(tester, label);
+      await expectVisible(
+        tester,
+        find.text(l10n.creditRequestSuccessTitle),
+        label,
+        size,
+        scroll: true,
+      );
+      await expectVisible(
+        tester,
+        find.text(l10n.creditBackToPaymentAction),
+        label,
+        size,
+        scroll: true,
+      );
+      expectClean(tester, label);
+
+      // Section 7 screen 04: credit send failed.
+      label = 'en s7-04 $sizeName';
+      await resetDependencies();
+      serviceLocator.registerSingleton<WarehouseRepository>(
+        _FakeWarehouseRepository(
+          warehouse: const Warehouse(
+            id: 'wh-fail',
+            name: 'Temporary failure warehouse',
+            distanceKm: 3,
+            coversArea: 'Giza',
+            creditStatus: CreditStatus.notActivated,
+          ),
+          failuresBeforeSuccess: 1,
+        ),
+      );
+      registerWarehouseModule();
+      await tester.pumpWidget(
+        harness(
+          CreditRequestPage(warehouseId: 'wh-fail', onBackToPayment: () {}),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.sendCreditRequestAction));
+      await tester.pumpAndSettle();
+      expectClean(tester, label);
+      await expectVisible(
+        tester,
+        find.text(l10n.creditRequestErrorTitle),
+        label,
+        size,
+        scroll: true,
+      );
+      await expectVisible(
+        tester,
+        find.text(l10n.actionRetry),
+        label,
+        size,
+        scroll: true,
+      );
+      expectClean(tester, label);
+
+      // Bottom navigation at 1.3 scale.
+      label = 'en bottomnav $sizeName';
+      setCombo(tester, size, scale);
+      await tester.pumpWidget(
+        harness(
+          AppBottomNavigationBar(
+            selectedDestination: AppBottomNavDestination.prescriptionRequest,
+            onDestinationSelected: (_) {},
+          ),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expectClean(tester, label);
+      for (final text in <String>[
+        l10n.navHome,
+        l10n.navCart,
+        l10n.navPrescriptionRequest,
+        l10n.navAccount,
+      ]) {
+        final paragraph = tester.renderObject<RenderParagraph>(find.text(text));
+        expect(
+          paragraph.didExceedMaxLines,
+          isFalse,
+          reason: '$label label "$text" truncated',
+        );
+      }
     }
   });
 }
