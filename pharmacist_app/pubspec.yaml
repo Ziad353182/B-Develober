@@ -194,6 +194,15 @@ flutter:
     - assets/icons/x.svg
     - assets/icons/x_circle.svg
 
+    # The register flow's illustrations. `review_pending.gif` is the
+    # designer's own animated artwork for the "under review" state, exported
+    # from the design file rather than re-created; `result_blob.svg` is the
+    # mint shape that sits behind both result illustrations. Declared file by
+    # file for the same reason as the icons above.
+    - assets/images/registration/review_pending.gif
+    - assets/images/registration/registration_rejected.png
+    - assets/images/registration/result_blob.svg
+
     # The branded loading animation, cut from the design's
     # illustration into the pieces that move. `source.svg` sits
     # beside them as the designer's original and is deliberately

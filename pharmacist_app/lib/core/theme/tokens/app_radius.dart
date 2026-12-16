@@ -36,7 +36,11 @@ abstract final class AppRadius {
   static const BorderRadius button = allLg;
 
   /// Text, select and search fields.
-  static const BorderRadius field = allSm;
+  ///
+  /// The design's Input component rounds to 24, which on its 42 pt box reads
+  /// as a capsule. Transcribed from the pharmacist register screens; if the
+  /// Design System file ever disagrees, it wins and this is the one edit.
+  static const BorderRadius field = allLg;
 
   /// Cards and sheets.
   static const BorderRadius card = allMd;

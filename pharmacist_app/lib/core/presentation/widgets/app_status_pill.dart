@@ -85,7 +85,7 @@ class AppStatusPill extends StatelessWidget {
         : AppDimensions.statusPillHeight;
     final textStyle = _isChip
         ? AppTypography.captionRegular
-        : AppTypography.captionSemiBold;
+        : AppTypography.captionMedium;
 
     return Container(
       height: height,

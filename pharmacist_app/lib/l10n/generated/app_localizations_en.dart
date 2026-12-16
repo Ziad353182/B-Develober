@@ -149,4 +149,170 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get routeNotFoundMessage =>
       'This link does not open anything in the app. It may be out of date.';
+
+  @override
+  String get registrationTitle => 'Register a new pharmacy';
+
+  @override
+  String get registrationSubtitle =>
+      'Enter the pharmacy\'s details. The administration reviews them before search and purchasing are enabled.';
+
+  @override
+  String get registrationPharmacyNameLabel => 'Pharmacy name';
+
+  @override
+  String get registrationPharmacyNameHint =>
+      'The pharmacy\'s name as it appears on the licence';
+
+  @override
+  String get registrationPharmacistNameLabel => 'Responsible pharmacist';
+
+  @override
+  String get registrationPharmacistNameHint => 'Full name';
+
+  @override
+  String get registrationPhoneLabel => 'Phone number';
+
+  @override
+  String get registrationPhoneHint => '01XXXXXXXXX';
+
+  @override
+  String get registrationLicenceNumberLabel => 'Licence number';
+
+  @override
+  String get registrationLicenceNumberHint => 'Practice licence number';
+
+  @override
+  String get registrationLicenceUploadTitle => 'Upload the licence';
+
+  @override
+  String get registrationLicenceUploadFormats => 'PDF, PNG or JPG';
+
+  @override
+  String get registrationLicenceUploadChange => 'Replace the file';
+
+  @override
+  String get registrationLicenceUploadSelected => 'Licence attached';
+
+  @override
+  String get registrationLocationLabel => 'Pharmacy location';
+
+  @override
+  String get registrationLocationTitle =>
+      'Pick the pharmacy\'s location on the map';
+
+  @override
+  String get registrationLocationSubtitle =>
+      'Used to work out which warehouses cover your area';
+
+  @override
+  String get registrationPasswordLabel => 'Password';
+
+  @override
+  String get registrationPasswordHint => 'At least 8 characters';
+
+  @override
+  String get registrationTermsAgreement =>
+      'I agree to the terms and conditions and the privacy policy';
+
+  @override
+  String get registrationSubmit => 'Send for review';
+
+  @override
+  String get registrationHaveAccount => 'Already have an account?';
+
+  @override
+  String get registrationSignIn => 'Sign in';
+
+  @override
+  String get registrationSubmitFailedTitle => 'The request could not be sent';
+
+  @override
+  String get registrationUnderReviewPill => 'Under review';
+
+  @override
+  String get registrationUnderReviewTitle => 'Your request is under review';
+
+  @override
+  String get registrationUnderReviewMessage =>
+      'We have received your details. The administration is reviewing your account and you will be notified once it is approved.';
+
+  @override
+  String get registrationUnderReviewIllustration =>
+      'A document being examined under a magnifying glass';
+
+  @override
+  String get registrationRejectedPill => 'Needs changes';
+
+  @override
+  String get registrationRejectedTitle => 'The request was not approved';
+
+  @override
+  String get registrationRejectedMessage =>
+      'Read the administration\'s notes below, then correct the details and send them again.';
+
+  @override
+  String get registrationRejectedIllustration =>
+      'A document marked as rejected';
+
+  @override
+  String get registrationAdminNotesTitle => 'Administration notes';
+
+  @override
+  String get registrationEditDetails => 'Edit the details';
+
+  @override
+  String get demoMapScreenPending =>
+      'Demo build: the map screen has not been built yet, so no location is attached.';
+
+  @override
+  String get loginTitle => 'Welcome back, doctor';
+
+  @override
+  String get loginSubtitle =>
+      'Sign in to the pharmacy\'s account to follow your orders and offers.';
+
+  @override
+  String get loginPhoneLabel => 'Phone number';
+
+  @override
+  String get loginPhoneHint => '01XXXXXXXXX';
+
+  @override
+  String get loginPasswordLabel => 'Password';
+
+  @override
+  String get loginPasswordHint => 'Enter your password';
+
+  @override
+  String get loginForgotPassword => 'Forgot your password?';
+
+  @override
+  String get loginSubmit => 'Sign in';
+
+  @override
+  String get loginNoAccount => 'Don\'t have an account?';
+
+  @override
+  String get loginRegisterPharmacy => 'Register your pharmacy';
+
+  @override
+  String get loginFailedTitle => 'Could not sign in';
+
+  @override
+  String get loginSuccessPill => 'Signed in';
+
+  @override
+  String get loginSuccessTitle => 'Welcome';
+
+  @override
+  String get loginSuccessMessage =>
+      'You are signed in. The home screen has not been built in this version.';
+
+  @override
+  String get loginSuccessIllustration => 'A tick inside a circle';
+
+  @override
+  String get demoForgotPasswordPending =>
+      'Demo build: the approved design has no password-recovery screen, so it has not been built.';
 }
