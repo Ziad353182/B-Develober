@@ -21,6 +21,8 @@ import '../../core/notifications/push_notification_service.dart';
 import '../../core/permissions/permission_service.dart';
 import '../../core/storage/key_value_storage_service.dart';
 import '../../core/storage/secure_storage_service.dart';
+import '../../features/auth/auth_module.dart';
+import '../../features/registration/registration_module.dart';
 
 /// The single service locator instance of the application.
 final GetIt serviceLocator = GetIt.instance;
@@ -130,9 +132,9 @@ Future<void> _registerCore() async {
 ///   registerOrdersModule();
 /// }
 /// ```
-// ignore: no-empty-block
 Future<void> registerFeatureModules() async {
-  // Nothing yet: no feature has been built.
+  registerAuthModule();
+  registerRegistrationModule();
 }
 
 /// Reads the bundle identity, tolerating a platform that cannot supply it.

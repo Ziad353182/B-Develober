@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../extensions/context_extensions.dart';
 import '../../theme/tokens/tokens.dart';
 import 'app_status_pill.dart';
+import 'media/app_animated_status_icon.dart';
 import 'media/app_icon.dart';
 
 /// An inline notice above or inside a screen's content.
@@ -60,11 +61,12 @@ class AppStatusBanner extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            AppIcon(
-              icon ?? _iconFor(status),
-              size: AppDimensions.iconSm,
-              color: palette.base,
-            ),
+            // Animated rather than drawn flat: a banner that appears at the
+            // head of a form the pharmacist is already reading is easy to
+            // miss, and the glyph's own motion is what catches the eye. It
+            // animates when it arrives and when its status changes, never on
+            // an unrelated rebuild — see `AppAnimatedStatusIcon`.
+            AppAnimatedStatusIcon(status: status, icon: icon),
             const SizedBox(width: AppSpacing.xs),
             Expanded(
               child: Column(
@@ -119,13 +121,4 @@ class AppStatusBanner extends StatelessWidget {
       ),
     );
   }
-
-  AppIconData _iconFor(AppStatus status) => switch (status) {
-    AppStatus.success => AppIcons.success,
-    AppStatus.warning => AppIcons.warning,
-    AppStatus.error => AppIcons.error,
-    AppStatus.info => AppIcons.info,
-    AppStatus.prescription => AppIcons.prescription,
-    AppStatus.neutral => AppIcons.info,
-  };
 }

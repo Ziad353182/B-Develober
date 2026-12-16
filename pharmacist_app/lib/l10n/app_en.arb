@@ -207,5 +207,161 @@
   "routeNotFoundMessage": "This link does not open anything in the app. It may be out of date.",
   "@routeNotFoundMessage": {
     "description": "Body of the unknown-route screen"
-  }
+  },
+  "registrationTitle": "Register a new pharmacy",
+  "@registrationTitle": {
+    "description": "Title of the pharmacy registration form"
+  },
+  "registrationSubtitle": "Enter the pharmacy's details. The administration reviews them before search and purchasing are enabled.",
+  "@registrationSubtitle": {
+    "description": "Explains what happens after the registration form is submitted"
+  },
+  "registrationPharmacyNameLabel": "Pharmacy name",
+  "@registrationPharmacyNameLabel": {
+    "description": "Label of the pharmacy name field"
+  },
+  "registrationPharmacyNameHint": "The pharmacy's name as it appears on the licence",
+  "@registrationPharmacyNameHint": {
+    "description": "Placeholder of the pharmacy name field"
+  },
+  "registrationPharmacistNameLabel": "Responsible pharmacist",
+  "@registrationPharmacistNameLabel": {
+    "description": "Label of the field naming the pharmacist accountable for the pharmacy"
+  },
+  "registrationPharmacistNameHint": "Full name",
+  "@registrationPharmacistNameHint": {
+    "description": "Placeholder of the responsible pharmacist field"
+  },
+  "registrationPhoneLabel": "Phone number",
+  "@registrationPhoneLabel": {
+    "description": "Label of the phone number field"
+  },
+  "registrationPhoneHint": "01XXXXXXXXX",
+  "@registrationPhoneHint": {
+    "description": "Placeholder showing the shape of an Egyptian mobile number"
+  },
+  "registrationLicenceNumberLabel": "Licence number",
+  "@registrationLicenceNumberLabel": {
+    "description": "Label of the practice licence number field"
+  },
+  "registrationLicenceNumberHint": "Practice licence number",
+  "@registrationLicenceNumberHint": {
+    "description": "Placeholder of the licence number field"
+  },
+  "registrationLicenceUploadTitle": "Upload the licence",
+  "@registrationLicenceUploadTitle": {
+    "description": "Call to action inside the licence upload box"
+  },
+  "registrationLicenceUploadFormats": "PDF, PNG or JPG",
+  "@registrationLicenceUploadFormats": {
+    "description": "The file types the licence upload accepts"
+  },
+  "registrationLicenceUploadChange": "Replace the file",
+  "@registrationLicenceUploadChange": {
+    "description": "Action that swaps an already attached licence file for another"
+  },
+  "registrationLicenceUploadSelected": "Licence attached",
+  "@registrationLicenceUploadSelected": {
+    "description": "Accessibility label of the upload box once a file is attached"
+  },
+  "registrationLocationLabel": "Pharmacy location",
+  "@registrationLocationLabel": {
+    "description": "Label above the control that opens the map"
+  },
+  "registrationLocationTitle": "Pick the pharmacy's location on the map",
+  "@registrationLocationTitle": {
+    "description": "Title of the row that opens the map picker"
+  },
+  "registrationLocationSubtitle": "Used to work out which warehouses cover your area",
+  "@registrationLocationSubtitle": {
+    "description": "Explains why the location is asked for"
+  },
+  "registrationPasswordLabel": "Password",
+  "@registrationPasswordLabel": {
+    "description": "Label of the password field on the registration form"
+  },
+  "registrationPasswordHint": "At least 8 characters",
+  "@registrationPasswordHint": {
+    "description": "Placeholder of the registration password field"
+  },
+  "registrationTermsAgreement": "I agree to the terms and conditions and the privacy policy",
+  "@registrationTermsAgreement": {
+    "description": "Label of the checkbox that accepts the terms"
+  },
+  "registrationSubmit": "Send for review",
+  "@registrationSubmit": {
+    "description": "Label of the button that submits the registration"
+  },
+  "registrationHaveAccount": "Already have an account?",
+  "@registrationHaveAccount": {
+    "description": "Precedes the link to the sign-in screen"
+  },
+  "registrationSignIn": "Sign in",
+  "@registrationSignIn": {
+    "description": "Link from the registration form to the sign-in screen"
+  },
+  "registrationSubmitFailedTitle": "The request could not be sent",
+  "@registrationSubmitFailedTitle": {
+    "description": "Title of the banner shown when submitting the registration failed"
+  },
+  "registrationUnderReviewPill": "Under review",
+  "@registrationUnderReviewPill": {
+    "description": "Status pill on the screen shown after a registration is submitted"
+  },
+  "registrationUnderReviewTitle": "Your request is under review",
+  "@registrationUnderReviewTitle": {
+    "description": "Title of the screen shown after a registration is submitted"
+  },
+  "registrationUnderReviewMessage": "We have received your details. The administration is reviewing your account and you will be notified once it is approved.",
+  "@registrationUnderReviewMessage": {
+    "description": "Body of the screen shown after a registration is submitted"
+  },
+  "registrationUnderReviewIllustration": "A document being examined under a magnifying glass",
+  "@registrationUnderReviewIllustration": {
+    "description": "Accessibility description of the under-review illustration"
+  },
+  "registrationRejectedPill": "Needs changes",
+  "@registrationRejectedPill": {
+    "description": "Status pill on the screen shown when a registration was sent back"
+  },
+  "registrationRejectedTitle": "The request was not approved",
+  "@registrationRejectedTitle": {
+    "description": "Title of the screen shown when a registration was sent back"
+  },
+  "registrationRejectedMessage": "Read the administration's notes below, then correct the details and send them again.",
+  "@registrationRejectedMessage": {
+    "description": "Body of the screen shown when a registration was sent back"
+  },
+  "registrationRejectedIllustration": "A document marked as rejected",
+  "@registrationRejectedIllustration": {
+    "description": "Accessibility description of the rejected illustration"
+  },
+  "registrationAdminNotesTitle": "Administration notes",
+  "@registrationAdminNotesTitle": {
+    "description": "Heading of the block carrying the reviewer's notes"
+  },
+  "registrationEditDetails": "Edit the details",
+  "@registrationEditDetails": {
+    "description": "Button that returns a rejected applicant to the registration form"
+  },
+  "demoMapScreenPending": "Demo build: the map screen has not been built yet, so no location is attached.",
+  "@demoMapScreenPending": {
+    "description": "Placeholder shown when the undesigned map picker is tapped. Remove with the demo data source."
+  },
+  "loginTitle": "Welcome back, doctor",
+  "loginSubtitle": "Sign in to the pharmacy's account to follow your orders and offers.",
+  "loginPhoneLabel": "Phone number",
+  "loginPhoneHint": "01XXXXXXXXX",
+  "loginPasswordLabel": "Password",
+  "loginPasswordHint": "Enter your password",
+  "loginForgotPassword": "Forgot your password?",
+  "loginSubmit": "Sign in",
+  "loginNoAccount": "Don't have an account?",
+  "loginRegisterPharmacy": "Register your pharmacy",
+  "loginFailedTitle": "Could not sign in",
+  "loginSuccessPill": "Signed in",
+  "loginSuccessTitle": "Welcome",
+  "loginSuccessMessage": "You are signed in. The home screen has not been built in this version.",
+  "loginSuccessIllustration": "A tick inside a circle",
+  "demoForgotPasswordPending": "Demo build: the approved design has no password-recovery screen, so it has not been built."
 }
