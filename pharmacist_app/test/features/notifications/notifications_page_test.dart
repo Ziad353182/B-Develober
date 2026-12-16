@@ -6,6 +6,7 @@ import 'package:flutter_notification_kit/src/data/notification_repository_impl.d
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pharmacist_app/app/di/service_locator.dart';
+import 'package:pharmacist_app/core/localization/app_localization_config.dart';
 import 'package:pharmacist_app/core/logging/app_logger.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
@@ -990,6 +991,104 @@ void main() {
       expect(find.byKey(notificationsEmptyIllustrationKey), findsOneWidget);
       expect(find.text(l10n.notificationsEmptyTitle), findsOneWidget);
       expect(find.text(l10n.notificationsEmptyMessage), findsOneWidget);
+    });
+
+    testWidgets('walks loaded, empty and loading states at 320 to tablet', (
+      tester,
+    ) async {
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+
+      const sizes = <(String, Size)>[
+        ('320', Size(320, 640)),
+        ('360', Size(360, 780)),
+        ('375', Size(375, 812)),
+        ('tablet', Size(768, 1024)),
+      ];
+      const locales = <Locale>[
+        AppLocalizationConfig.arabic,
+        AppLocalizationConfig.english,
+      ];
+
+      for (final locale in locales) {
+        final l10n = await loadLocalizations(locale);
+        for (final (sizeName, size) in sizes) {
+          final label = 'notifications ${locale.languageCode} $sizeName';
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = size;
+
+          final loadedCubit = _cubitFor(
+            MockPharmacistNotificationRemoteDataSource(),
+          );
+          addTearDown(loadedCubit.close);
+          await tester.pumpWidget(
+            testHarness(
+              NotificationsPage(
+                key: UniqueKey(),
+                cubit: loadedCubit,
+                notificationService: _FakeNotificationService(
+                  NotificationPermissionStatus.granted,
+                ),
+                onOpenRoute: (_) {},
+                now: () => MockPharmacistNotificationRemoteDataSource.seededNow,
+              ),
+              locale: locale,
+              textScaleFactor: 1.3,
+              freshApp: true,
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: '$label loaded');
+          expect(find.byType(NotificationTile), findsWidgets, reason: label);
+          expect(find.text(l10n.notificationsToday), findsOneWidget);
+
+          final emptyCubit = _cubitFor(_EmptyRemote());
+          addTearDown(emptyCubit.close);
+          await tester.pumpWidget(
+            testHarness(
+              NotificationsPage(
+                key: UniqueKey(),
+                cubit: emptyCubit,
+                notificationService: _FakeNotificationService(
+                  NotificationPermissionStatus.granted,
+                ),
+                onOpenRoute: (_) {},
+              ),
+              locale: locale,
+              textScaleFactor: 1.3,
+              freshApp: true,
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: '$label empty');
+          expect(find.text(l10n.notificationsEmptyTitle), findsOneWidget);
+          expect(find.byKey(notificationsEmptyIllustrationKey), findsOneWidget);
+
+          final pending = _PendingRemote();
+          final loadingCubit = _cubitFor(pending);
+          addTearDown(loadingCubit.close);
+          await tester.pumpWidget(
+            testHarness(
+              NotificationsPage(
+                key: UniqueKey(),
+                cubit: loadingCubit,
+                notificationService: _FakeNotificationService(
+                  NotificationPermissionStatus.granted,
+                ),
+                onOpenRoute: (_) {},
+              ),
+              locale: locale,
+              textScaleFactor: 1.3,
+              freshApp: true,
+            ),
+          );
+          await tester.pump();
+          expect(tester.takeException(), isNull, reason: '$label loading');
+          expect(find.byType(AppSkeleton), findsOneWidget);
+          pending.gate.complete(const <AppNotification>[]);
+          await tester.pumpAndSettle();
+        }
+      }
     });
   });
 }
