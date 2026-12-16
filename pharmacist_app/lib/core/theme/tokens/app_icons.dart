@@ -42,6 +42,12 @@ abstract final class AppIcons {
     isDirectional: true,
   );
 
+  /// The home destination of the bottom navigation bar.
+  static const AppIconData home = AppIconData('$_base/house.svg');
+
+  /// The cart destination of the bottom navigation bar.
+  static const AppIconData cart = AppIconData('$_base/basket.svg');
+
   static const AppIconData close = AppIconData('$_base/x.svg');
   static const AppIconData menu = AppIconData('$_base/list.svg');
 
@@ -155,6 +161,8 @@ abstract final class AppIcons {
     back,
     forward,
     chevronEnd,
+    home,
+    cart,
     close,
     menu,
     expand,

@@ -350,6 +350,635 @@ abstract class AppLocalizations {
   /// **'This link does not open anything in the app. It may be out of date.'**
   String get routeNotFoundMessage;
 
+  /// Label of the home destination in the bottom navigation bar
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Label of the cart destination in the bottom navigation bar
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get navCart;
+
+  /// Label of the raised centre destination in the bottom navigation bar
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription request'**
+  String get navPrescriptionRequest;
+
+  /// Label of the account destination in the bottom navigation bar
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get navAccount;
+
+  /// Title of the prescription request list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription requests'**
+  String get requestsTitle;
+
+  /// Filter chip showing every prescription request
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get requestFilterAll;
+
+  /// Filter chip showing only new prescription requests
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get requestFilterNew;
+
+  /// Filter chip showing delivered prescription requests
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get requestFilterDelivered;
+
+  /// Filter chip showing cancelled prescription requests
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get requestFilterCancelled;
+
+  /// Button on a request card that opens the request details
+  ///
+  /// In en, this message translates to:
+  /// **'Review prescription'**
+  String get requestReviewPrescription;
+
+  /// Request identifier line on a request card
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine request {number}'**
+  String requestNumberLabel(String number);
+
+  /// Area and distance line on a request card
+  ///
+  /// In en, this message translates to:
+  /// **'{area} · {distance} away'**
+  String requestAreaAndDistance(String area, String distance);
+
+  /// How long ago a request arrived, on its card
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Just now} =1{1 minute ago} other{{count} minutes ago}}'**
+  String requestMinutesAgo(int count);
+
+  /// Countdown badge on a new request card, remaining response time as minutes:seconds
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} min left'**
+  String requestCountdownBadge(String remaining);
+
+  /// Badge shown on a request whose response deadline has passed
+  ///
+  /// In en, this message translates to:
+  /// **'Response window closed'**
+  String get requestResponseExpired;
+
+  /// Title of the empty prescription request list
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet!'**
+  String get requestsEmptyTitle;
+
+  /// Explanation under the empty prescription request list title
+  ///
+  /// In en, this message translates to:
+  /// **'When a patient sends you a prescription, you will find the request here.'**
+  String get requestsEmptyMessage;
+
+  /// Unit word for a distance under one kilometre
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get requestDistanceMetre;
+
+  /// Unit word for a distance of one kilometre or more
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get requestDistanceKilometre;
+
+  /// No description provided for @requestDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request details'**
+  String get requestDetailsTitle;
+
+  /// No description provided for @attachedPrescriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached prescription'**
+  String get attachedPrescriptionTitle;
+
+  /// No description provided for @attachedPrescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the prescription manually, then set each medicine availability and price.'**
+  String get attachedPrescriptionHint;
+
+  /// No description provided for @patientNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient notes'**
+  String get patientNotesTitle;
+
+  /// No description provided for @availabilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item availability'**
+  String get availabilityTitle;
+
+  /// No description provided for @availabilityFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availabilityFull;
+
+  /// No description provided for @availabilityPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get availabilityPartial;
+
+  /// No description provided for @availabilityUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get availabilityUnavailable;
+
+  /// No description provided for @prescriptionPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription price'**
+  String get prescriptionPriceLabel;
+
+  /// No description provided for @prescriptionPriceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Price in Egyptian pounds'**
+  String get prescriptionPriceHint;
+
+  /// No description provided for @pharmacistNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacist notes'**
+  String get pharmacistNotesLabel;
+
+  /// No description provided for @pharmacistNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note to the patient when an alternative or clarification is available'**
+  String get pharmacistNotesHint;
+
+  /// No description provided for @sendOfferAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send offer'**
+  String get sendOfferAction;
+
+  /// No description provided for @availabilityRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the item availability first.'**
+  String get availabilityRequiredMessage;
+
+  /// No description provided for @priceRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A price is required when the full prescription is available.'**
+  String get priceRequiredMessage;
+
+  /// No description provided for @pricePositiveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price greater than zero.'**
+  String get pricePositiveMessage;
+
+  /// No description provided for @priceNotAllowedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A price is shown only when the full prescription is available.'**
+  String get priceNotAllowedMessage;
+
+  /// No description provided for @sendSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply was sent'**
+  String get sendSuccessTitle;
+
+  /// No description provided for @sendSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the patient to choose. If they pick your pharmacy, you will receive their details, prescription and address.'**
+  String get sendSuccessMessage;
+
+  /// No description provided for @viewRequestAction.
+  ///
+  /// In en, this message translates to:
+  /// **'View request'**
+  String get viewRequestAction;
+
+  /// No description provided for @backToOffersAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to offers'**
+  String get backToOffersAction;
+
+  /// No description provided for @sendFailureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending failed'**
+  String get sendFailureTitle;
+
+  /// No description provided for @sendFailureMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while sending your reply. Try again and you will continue where you stopped.'**
+  String get sendFailureMessage;
+
+  /// No description provided for @retrySendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retrySendAction;
+
+  /// No description provided for @orderStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order status'**
+  String get orderStatusTitle;
+
+  /// No description provided for @orderStatusChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen'**
+  String get orderStatusChosen;
+
+  /// No description provided for @orderStatusPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get orderStatusPreparing;
+
+  /// No description provided for @orderStatusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for pickup'**
+  String get orderStatusReady;
+
+  /// No description provided for @orderStatusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get orderStatusDelivered;
+
+  /// No description provided for @orderTodayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {time}'**
+  String orderTodayAt(String time);
+
+  /// No description provided for @orderSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order summary'**
+  String get orderSummaryTitle;
+
+  /// No description provided for @onePrescriptionImage.
+  ///
+  /// In en, this message translates to:
+  /// **'One image'**
+  String get onePrescriptionImage;
+
+  /// No description provided for @viewPrescriptionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'View prescription'**
+  String get viewPrescriptionAction;
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notesTitle;
+
+  /// No description provided for @noNotesText.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get noNotesText;
+
+  /// No description provided for @patientInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient details'**
+  String get patientInfoTitle;
+
+  /// No description provided for @patientNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get patientNameLabel;
+
+  /// No description provided for @patientPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get patientPhoneLabel;
+
+  /// No description provided for @patientAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get patientAddressLabel;
+
+  /// No description provided for @openOnMapAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on map'**
+  String get openOnMapAction;
+
+  /// No description provided for @contactHiddenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient details appear after the patient chooses your pharmacy.'**
+  String get contactHiddenMessage;
+
+  /// No description provided for @chatOpenTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient chat'**
+  String get chatOpenTooltip;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with {name}'**
+  String chatTitle(String name);
+
+  /// No description provided for @chatToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chatToday;
+
+  /// No description provided for @chatInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your message...'**
+  String get chatInputHint;
+
+  /// No description provided for @chatSendTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get chatSendTooltip;
+
+  /// No description provided for @warehouseSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a medicine'**
+  String get warehouseSearchHint;
+
+  /// No description provided for @creditCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit purchase'**
+  String get creditCardTitle;
+
+  /// No description provided for @creditNotActivatedForPharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Not activated for your pharmacy'**
+  String get creditNotActivatedForPharmacy;
+
+  /// No description provided for @creditCardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the warehouse to open credit for your pharmacy. The warehouse sets the term and the conditions, and you agree them off-platform.'**
+  String get creditCardDescription;
+
+  /// No description provided for @creditRequestActivationAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Request credit activation'**
+  String get creditRequestActivationAction;
+
+  /// No description provided for @creditBadgeNotActivatedSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit not activated'**
+  String get creditBadgeNotActivatedSummary;
+
+  /// No description provided for @creditBadgeActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit activated'**
+  String get creditBadgeActive;
+
+  /// No description provided for @creditBadgeRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit under review'**
+  String get creditBadgeRequested;
+
+  /// No description provided for @creditBadgeRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit rejected'**
+  String get creditBadgeRejected;
+
+  /// No description provided for @warehouseProductsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse products'**
+  String get warehouseProductsTitle;
+
+  /// No description provided for @warehouseProductsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} products'**
+  String warehouseProductsCount(int count);
+
+  /// No description provided for @discountBadgeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off'**
+  String discountBadgeLabel(String percent);
+
+  /// No description provided for @pricePerPackSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'per pack'**
+  String get pricePerPackSuffix;
+
+  /// No description provided for @currencyPoundShort.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get currencyPoundShort;
+
+  /// No description provided for @warehouseLowStockNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {count} packs left'**
+  String warehouseLowStockNote(int count);
+
+  /// No description provided for @addToCartAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get addToCartAction;
+
+  /// No description provided for @warehouseSearchEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching results'**
+  String get warehouseSearchEmptyTitle;
+
+  /// No description provided for @warehouseSearchEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No products match your search. Try another word.'**
+  String get warehouseSearchEmptyMessage;
+
+  /// No description provided for @creditRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request credit activation'**
+  String get creditRequestTitle;
+
+  /// No description provided for @warehouseCoverText.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} • covers {covers}'**
+  String warehouseCoverText(String distance, String covers);
+
+  /// No description provided for @creditNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get creditNotesLabel;
+
+  /// No description provided for @creditNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write anything that helps review the request'**
+  String get creditNotesHint;
+
+  /// No description provided for @creditInfoMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request will be sent to the warehouse with your pharmacy details. The warehouse sets the credit term and conditions, and you agree them off-platform. You can complete the current order in cash until they reply.'**
+  String get creditInfoMessage;
+
+  /// No description provided for @sendCreditRequestAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send activation request'**
+  String get sendCreditRequestAction;
+
+  /// No description provided for @backToPaymentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to payment'**
+  String get backToPaymentAction;
+
+  /// No description provided for @creditBackToPaymentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to payment'**
+  String get creditBackToPaymentAction;
+
+  /// No description provided for @creditBlockedActiveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit is already activated for your pharmacy with this warehouse, so you do not need to send a new request.'**
+  String get creditBlockedActiveMessage;
+
+  /// No description provided for @creditBlockedRequestedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A credit activation request was already sent and is waiting for the warehouse reply.'**
+  String get creditBlockedRequestedMessage;
+
+  /// No description provided for @creditRequestSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit request sent'**
+  String get creditRequestSuccessTitle;
+
+  /// No description provided for @creditRequestSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We will notify you as soon as the warehouse replies to your request. Until then you can complete the order in cash.'**
+  String get creditRequestSuccessMessage;
+
+  /// No description provided for @creditRequestErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request failed to send'**
+  String get creditRequestErrorTitle;
+
+  /// No description provided for @creditRequestErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while sending your request to the warehouse. Try again.'**
+  String get creditRequestErrorMessage;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates about your orders or account will appear here.'**
+  String get notificationsEmptyMessage;
+
+  /// No description provided for @notificationsUnreadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {count} unread notifications'**
+  String notificationsUnreadLabel(String count);
+
+  /// No description provided for @notificationsPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App notifications'**
+  String get notificationsPermissionTitle;
+
+  /// No description provided for @notificationsPermissionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on app notifications so order updates and important messages reach you in time.'**
+  String get notificationsPermissionMessage;
+
+  /// No description provided for @notificationsPermissionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get notificationsPermissionAction;
+
+  /// Shown above the inbox when the list comes from the saved cache because the connection failed
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved notifications. Check your connection and try again.'**
+  String get notificationsStaleMessage;
   /// No description provided for @notificationsTitle.
   ///
   /// In en, this message translates to:

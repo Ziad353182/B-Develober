@@ -19,8 +19,15 @@ Widget testHarness(
   Widget child, {
   Locale locale = AppLocalizationConfig.arabic,
   Size? surfaceSize,
+  double textScaleFactor = 1,
+  bool freshApp = false,
 }) {
   final app = MaterialApp(
+    // Only the matrix loops opt in: pumping combination after combination
+    // in one test would otherwise reuse the Navigator (and any sheet route
+    // left open on it) from the previous pump. Tests that pump again to
+    // animate a widget need the opposite: the same app, updated.
+    key: freshApp ? UniqueKey() : null,
     locale: locale,
     theme: AppTheme.light,
     localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -28,7 +35,13 @@ Widget testHarness(
       ...GlobalMaterialLocalizations.delegates,
     ],
     supportedLocales: AppLocalizationConfig.supportedLocales,
-    home: Scaffold(body: child),
+    home: Builder(
+      builder: (context) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(textScaleFactor)),
+        child: Scaffold(body: child),
+      ),
+    ),
   );
 
   if (surfaceSize == null) {

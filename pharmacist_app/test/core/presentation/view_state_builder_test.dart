@@ -28,7 +28,7 @@ void main() {
           builderFor(const ViewState<List<String>>.initial(), locale: locale),
         );
 
-        expect(find.byType(AppListShimmer), findsNothing);
+        expect(find.byType(AppSkeleton), findsNothing);
         expect(find.byType(AppMessageState), findsNothing);
       });
 
@@ -37,7 +37,8 @@ void main() {
           builderFor(const ViewState<List<String>>.loading(), locale: locale),
         );
 
-        expect(find.byType(AppListShimmer), findsOneWidget);
+        expect(find.byType(AppSkeleton), findsOneWidget);
+        expect(find.byType(AppListTile), findsWidgets);
       });
 
       testWidgets('success renders the content', (tester) async {

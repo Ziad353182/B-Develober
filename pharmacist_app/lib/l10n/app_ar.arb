@@ -70,6 +70,148 @@
   "imageUnavailable": "تعذّر عرض الصورة",
   "routeNotFoundTitle": "الصفحة غير موجودة",
   "routeNotFoundMessage": "هذا الرابط لا يفتح أي شيء في التطبيق. قد يكون قديماً.",
+  "navHome": "الرئيسية",
+  "navCart": "السلة",
+  "navPrescriptionRequest": "طلب روشتة",
+  "navAccount": "حسابي",
+  "requestsTitle": "طلبات روشتة",
+  "requestFilterAll": "الكل",
+  "requestFilterNew": "جديدة",
+  "requestFilterDelivered": "تم التسليم",
+  "requestFilterCancelled": "ملغي",
+  "requestReviewPrescription": "راجع الروشتة",
+  "requestNumberLabel": "طلب دواء {number}",
+  "@requestNumberLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "requestAreaAndDistance": "{area} · يبعد {distance}",
+  "@requestAreaAndDistance": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "requestMinutesAgo": "{count, plural, =0{منذ لحظات} =1{منذ دقيقة واحدة} =2{منذ دقيقتين} few{منذ {count} دقائق} many{منذ {count} دقيقة} other{منذ {count} دقيقة}}",
+  "@requestMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestCountdownBadge": "متبقي {remaining} د",
+  "@requestCountdownBadge": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "requestResponseExpired": "انتهى وقت الرد",
+  "requestsEmptyTitle": "لم يتم ارسال طلبات بعد!",
+  "requestsEmptyMessage": "أول ما مريض يبعتلك روشتة، هتلاقي طلبه هنا.",
+  "requestDistanceMetre": "متر",
+  "requestDistanceKilometre": "كم",
+  "requestDetailsTitle": "تفاصيل الطلب",
+  "attachedPrescriptionTitle": "الروشتة المرفقة",
+  "attachedPrescriptionHint": "راجع الروشتة يدويًا ثم حدّد توفر كل دواء وسعره.",
+  "patientNotesTitle": "ملاحظات المريض",
+  "availabilityTitle": "توفر السلع",
+  "availabilityFull": "متوفر",
+  "availabilityPartial": "جزئي",
+  "availabilityUnavailable": "غير متوفر",
+  "prescriptionPriceLabel": "سعر الروشتة",
+  "prescriptionPriceHint": "السعر بالجنية المصري",
+  "pharmacistNotesLabel": "ملاحظات الصيدلي",
+  "pharmacistNotesHint": "اكتب ملاحظة للمريض في حالة توفر بديل او توضيح",
+  "sendOfferAction": "ارسال العرض",
+  "availabilityRequiredMessage": "اختر توفر السلع أولًا.",
+  "priceRequiredMessage": "السعر مطلوب عند توفر الروشتة كاملة.",
+  "pricePositiveMessage": "أدخل سعرًا أكبر من صفر.",
+  "priceNotAllowedMessage": "السعر يظهر فقط عند توفر الروشتة كاملة.",
+  "sendSuccessTitle": "تم إرسال ردك",
+  "sendSuccessMessage": "في انتظار اختيار المريض. إذا اختار صيدليتك ستصلك بياناته وروشتته وعنوانه.",
+  "viewRequestAction": "عرض الطلب",
+  "backToOffersAction": "العودة للعروض",
+  "sendFailureTitle": "فشل ارسال الرد",
+  "sendFailureMessage": "حصلت مشكلة واحنا بنبعت ردك. جرب تاني، وهتكمل من حيث وقفت.",
+  "retrySendAction": "اعادة المحاولة",
+  "orderStatusTitle": "حالة الطلب",
+  "orderStatusChosen": "تم الاختيار",
+  "orderStatusPreparing": "قيد التجهيز",
+  "orderStatusReady": "جاهز للاستلام",
+  "orderStatusDelivered": "تم التسليم",
+  "orderTodayAt": "اليوم، {time}",
+  "@orderTodayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSummaryTitle": "ملخص الطلب",
+  "onePrescriptionImage": "صورة واحدة",
+  "viewPrescriptionAction": "عرض الروشتة",
+  "notesTitle": "ملاحظات",
+  "noNotesText": "لا يوجد",
+  "patientInfoTitle": "بيانات المريض",
+  "patientNameLabel": "الاسم",
+  "patientPhoneLabel": "رقم الهاتف",
+  "patientAddressLabel": "العنوان",
+  "openOnMapAction": "فتح علي الخريطة",
+  "contactHiddenMessage": "بيانات المريض تظهر بعد اختيار المريض لصيدليتك.",
+  "chatOpenTooltip": "محادثة المريض",
+  "chatTitle": "محادثة {name}",
+  "@chatTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatToday": "اليوم",
+  "chatInputHint": "اكتب رسالتك...",
+  "chatSendTooltip": "إرسال الرسالة",
+  "warehouseSearchHint": "ابحث عن دواء",
+  "creditCardTitle": "الشراء الآجل",
+  "creditNotActivatedForPharmacy": "غير مفعّل لصيدليتك",
+  "creditCardDescription": "اطلب من المخزن فتح الآجل لصيدليتك، المخزن هو اللي يحدد المدة والشروط، وبتتفقوا عليها خارج المنصة.",
+  "creditRequestActivationAction": "طلب تفعيل الآجل",
+  "creditBadgeNotActivatedSummary": "الآجل غير مفعّل",
+  "creditBadgeActive": "الآجل مفعّل",
+  "creditBadgeRequested": "الآجل قيد المراجعة",
+  "creditBadgeRejected": "الآجل مرفوض",
+  "warehouseProductsTitle": "منتجات المخزن",
+  "warehouseProductsCount": "{count} منتج",
+  "discountBadgeLabel": "خصم {percent}%",
+  "pricePerPackSuffix": "للعلبة",
+  "currencyPoundShort": "ج.م",
+  "warehouseLowStockNote": "متبقي {count} عبوة",
+  "addToCartAction": "أضف للسلة",
+  "warehouseSearchEmptyTitle": "لا توجد نتائج مطابقة",
+  "warehouseSearchEmptyMessage": "لا توجد منتجات مطابقة لبحثك. جرّب كلمة أخرى.",
+  "creditRequestTitle": "طلب تفعيل الآجل",
+  "warehouseCoverText": "{distance} • يغطي {covers}",
+  "creditNotesLabel": "ملاحظات (اختياري)",
+  "creditNotesHint": "اكتب أي معلومة تساعد في مراجعة الطلب",
+  "creditInfoMessage": "هيتبعت طلبك مع بيانات صيدليتك للمخزن. المخزن هو اللي يحدد مدة الآجل وشروطه، وبتتفقوا عليها خارج المنصة. تقدر تكمل الطلب الحالي نقدًا لحد ما يرد.",
+  "sendCreditRequestAction": "إرسال طلب التفعيل",
+  "backToPaymentAction": "رجوع للدفع",
+  "creditBackToPaymentAction": "العودة للدفع",
+  "creditBlockedActiveMessage": "الآجل مفعّل لصيدليتك مع هذا المخزن بالفعل، فلا تحتاج لإرسال طلب جديد.",
+  "creditBlockedRequestedMessage": "تم إرسال طلب تفعيل الآجل بالفعل، وفي انتظار رد المخزن.",
+  "creditRequestSuccessTitle": "تم إرسال طلب الشراء الآجل",
+  "creditRequestSuccessMessage": "هنبلغك أول ما المخزن يرد على طلبك، لحد وقتها تقدر تكمل الطلب نقدًا.",
+  "creditRequestErrorTitle": "فشل ارسال الطلب",
+  "creditRequestErrorMessage": "حصلت مشكلة أثناء إرسال طلبك للمخزن. جرّب تاني.",
   "notificationsTitle": "الإشعارات",
   "notificationsEmptyTitle": "لا توجد إشعارات بعد",
   "notificationsEmptyMessage": "أول ما يوصلك تحديث عن طلباتك أو حسابك، هتلاقيه هنا.",
