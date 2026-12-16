@@ -1,4 +1,30 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required for every build, not just debug. It was previously declared
+         only in the debug and profile manifests, which Flutter adds for the
+         tooling's own connection; a release build merged none of them and so
+         shipped with no network access at all. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Photographing a prescription or a pharmacy licence. `permission_handler`
+         can only request a permission the manifest declares. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+
+    <!-- Picking an existing image. READ_MEDIA_IMAGES is the Android 13+ form;
+         READ_EXTERNAL_STORAGE is kept for older devices and capped below 33 so
+         the broad permission is not requested where the narrow one exists. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"/>
+
+    <!-- Coarse location only: the product lists nearby warehouses, which does
+         not need a precise fix, and asking for one the app does not use is a
+         permission the pharmacist is right to refuse. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+
+    <!-- Order and dispute notifications. Runtime-requested from Android 13. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
     <application
         android:label="Pharmacist"
         android:name="${applicationName}"

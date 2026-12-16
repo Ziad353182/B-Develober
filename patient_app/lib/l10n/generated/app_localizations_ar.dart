@@ -37,4 +37,36 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionRetry => 'إعادة المحاولة';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsEmptyTitle => 'لا توجد إشعارات بعد';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'أول ما يوصلك تحديث عن طلباتك، هتلاقيه هنا.';
+
+  @override
+  String notificationsUnreadLabel(String count) {
+    return 'لديك $count إشعارات غير مقروءة';
+  }
+
+  @override
+  String get notificationsPermissionTitle => 'إشعارات التطبيق';
+
+  @override
+  String get notificationsPermissionMessage =>
+      'فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.';
+
+  @override
+  String get notificationsPermissionAction => 'تفعيل الإشعارات';
+
+  @override
+  String get permissionOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get notificationsStaleMessage =>
+      'عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى.';
 }

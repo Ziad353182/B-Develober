@@ -1,0 +1,60 @@
+name: Flutter CI
+
+# Runs on every pull request, and on pushes to the long-lived branches so a
+# merge that breaks the build is caught even when nothing is open against it.
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+# A second push to the same pull request cancels the run still in flight: the
+# older result is about code nobody will merge.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pharmacist_app:
+    name: Analyze and test (pharmacist_app)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: pharmacist_app
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # Pinned to the version the project is developed against. A floating
+          # "stable" turns an unrelated Flutter release into a red build on a
+          # pull request that did not touch the app.
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify formatting
+        # `dart format` rewrites files; `--set-exit-if-changed` makes it a check
+        # instead, so CI reports unformatted code rather than silently fixing it.
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Verify generated sources are current
+        # freezed and json_serializable outputs are committed. Regenerating
+        # here and failing on a diff catches a model changed without its
+        # generated file, which otherwise only breaks on someone else's machine.
+        run: |
+          dart run build_runner build
+          flutter gen-l10n
+          git diff --exit-code
+
+      - name: Analyze
+        # The project's analysis_options.yaml treats unused imports, missing
+        # awaits and dead code as errors, so this is a real gate.
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test

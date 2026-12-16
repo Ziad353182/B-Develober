@@ -30,15 +30,22 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  material_ui: ^1.1.0
+  material_ui: ^1.13.0
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_localizations:
     sdk: flutter
-  intl: any
+  # Pinned rather than `any`: the formatters depend on `NumberFormat` and
+  # `DateFormat` patterns, and `flutter_localizations` constrains intl to a
+  # narrow range. `any` resolves to whatever that constraint happens to allow
+  # today, which makes a date format change arrive with an unrelated upgrade.
+  intl: ^0.20.3
   flutter_bloc: ^9.1.3
+  # Direct, not transitive: feature states extend Equatable in app code, so
+  # the app owns this constraint instead of inheriting flutter_bloc's.
+  equatable: ^3.0.0
   go_router: ^18.2.0
   get_it: ^9.3.0
   dio: ^5.11.1
@@ -46,6 +53,34 @@ dependencies:
   shared_preferences: ^2.5.6
   freezed_annotation: ^3.1.0
   json_annotation: ^4.12.0
+
+  # Renders the design's icon set, which ships as SVG. The icons are drawn as
+  # vectors rather than bundled into a font because the set is still being
+  # extended: a new glyph is a file, not a regenerated font with a new
+  # codepoint map that every call site has to agree on.
+  flutter_svg: ^2.6.0
+
+  # Reports whether the device has a network path. Not whether the backend is
+  # reachable: see `NetworkStatus`.
+  connectivity_plus: ^7.3.2
+
+  # Camera, photo library, location and notification permissions. Requested in
+  # context, never at launch.
+  permission_handler: ^13.1.1
+
+  # Local notification toolkit. Pinned to the kit master commit the app was
+  # integrated against; bump the ref deliberately, with the kit tests green.
+  flutter_notification_kit:
+    git:
+      url: https://github.com/mostafasayed118/flutter-notification-kit.git
+      ref: 415b33ec22083c13a6467c3a28594619f7a99b39
+  hive_ce: ^2.25.0
+  path_provider: ^2.1.6
+
+  # Supplies the running version and build number to the client-info header and
+  # to the force-update gate.
+  package_info_plus: ^10.2.2
+  skeletonizer: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -61,6 +96,18 @@ dev_dependencies:
   freezed: ^4.0.3
   json_serializable: ^6.15.2
 
+  # Test doubles without code generation, which keeps a mock next to the test
+  # that needs it.
+  mocktail: ^1.0.5
+
+  # Test-only: `app_icons_test.dart` reads pubspec.yaml to check that every
+  # icon a role names is actually declared to the bundler. A path can exist on
+  # disk and still be missing from a built app.
+  yaml: ^3.1.3
+
+  # Asserts the sequence of states a cubit emits, rather than its last one.
+  bloc_test: ^10.0.2
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
@@ -73,6 +120,123 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Readex Pro, the family the design file uses. Bundled as four static
+  # weights rather than fetched with `google_fonts`: the first screen a
+  # pharmacist sees is Arabic, and a font downloaded at launch means that
+  # screen renders in a fallback face, or not at all on a cold start with no
+  # connection. One file per weight, so nothing is synthesised.
+  #
+  # The files are declared individually rather than through an `assets:`
+  # directory entry, because the checkout lives on a non-APFS volume where
+  # macOS writes `._` sidecars that a directory entry would bundle.
+  fonts:
+    - family: ReadexPro
+      fonts:
+        - asset: assets/fonts/ReadexPro-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/ReadexPro-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ReadexPro-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ReadexPro-Bold.ttf
+          weight: 700
+
+  # The design's icon set, as SVG. Declared file by file rather than through
+  # an `assets: assets/icons/` directory entry, because the checkout lives on
+  # a non-APFS volume where macOS writes `._` sidecars that a directory entry
+  # would bundle and `flutter_svg` would then fail to parse.
+  assets:
+    - assets/illustrations/credit_request_failure.png
+    - assets/illustrations/credit_request_success.png
+    - assets/icons/arrows_clockwise.svg
+    - assets/icons/arrows_down_up.svg
+    - assets/icons/asclepius.svg
+    - assets/icons/basket.svg
+    - assets/icons/bell.svg
+    - assets/icons/calendar_blank.svg
+    - assets/icons/camera.svg
+    - assets/icons/caret_down.svg
+    - assets/icons/caret_left.svg
+    - assets/icons/caret_right.svg
+    - assets/icons/caret_up.svg
+    - assets/icons/chat_circle_text.svg
+    - assets/icons/check.svg
+    - assets/icons/check_circle.svg
+    - assets/icons/clock.svg
+    - assets/icons/copy_simple.svg
+    - assets/icons/cube.svg
+    - assets/icons/dots_three_vertical.svg
+    - assets/icons/eye.svg
+    - assets/icons/eye_slash.svg
+    - assets/icons/factory.svg
+    - assets/icons/faders.svg
+    - assets/icons/file_text.svg
+    - assets/icons/gear.svg
+    - assets/icons/headset.svg
+    - assets/icons/house.svg
+    - assets/icons/image.svg
+    - assets/icons/info.svg
+    - assets/icons/list.svg
+    - assets/icons/list_checks.svg
+    - assets/icons/lock_key.svg
+    - assets/icons/magnifying_glass.svg
+    - assets/icons/map_pin.svg
+    - assets/icons/microphone.svg
+    - assets/icons/minus.svg
+    - assets/icons/note.svg
+    - assets/icons/package.svg
+    - assets/icons/paper_plane_tilt.svg
+    - assets/icons/pencil.svg
+    - assets/icons/phone.svg
+    - assets/icons/pill.svg
+    - assets/icons/plus.svg
+    - assets/icons/receipt.svg
+    - assets/icons/robot.svg
+    - assets/icons/scales.svg
+    - assets/icons/share_network.svg
+    - assets/icons/shield_check.svg
+    - assets/icons/sign_out.svg
+    - assets/icons/storefront.svg
+    - assets/icons/tag.svg
+    - assets/icons/translate.svg
+    - assets/icons/trash.svg
+    - assets/icons/tray_arrow_down.svg
+    - assets/icons/user.svg
+    - assets/icons/users.svg
+    - assets/icons/warehouse.svg
+    - assets/icons/warning.svg
+    - assets/icons/warning_circle.svg
+    - assets/icons/wifi_slash.svg
+    - assets/icons/x.svg
+    - assets/icons/x_circle.svg
+
+    # The register flow's illustrations. `review_pending.gif` is the
+    # designer's own animated artwork for the "under review" state, exported
+    # from the design file rather than re-created; `result_blob.svg` is the
+    # mint shape that sits behind both result illustrations. Declared file by
+    # file for the same reason as the icons above.
+    - assets/images/registration/review_pending.gif
+    - assets/images/registration/review_pending_still.png
+    - assets/images/registration/registration_rejected.gif
+    - assets/images/registration/registration_rejected.png
+    - assets/images/auth/auth_scene.png
+    - assets/images/auth/login_success.gif
+    - assets/images/auth/login_success_still.png
+    - assets/images/registration/result_blob.svg
+
+    # The branded loading animation, cut from the design's
+    # illustration into the pieces that move. `source.svg` sits
+    # beside them as the designer's original and is deliberately
+    # not bundled: it is 1.2 MB of flattened bitmap.
+    - assets/animations/loading/basket.png
+    - assets/animations/loading/item_1.png
+    - assets/animations/loading/item_2.png
+    - assets/animations/loading/item_3.png
+    - assets/animations/loading/item_4.png
+    - assets/animations/loading/item_5.png
+    - assets/animations/loading/item_6.png
+    - assets/animations/loading/item_7.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:

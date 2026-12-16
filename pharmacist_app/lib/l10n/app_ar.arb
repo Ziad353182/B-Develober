@@ -7,6 +7,337 @@
   "errorUnauthorized": "انتهت الجلسة. يرجى تسجيل الدخول مرة أخرى.",
   "errorForbidden": "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
   "errorValidation": "يرجى مراجعة البيانات المُدخلة.",
+  "errorStorage": "تعذّر حفظ البيانات على هذا الجهاز.",
   "errorUnexpected": "حدث خطأ غير متوقع.",
-  "actionRetry": "إعادة المحاولة"
+  "stateEmptyTitle": "لا توجد بيانات بعد",
+  "stateErrorTitle": "حدث خطأ ما",
+  "stateOfflineTitle": "أنت غير متصل بالإنترنت",
+  "actionRetry": "إعادة المحاولة",
+  "actionCancel": "إلغاء",
+  "actionConfirm": "تأكيد",
+  "actionOk": "حسنًا",
+  "actionClose": "إغلاق",
+  "actionClear": "مسح",
+  "actionSearch": "بحث",
+  "actionShowPassword": "إظهار كلمة المرور",
+  "actionHidePassword": "إخفاء كلمة المرور",
+  "actionSelect": "اختر",
+  "actionLoading": "جارٍ التحميل",
+  "validationRequired": "هذا الحقل مطلوب.",
+  "validationPhone": "أدخل رقم هاتف محمول صحيحًا، مثل ٠١٠١٢٣٤٥٦٧٨.",
+  "validationEmail": "أدخل بريدًا إلكترونيًا صحيحًا.",
+  "validationPasswordLength": "يجب ألا تقل كلمة المرور عن {count} أحرف.",
+  "@validationPasswordLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "validationPasswordMatch": "كلمتا المرور غير متطابقتين.",
+  "validationNumber": "أدخل رقمًا صحيحًا.",
+  "validationMinimum": "يجب ألا تقل القيمة عن {value}.",
+  "@validationMinimum": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "validationMaximum": "يجب ألا تزيد القيمة عن {value}.",
+  "@validationMaximum": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "validationMinLength": "أدخل {count} أحرف على الأقل.",
+  "@validationMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "updateRequiredTitle": "التحديث مطلوب",
+  "updateRequiredMessage": "هذا الإصدار لم يعد مدعومًا. حدّث التطبيق للمتابعة.",
+  "updateAvailableMessage": "يتوفر إصدار جديد من التطبيق.",
+  "permissionDeniedTitle": "الإذن مطلوب",
+  "permissionOpenSettings": "فتح الإعدادات",
+  "imageUnavailable": "تعذّر عرض الصورة",
+  "routeNotFoundTitle": "الصفحة غير موجودة",
+  "routeNotFoundMessage": "هذا الرابط لا يفتح أي شيء في التطبيق. قد يكون قديماً.",
+  "navHome": "الرئيسية",
+  "navCart": "السلة",
+  "navPrescriptionRequest": "طلب روشتة",
+  "navAccount": "حسابي",
+  "requestsTitle": "طلبات روشتة",
+  "requestFilterAll": "الكل",
+  "requestFilterNew": "جديدة",
+  "requestFilterDelivered": "تم التسليم",
+  "requestFilterCancelled": "ملغي",
+  "requestReviewPrescription": "راجع الروشتة",
+  "requestNumberLabel": "طلب دواء {number}",
+  "@requestNumberLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "requestAreaAndDistance": "{area} · يبعد {distance}",
+  "@requestAreaAndDistance": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "requestMinutesAgo": "{count, plural, =0{منذ لحظات} =1{منذ دقيقة واحدة} =2{منذ دقيقتين} few{منذ {count} دقائق} many{منذ {count} دقيقة} other{منذ {count} دقيقة}}",
+  "@requestMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestCountdownBadge": "متبقي {remaining} د",
+  "@requestCountdownBadge": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "requestResponseExpired": "انتهى وقت الرد",
+  "requestsEmptyTitle": "لم يتم ارسال طلبات بعد!",
+  "requestsEmptyMessage": "أول ما مريض يبعتلك روشتة، هتلاقي طلبه هنا.",
+  "requestDistanceMetre": "متر",
+  "requestDistanceKilometre": "كم",
+  "requestDetailsTitle": "تفاصيل الطلب",
+  "attachedPrescriptionTitle": "الروشتة المرفقة",
+  "attachedPrescriptionHint": "راجع الروشتة يدويًا ثم حدّد توفر كل دواء وسعره.",
+  "patientNotesTitle": "ملاحظات المريض",
+  "availabilityTitle": "توفر السلع",
+  "availabilityFull": "متوفر",
+  "availabilityPartial": "جزئي",
+  "availabilityUnavailable": "غير متوفر",
+  "prescriptionPriceLabel": "سعر الروشتة",
+  "prescriptionPriceHint": "السعر بالجنية المصري",
+  "pharmacistNotesLabel": "ملاحظات الصيدلي",
+  "pharmacistNotesHint": "اكتب ملاحظة للمريض في حالة توفر بديل او توضيح",
+  "sendOfferAction": "ارسال العرض",
+  "availabilityRequiredMessage": "اختر توفر السلع أولًا.",
+  "priceRequiredMessage": "السعر مطلوب عند توفر الروشتة كاملة.",
+  "pricePositiveMessage": "أدخل سعرًا أكبر من صفر.",
+  "priceNotAllowedMessage": "السعر يظهر فقط عند توفر الروشتة كاملة.",
+  "sendSuccessTitle": "تم إرسال ردك",
+  "sendSuccessMessage": "في انتظار اختيار المريض. إذا اختار صيدليتك ستصلك بياناته وروشتته وعنوانه.",
+  "viewRequestAction": "عرض الطلب",
+  "backToOffersAction": "العودة للعروض",
+  "sendFailureTitle": "فشل ارسال الرد",
+  "sendFailureMessage": "حصلت مشكلة واحنا بنبعت ردك. جرب تاني، وهتكمل من حيث وقفت.",
+  "retrySendAction": "اعادة المحاولة",
+  "orderStatusTitle": "حالة الطلب",
+  "orderStatusChosen": "تم الاختيار",
+  "orderStatusPreparing": "قيد التجهيز",
+  "orderStatusReady": "جاهز للاستلام",
+  "orderStatusDelivered": "تم التسليم",
+  "orderTodayAt": "اليوم، {time}",
+  "@orderTodayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSummaryTitle": "ملخص الطلب",
+  "onePrescriptionImage": "صورة واحدة",
+  "viewPrescriptionAction": "عرض الروشتة",
+  "notesTitle": "ملاحظات",
+  "noNotesText": "لا يوجد",
+  "patientInfoTitle": "بيانات المريض",
+  "patientNameLabel": "الاسم",
+  "patientPhoneLabel": "رقم الهاتف",
+  "patientAddressLabel": "العنوان",
+  "openOnMapAction": "فتح علي الخريطة",
+  "contactHiddenMessage": "بيانات المريض تظهر بعد اختيار المريض لصيدليتك.",
+  "chatOpenTooltip": "محادثة المريض",
+  "chatTitle": "محادثة {name}",
+  "@chatTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatToday": "اليوم",
+  "chatInputHint": "اكتب رسالتك...",
+  "chatSendTooltip": "إرسال الرسالة",
+  "warehouseSearchHint": "ابحث عن دواء",
+  "creditCardTitle": "الشراء الآجل",
+  "creditNotActivatedForPharmacy": "غير مفعّل لصيدليتك",
+  "creditCardDescription": "اطلب من المخزن فتح الآجل لصيدليتك، المخزن هو اللي يحدد المدة والشروط، وبتتفقوا عليها خارج المنصة.",
+  "creditRequestActivationAction": "طلب تفعيل الآجل",
+  "creditBadgeNotActivatedSummary": "الآجل غير مفعّل",
+  "creditBadgeActive": "الآجل مفعّل",
+  "creditBadgeRequested": "الآجل قيد المراجعة",
+  "creditBadgeRejected": "الآجل مرفوض",
+  "warehouseProductsTitle": "منتجات المخزن",
+  "warehouseProductsCount": "{count} منتج",
+  "discountBadgeLabel": "خصم {percent}%",
+  "pricePerPackSuffix": "للعلبة",
+  "currencyPoundShort": "ج.م",
+  "warehouseLowStockNote": "متبقي {count} عبوة",
+  "addToCartAction": "أضف للسلة",
+  "warehouseSearchEmptyTitle": "لا توجد نتائج مطابقة",
+  "warehouseSearchEmptyMessage": "لا توجد منتجات مطابقة لبحثك. جرّب كلمة أخرى.",
+  "creditRequestTitle": "طلب تفعيل الآجل",
+  "warehouseCoverText": "{distance} • يغطي {covers}",
+  "creditNotesLabel": "ملاحظات (اختياري)",
+  "creditNotesHint": "اكتب أي معلومة تساعد في مراجعة الطلب",
+  "creditInfoMessage": "هيتبعت طلبك مع بيانات صيدليتك للمخزن. المخزن هو اللي يحدد مدة الآجل وشروطه، وبتتفقوا عليها خارج المنصة. تقدر تكمل الطلب الحالي نقدًا لحد ما يرد.",
+  "sendCreditRequestAction": "إرسال طلب التفعيل",
+  "backToPaymentAction": "رجوع للدفع",
+  "creditBackToPaymentAction": "العودة للدفع",
+  "creditBlockedActiveMessage": "الآجل مفعّل لصيدليتك مع هذا المخزن بالفعل، فلا تحتاج لإرسال طلب جديد.",
+  "creditBlockedRequestedMessage": "تم إرسال طلب تفعيل الآجل بالفعل، وفي انتظار رد المخزن.",
+  "creditRequestSuccessTitle": "تم إرسال طلب الشراء الآجل",
+  "creditRequestSuccessMessage": "هنبلغك أول ما المخزن يرد على طلبك، لحد وقتها تقدر تكمل الطلب نقدًا.",
+  "creditRequestErrorTitle": "فشل ارسال الطلب",
+  "creditRequestErrorMessage": "حصلت مشكلة أثناء إرسال طلبك للمخزن. جرّب تاني.",
+  "notificationsTitle": "الإشعارات",
+  "notificationsEmptyTitle": "لا توجد إشعارات بعد",
+  "notificationsEmptyMessage": "أول ما يوصلك تحديث عن طلباتك أو حسابك، هتلاقيه هنا.",
+  "notificationsUnreadLabel": "لديك {count} إشعارات غير مقروءة",
+  "@notificationsUnreadLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsPermissionTitle": "إشعارات التطبيق",
+  "notificationsPermissionMessage": "فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.",
+  "notificationsPermissionAction": "تفعيل الإشعارات",
+  "notificationsStaleMessage": "عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى.",
+  "registrationTitle": "تسجيل صيدلية جديدة",
+  "registrationSubtitle": "أدخل بيانات الصيدلية. سيتم مراجعتها من الإدارة قبل تفعيل البحث والشراء.",
+  "registrationPharmacyNameLabel": "اسم الصيدلية",
+  "registrationPharmacyNameHint": "اسم الصيدلية كما في الترخيص",
+  "registrationPharmacistNameLabel": "اسم الصيدلي المسؤول",
+  "registrationPharmacistNameHint": "الاسم بالكامل",
+  "registrationPhoneLabel": "رقم الهاتف",
+  "registrationPhoneHint": "01XXXXXXXXX",
+  "registrationLicenceNumberLabel": "رقم الترخيص",
+  "registrationLicenceNumberHint": "رقم ترخيص مزاولة المهنة",
+  "registrationLicenceUploadTitle": "ارفع صورة الترخيص",
+  "registrationLicenceUploadFormats": "JPG أو PNG أو PDF",
+  "registrationLicenceUploadChange": "تغيير الملف",
+  "registrationLicenceUploadSelected": "تم إرفاق الترخيص",
+  "registrationLocationLabel": "موقع الصيدلية",
+  "registrationLocationTitle": "حدد موقع الصيدلية على الخريطة",
+  "registrationLocationSubtitle": "يُستخدم لتحديد المخازن التي تغطي منطقتك",
+  "registrationPasswordLabel": "كلمة المرور",
+  "registrationPasswordHint": "8 أحرف على الأقل",
+  "registrationTermsAgreement": "أوافق على الشروط والأحكام وسياسة الخصوصية",
+  "registrationSubmit": "إرسال للمراجعة",
+  "registrationHaveAccount": "لديك حساب؟",
+  "registrationSignIn": "تسجيل الدخول",
+  "registrationSubmitFailedTitle": "تعذّر إرسال الطلب",
+  "registrationUnderReviewPill": "قيد المراجعة",
+  "registrationUnderReviewTitle": "طلبك قيد المراجعة",
+  "registrationUnderReviewMessage": "تم استلام بياناتك بنجاح , تقوم الادارة بمراجعة حسابك وسيتم اشعارك بالموافقة",
+  "registrationUnderReviewIllustration": "مستند تتم مراجعته بعدسة مكبّرة",
+  "registrationRejectedPill": "يحتاج تعديل",
+  "registrationRejectedTitle": "لم تتم الموافقة على الطلب",
+  "registrationRejectedMessage": "راجع ملاحظات الإدارة أدناه، ثم عدّل البيانات وأعد الإرسال.",
+  "registrationRejectedIllustration": "مستند مرفوض",
+  "registrationAdminNotesTitle": "ملاحظات الإدارة",
+  "registrationEditDetails": "تعديل البيانات",
+  "demoMapScreenPending": "نسخة تجريبية: شاشة الخريطة لم تُنفَّذ بعد، فلن يُرفق أي موقع.",
+  "loginTitle": "أهلاً بعودتك يا دكتور",
+  "@loginTitle": {
+    "description": "The sign-in screen's heading"
+  },
+  "loginSubtitle": "سجل الدخول لحساب الصيدلية لمتابعة الطلبات والعروض",
+  "@loginSubtitle": {
+    "description": "The sentence under the sign-in heading"
+  },
+  "loginPhoneLabel": "البريد الإلكتروني أو رقم الهاتف",
+  "@loginPhoneLabel": {
+    "description": "Label of the sign-in phone field"
+  },
+  "loginPhoneHint": "اكتب بريدك أو رقم هاتفك",
+  "@loginPhoneHint": {
+    "description": "Placeholder of the sign-in phone field"
+  },
+  "loginPasswordLabel": "كلمة المرور",
+  "@loginPasswordLabel": {
+    "description": "Label of the sign-in password field"
+  },
+  "loginPasswordHint": "أدخل كلمة المرور",
+  "@loginPasswordHint": {
+    "description": "Placeholder of the sign-in password field"
+  },
+  "loginForgotPassword": "نسيت كلمة المرور؟",
+  "@loginForgotPassword": {
+    "description": "Link to password recovery"
+  },
+  "loginSubmit": "تسجيل الدخول",
+  "@loginSubmit": {
+    "description": "The sign-in button"
+  },
+  "loginNoAccount": "ليس لديك حساب؟",
+  "@loginNoAccount": {
+    "description": "Start of the line that leads to registration"
+  },
+  "loginRegisterPharmacy": "سجّل صيدليتك",
+  "@loginRegisterPharmacy": {
+    "description": "Link from sign-in to the registration form"
+  },
+  "loginFailedTitle": "تعذّر تسجيل الدخول",
+  "@loginFailedTitle": {
+    "description": "Title of the banner shown when signing in fails"
+  },
+  "loginSuccessPill": "تم تسجيل الدخول",
+  "@loginSuccessPill": {
+    "description": "Status pill on the sign-in success screen"
+  },
+  "loginSuccessTitle": "أهلاً بك",
+  "@loginSuccessTitle": {
+    "description": "Heading of the sign-in success screen"
+  },
+  "loginSuccessMessage": "تم تسجيل الدخول بنجاح. الشاشة الرئيسية لم تُنفَّذ بعد في هذه النسخة.",
+  "@loginSuccessMessage": {
+    "description": "Message of the sign-in success screen"
+  },
+  "loginSuccessIllustration": "علامة صح داخل دائرة",
+  "@loginSuccessIllustration": {
+    "description": "Describes the sign-in success icon for a screen reader"
+  },
+  "authRecoveryTitle": "نسيت كلمة المرور؟",
+  "authRecoverySubtitle": "اكتب رقم هاتف الصيدلية وهنبدأ معاك خطوات استعادة الحساب.",
+  "authRecoverySubmit": "إرسال الطلب",
+  "authRecoveryRemembered": "فاكر كلمة المرور؟",
+  "authRecoveryBackToSignIn": "ارجع لتسجيل الدخول",
+  "authRecoveryFailedTitle": "تعذّر إرسال الطلب",
+  "authRecoverySentPill": "تم الاستلام",
+  "authRecoverySentTitle": "استلمنا طلبك",
+  "authRecoverySentMessage": "وصلنا طلب استعادة الحساب المسجّل برقم {phone}. هنتواصل معاك بخطوات تغيير كلمة المرور.",
+  "@authRecoverySentMessage": {
+    "description": "Confirms a recovery request was received. Deliberately claims no mechanism: no code, no link, no inbox. Rewrite this one string when the backend settles how recovery works.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "authRecoverySentIllustration": "رسمة توضح استلام طلب استعادة كلمة المرور"
 }

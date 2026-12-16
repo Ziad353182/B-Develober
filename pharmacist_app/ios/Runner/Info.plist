@@ -14,6 +14,16 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<!-- The languages the bundle ships. Without this iOS reports only the
+	     development region in `preferredLocalizations`, so a device set to
+	     Arabic is offered English and the app opens in the wrong language on a
+	     first launch. Arabic is listed first because it is the product's
+	     primary language. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ar</string>
+		<string>en</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>pharmacist_app</string>
 	<key>CFBundlePackageType</key>
@@ -26,6 +36,18 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- Usage descriptions. iOS terminates the app outright when a permission
+	     is requested without one, so these are required for
+	     `PermissionService` to work rather than optional polish. The wording is
+	     what the system alert shows, so it states the purpose plainly; iOS
+	     localises these through InfoPlist.strings, which is still to be added.
+	     -->
+	<key>NSCameraUsageDescription</key>
+	<string>Used to photograph prescriptions and your pharmacy licence.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Used to attach a prescription or a document you have already saved.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Used to show warehouses near your pharmacy.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -28,12 +28,577 @@
   "@errorValidation": {
     "description": "Shown when the backend rejects submitted fields"
   },
+  "errorStorage": "The app could not save your data on this device.",
+  "@errorStorage": {
+    "description": "Shown when secure storage or preferences fail to read or write"
+  },
   "errorUnexpected": "An unexpected error occurred.",
   "@errorUnexpected": {
     "description": "Fallback error message"
   },
+  "stateEmptyTitle": "Nothing here yet",
+  "@stateEmptyTitle": {
+    "description": "Title of the empty state, shown when a request succeeded and returned no items"
+  },
+  "stateErrorTitle": "Something went wrong",
+  "@stateErrorTitle": {
+    "description": "Title of the error state, shown above the failure message"
+  },
+  "stateOfflineTitle": "You are offline",
+  "@stateOfflineTitle": {
+    "description": "Title of the offline state, shown when the device cannot reach the server"
+  },
   "actionRetry": "Try again",
   "@actionRetry": {
     "description": "Label of the button that repeats a failed operation"
-  }
+  },
+  "actionCancel": "Cancel",
+  "@actionCancel": {
+    "description": "Dismisses a dialog without performing its action"
+  },
+  "actionConfirm": "Confirm",
+  "@actionConfirm": {
+    "description": "Performs the action a confirmation dialog describes"
+  },
+  "actionOk": "OK",
+  "@actionOk": {
+    "description": "Dismisses an informational dialog"
+  },
+  "actionClose": "Close",
+  "@actionClose": {
+    "description": "Tooltip of the button that closes a sheet or a dialog"
+  },
+  "actionClear": "Clear",
+  "@actionClear": {
+    "description": "Tooltip of the button that empties a search field"
+  },
+  "actionSearch": "Search",
+  "@actionSearch": {
+    "description": "Placeholder and label of a search field"
+  },
+  "actionShowPassword": "Show password",
+  "@actionShowPassword": {
+    "description": "Tooltip of the control that reveals a password"
+  },
+  "actionHidePassword": "Hide password",
+  "@actionHidePassword": {
+    "description": "Tooltip of the control that hides a password"
+  },
+  "actionSelect": "Select",
+  "@actionSelect": {
+    "description": "Placeholder of a select field with no value chosen"
+  },
+  "actionLoading": "Loading",
+  "@actionLoading": {
+    "description": "Accessibility label of a progress indicator"
+  },
+  "validationRequired": "This field is required.",
+  "@validationRequired": {
+    "description": "Shown when a required field is left empty"
+  },
+  "validationPhone": "Enter a valid mobile number, for example 01012345678.",
+  "@validationPhone": {
+    "description": "Shown when a mobile number does not match the Egyptian format"
+  },
+  "validationEmail": "Enter a valid email address.",
+  "@validationEmail": {
+    "description": "Shown when an email address is malformed"
+  },
+  "validationPasswordLength": "The password must be at least {count} characters.",
+  "@validationPasswordLength": {
+    "description": "Shown when a password is shorter than the minimum",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "validationPasswordMatch": "The two passwords do not match.",
+  "@validationPasswordMatch": {
+    "description": "Shown when a password confirmation differs from the password"
+  },
+  "validationNumber": "Enter a valid number.",
+  "@validationNumber": {
+    "description": "Shown when a numeric field contains something other than a number"
+  },
+  "validationMinimum": "The value must be at least {value}.",
+  "@validationMinimum": {
+    "description": "Shown when a number is below the allowed minimum",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "validationMaximum": "The value must be at most {value}.",
+  "@validationMaximum": {
+    "description": "Shown when a number is above the allowed maximum",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "validationMinLength": "Enter at least {count} characters.",
+  "@validationMinLength": {
+    "description": "Shown when a text field is shorter than the minimum length",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Name of the Arabic language, always written in Arabic"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of the English language, always written in English"
+  },
+  "updateRequiredTitle": "Update required",
+  "@updateRequiredTitle": {
+    "description": "Title of the screen shown when the installed version is below the required minimum"
+  },
+  "updateRequiredMessage": "This version is no longer supported. Update the app to continue.",
+  "@updateRequiredMessage": {
+    "description": "Body of the forced update screen"
+  },
+  "updateAvailableMessage": "A new version is available.",
+  "@updateAvailableMessage": {
+    "description": "Body of the optional update prompt"
+  },
+  "permissionDeniedTitle": "Permission needed",
+  "@permissionDeniedTitle": {
+    "description": "Title shown when a device permission was refused"
+  },
+  "permissionOpenSettings": "Open settings",
+  "@permissionOpenSettings": {
+    "description": "Sends the user to the system settings page for this app"
+  },
+  "imageUnavailable": "Image unavailable",
+  "@imageUnavailable": {
+    "description": "Accessibility label shown in place of an image that failed to load"
+  },
+  "routeNotFoundTitle": "Page not found",
+  "@routeNotFoundTitle": {
+    "description": "Title shown when a deep link points at a route that does not exist"
+  },
+  "routeNotFoundMessage": "This link does not open anything in the app. It may be out of date.",
+  "@routeNotFoundMessage": {
+    "description": "Body of the unknown-route screen"
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Label of the home destination in the bottom navigation bar"
+  },
+  "navCart": "Cart",
+  "@navCart": {
+    "description": "Label of the cart destination in the bottom navigation bar"
+  },
+  "navPrescriptionRequest": "Prescription request",
+  "@navPrescriptionRequest": {
+    "description": "Label of the raised centre destination in the bottom navigation bar"
+  },
+  "navAccount": "Account",
+  "@navAccount": {
+    "description": "Label of the account destination in the bottom navigation bar"
+  },
+  "requestsTitle": "Prescription requests",
+  "@requestsTitle": {
+    "description": "Title of the prescription request list screen"
+  },
+  "requestFilterAll": "All",
+  "@requestFilterAll": {
+    "description": "Filter chip showing every prescription request"
+  },
+  "requestFilterNew": "New",
+  "@requestFilterNew": {
+    "description": "Filter chip showing only new prescription requests"
+  },
+  "requestFilterDelivered": "Delivered",
+  "@requestFilterDelivered": {
+    "description": "Filter chip showing delivered prescription requests"
+  },
+  "requestFilterCancelled": "Cancelled",
+  "@requestFilterCancelled": {
+    "description": "Filter chip showing cancelled prescription requests"
+  },
+  "requestReviewPrescription": "Review prescription",
+  "@requestReviewPrescription": {
+    "description": "Button on a request card that opens the request details"
+  },
+  "requestNumberLabel": "Medicine request {number}",
+  "@requestNumberLabel": {
+    "description": "Request identifier line on a request card",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "requestAreaAndDistance": "{area} · {distance} away",
+  "@requestAreaAndDistance": {
+    "description": "Area and distance line on a request card",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "requestMinutesAgo": "{count, plural, =0{Just now} =1{1 minute ago} other{{count} minutes ago}}",
+  "@requestMinutesAgo": {
+    "description": "How long ago a request arrived, on its card",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestCountdownBadge": "{remaining} min left",
+  "@requestCountdownBadge": {
+    "description": "Countdown badge on a new request card, remaining response time as minutes:seconds",
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "requestResponseExpired": "Response window closed",
+  "@requestResponseExpired": {
+    "description": "Badge shown on a request whose response deadline has passed"
+  },
+  "requestsEmptyTitle": "No requests yet!",
+  "@requestsEmptyTitle": {
+    "description": "Title of the empty prescription request list"
+  },
+  "requestsEmptyMessage": "When a patient sends you a prescription, you will find the request here.",
+  "@requestsEmptyMessage": {
+    "description": "Explanation under the empty prescription request list title"
+  },
+  "requestDistanceMetre": "m",
+  "@requestDistanceMetre": {
+    "description": "Unit word for a distance under one kilometre"
+  },
+  "requestDistanceKilometre": "km",
+  "@requestDistanceKilometre": {
+    "description": "Unit word for a distance of one kilometre or more"
+  },
+  "requestDetailsTitle": "Request details",
+  "attachedPrescriptionTitle": "Attached prescription",
+  "attachedPrescriptionHint": "Review the prescription manually, then set each medicine availability and price.",
+  "patientNotesTitle": "Patient notes",
+  "availabilityTitle": "Item availability",
+  "availabilityFull": "Available",
+  "availabilityPartial": "Partial",
+  "availabilityUnavailable": "Unavailable",
+  "prescriptionPriceLabel": "Prescription price",
+  "prescriptionPriceHint": "Price in Egyptian pounds",
+  "pharmacistNotesLabel": "Pharmacist notes",
+  "pharmacistNotesHint": "Write a note to the patient when an alternative or clarification is available",
+  "sendOfferAction": "Send offer",
+  "availabilityRequiredMessage": "Choose the item availability first.",
+  "priceRequiredMessage": "A price is required when the full prescription is available.",
+  "pricePositiveMessage": "Enter a price greater than zero.",
+  "priceNotAllowedMessage": "A price is shown only when the full prescription is available.",
+  "sendSuccessTitle": "Your reply was sent",
+  "sendSuccessMessage": "Waiting for the patient to choose. If they pick your pharmacy, you will receive their details, prescription and address.",
+  "viewRequestAction": "View request",
+  "backToOffersAction": "Back to offers",
+  "sendFailureTitle": "Sending failed",
+  "sendFailureMessage": "Something went wrong while sending your reply. Try again and you will continue where you stopped.",
+  "retrySendAction": "Try again",
+  "orderStatusTitle": "Order status",
+  "orderStatusChosen": "Chosen",
+  "orderStatusPreparing": "Preparing",
+  "orderStatusReady": "Ready for pickup",
+  "orderStatusDelivered": "Delivered",
+  "orderTodayAt": "Today, {time}",
+  "@orderTodayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSummaryTitle": "Order summary",
+  "onePrescriptionImage": "One image",
+  "viewPrescriptionAction": "View prescription",
+  "notesTitle": "Notes",
+  "noNotesText": "None",
+  "patientInfoTitle": "Patient details",
+  "patientNameLabel": "Name",
+  "patientPhoneLabel": "Phone number",
+  "patientAddressLabel": "Address",
+  "openOnMapAction": "Open on map",
+  "contactHiddenMessage": "Patient details appear after the patient chooses your pharmacy.",
+  "chatOpenTooltip": "Patient chat",
+  "chatTitle": "Chat with {name}",
+  "@chatTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatToday": "Today",
+  "chatInputHint": "Write your message...",
+  "chatSendTooltip": "Send message",
+  "warehouseSearchHint": "Search for a medicine",
+  "creditCardTitle": "Credit purchase",
+  "creditNotActivatedForPharmacy": "Not activated for your pharmacy",
+  "creditCardDescription": "Ask the warehouse to open credit for your pharmacy. The warehouse sets the term and the conditions, and you agree them off-platform.",
+  "creditRequestActivationAction": "Request credit activation",
+  "creditBadgeNotActivatedSummary": "Credit not activated",
+  "creditBadgeActive": "Credit activated",
+  "creditBadgeRequested": "Credit under review",
+  "creditBadgeRejected": "Credit rejected",
+  "warehouseProductsTitle": "Warehouse products",
+  "warehouseProductsCount": "{count} products",
+  "@warehouseProductsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discountBadgeLabel": "{percent}% off",
+  "@discountBadgeLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerPackSuffix": "per pack",
+  "currencyPoundShort": "EGP",
+  "warehouseLowStockNote": "Only {count} packs left",
+  "@warehouseLowStockNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addToCartAction": "Add to cart",
+  "warehouseSearchEmptyTitle": "No matching results",
+  "warehouseSearchEmptyMessage": "No products match your search. Try another word.",
+  "creditRequestTitle": "Request credit activation",
+  "warehouseCoverText": "{distance} • covers {covers}",
+  "@warehouseCoverText": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "covers": {
+        "type": "String"
+      }
+    }
+  },
+  "creditNotesLabel": "Notes (optional)",
+  "creditNotesHint": "Write anything that helps review the request",
+  "creditInfoMessage": "Your request will be sent to the warehouse with your pharmacy details. The warehouse sets the credit term and conditions, and you agree them off-platform. You can complete the current order in cash until they reply.",
+  "sendCreditRequestAction": "Send activation request",
+  "backToPaymentAction": "Back to payment",
+  "creditBackToPaymentAction": "Back to payment",
+  "creditBlockedActiveMessage": "Credit is already activated for your pharmacy with this warehouse, so you do not need to send a new request.",
+  "creditBlockedRequestedMessage": "A credit activation request was already sent and is waiting for the warehouse reply.",
+  "creditRequestSuccessTitle": "Credit request sent",
+  "creditRequestSuccessMessage": "We will notify you as soon as the warehouse replies to your request. Until then you can complete the order in cash.",
+  "creditRequestErrorTitle": "Request failed to send",
+  "creditRequestErrorMessage": "Something went wrong while sending your request to the warehouse. Try again.",
+  "notificationsTitle": "Notifications",
+  "notificationsEmptyTitle": "No notifications yet",
+  "notificationsEmptyMessage": "Updates about your orders or account will appear here.",
+  "notificationsUnreadLabel": "You have {count} unread notifications",
+  "@notificationsUnreadLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsPermissionTitle": "App notifications",
+  "notificationsPermissionMessage": "Turn on app notifications so order updates and important messages reach you in time.",
+  "notificationsPermissionAction": "Turn on notifications",
+  "notificationsStaleMessage": "Showing saved notifications. Check your connection and try again.",
+  "@notificationsStaleMessage": {
+    "description": "Shown above the inbox when the list comes from the saved cache because the connection failed"
+  },
+  "registrationTitle": "Register a new pharmacy",
+  "@registrationTitle": {
+    "description": "Title of the pharmacy registration form"
+  },
+  "registrationSubtitle": "Enter the pharmacy's details. The administration reviews them before search and purchasing are enabled.",
+  "@registrationSubtitle": {
+    "description": "Explains what happens after the registration form is submitted"
+  },
+  "registrationPharmacyNameLabel": "Pharmacy name",
+  "@registrationPharmacyNameLabel": {
+    "description": "Label of the pharmacy name field"
+  },
+  "registrationPharmacyNameHint": "The pharmacy's name as it appears on the licence",
+  "@registrationPharmacyNameHint": {
+    "description": "Placeholder of the pharmacy name field"
+  },
+  "registrationPharmacistNameLabel": "Responsible pharmacist",
+  "@registrationPharmacistNameLabel": {
+    "description": "Label of the field naming the pharmacist accountable for the pharmacy"
+  },
+  "registrationPharmacistNameHint": "Full name",
+  "@registrationPharmacistNameHint": {
+    "description": "Placeholder of the responsible pharmacist field"
+  },
+  "registrationPhoneLabel": "Phone number",
+  "@registrationPhoneLabel": {
+    "description": "Label of the phone number field"
+  },
+  "registrationPhoneHint": "01XXXXXXXXX",
+  "@registrationPhoneHint": {
+    "description": "Placeholder showing the shape of an Egyptian mobile number"
+  },
+  "registrationLicenceNumberLabel": "Licence number",
+  "@registrationLicenceNumberLabel": {
+    "description": "Label of the practice licence number field"
+  },
+  "registrationLicenceNumberHint": "Practice licence number",
+  "@registrationLicenceNumberHint": {
+    "description": "Placeholder of the licence number field"
+  },
+  "registrationLicenceUploadTitle": "Upload the licence",
+  "@registrationLicenceUploadTitle": {
+    "description": "Call to action inside the licence upload box"
+  },
+  "registrationLicenceUploadFormats": "PDF, PNG or JPG",
+  "@registrationLicenceUploadFormats": {
+    "description": "The file types the licence upload accepts"
+  },
+  "registrationLicenceUploadChange": "Replace the file",
+  "@registrationLicenceUploadChange": {
+    "description": "Action that swaps an already attached licence file for another"
+  },
+  "registrationLicenceUploadSelected": "Licence attached",
+  "@registrationLicenceUploadSelected": {
+    "description": "Accessibility label of the upload box once a file is attached"
+  },
+  "registrationLocationLabel": "Pharmacy location",
+  "@registrationLocationLabel": {
+    "description": "Label above the control that opens the map"
+  },
+  "registrationLocationTitle": "Pick the pharmacy's location on the map",
+  "@registrationLocationTitle": {
+    "description": "Title of the row that opens the map picker"
+  },
+  "registrationLocationSubtitle": "Used to work out which warehouses cover your area",
+  "@registrationLocationSubtitle": {
+    "description": "Explains why the location is asked for"
+  },
+  "registrationPasswordLabel": "Password",
+  "@registrationPasswordLabel": {
+    "description": "Label of the password field on the registration form"
+  },
+  "registrationPasswordHint": "At least 8 characters",
+  "@registrationPasswordHint": {
+    "description": "Placeholder of the registration password field"
+  },
+  "registrationTermsAgreement": "I agree to the terms and conditions and the privacy policy",
+  "@registrationTermsAgreement": {
+    "description": "Label of the checkbox that accepts the terms"
+  },
+  "registrationSubmit": "Send for review",
+  "@registrationSubmit": {
+    "description": "Label of the button that submits the registration"
+  },
+  "registrationHaveAccount": "Already have an account?",
+  "@registrationHaveAccount": {
+    "description": "Precedes the link to the sign-in screen"
+  },
+  "registrationSignIn": "Sign in",
+  "@registrationSignIn": {
+    "description": "Link from the registration form to the sign-in screen"
+  },
+  "registrationSubmitFailedTitle": "The request could not be sent",
+  "@registrationSubmitFailedTitle": {
+    "description": "Title of the banner shown when submitting the registration failed"
+  },
+  "registrationUnderReviewPill": "Under review",
+  "@registrationUnderReviewPill": {
+    "description": "Status pill on the screen shown after a registration is submitted"
+  },
+  "registrationUnderReviewTitle": "Your request is under review",
+  "@registrationUnderReviewTitle": {
+    "description": "Title of the screen shown after a registration is submitted"
+  },
+  "registrationUnderReviewMessage": "We have received your details. The administration is reviewing your account and you will be notified once it is approved.",
+  "@registrationUnderReviewMessage": {
+    "description": "Body of the screen shown after a registration is submitted"
+  },
+  "registrationUnderReviewIllustration": "A document being examined under a magnifying glass",
+  "@registrationUnderReviewIllustration": {
+    "description": "Accessibility description of the under-review illustration"
+  },
+  "registrationRejectedPill": "Needs changes",
+  "@registrationRejectedPill": {
+    "description": "Status pill on the screen shown when a registration was sent back"
+  },
+  "registrationRejectedTitle": "The request was not approved",
+  "@registrationRejectedTitle": {
+    "description": "Title of the screen shown when a registration was sent back"
+  },
+  "registrationRejectedMessage": "Read the administration's notes below, then correct the details and send them again.",
+  "@registrationRejectedMessage": {
+    "description": "Body of the screen shown when a registration was sent back"
+  },
+  "registrationRejectedIllustration": "A document marked as rejected",
+  "@registrationRejectedIllustration": {
+    "description": "Accessibility description of the rejected illustration"
+  },
+  "registrationAdminNotesTitle": "Administration notes",
+  "@registrationAdminNotesTitle": {
+    "description": "Heading of the block carrying the reviewer's notes"
+  },
+  "registrationEditDetails": "Edit the details",
+  "@registrationEditDetails": {
+    "description": "Button that returns a rejected applicant to the registration form"
+  },
+  "demoMapScreenPending": "Demo build: the map screen has not been built yet, so no location is attached.",
+  "@demoMapScreenPending": {
+    "description": "Placeholder shown when the undesigned map picker is tapped. Remove with the demo data source."
+  },
+  "loginTitle": "Welcome back, doctor",
+  "loginSubtitle": "Sign in to the pharmacy's account to follow your orders and offers.",
+  "loginPhoneLabel": "Email or phone number",
+  "loginPhoneHint": "Enter your email or phone number",
+  "loginPasswordLabel": "Password",
+  "loginPasswordHint": "Enter your password",
+  "loginForgotPassword": "Forgot your password?",
+  "loginSubmit": "Sign in",
+  "loginNoAccount": "Don't have an account?",
+  "loginRegisterPharmacy": "Register your pharmacy",
+  "loginFailedTitle": "Could not sign in",
+  "loginSuccessPill": "Signed in",
+  "loginSuccessTitle": "Welcome",
+  "loginSuccessMessage": "You are signed in. The home screen has not been built in this version.",
+  "loginSuccessIllustration": "A tick inside a circle",
+  "authRecoveryTitle": "Forgot your password?",
+  "authRecoverySubtitle": "Enter the pharmacy's phone number and we'll start recovering your account.",
+  "authRecoverySubmit": "Send request",
+  "authRecoveryRemembered": "Remembered it?",
+  "authRecoveryBackToSignIn": "Back to sign in",
+  "authRecoveryFailedTitle": "Couldn't send the request",
+  "authRecoverySentPill": "Received",
+  "authRecoverySentTitle": "We have your request",
+  "authRecoverySentMessage": "We received a recovery request for the account registered to {phone}. We will contact you with the steps to change your password.",
+  "@authRecoverySentMessage": {
+    "description": "Confirms a recovery request was received. Deliberately claims no mechanism: no code, no link, no inbox. Rewrite this one string when the backend settles how recovery works.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "authRecoverySentIllustration": "An illustration showing a password recovery request was received"
 }

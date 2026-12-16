@@ -92,7 +92,7 @@ extension FailurePatterns on Failure {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NetworkFailure value)?  network,TResult Function( TimeoutFailure value)?  timeout,TResult Function( ServerFailure value)?  server,TResult Function( UnauthorizedFailure value)?  unauthorized,TResult Function( ForbiddenFailure value)?  forbidden,TResult Function( ValidationFailure value)?  validation,TResult Function( CacheFailure value)?  cache,TResult Function( UnexpectedFailure value)?  unexpected,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NetworkFailure value)?  network,TResult Function( TimeoutFailure value)?  timeout,TResult Function( ServerFailure value)?  server,TResult Function( UnauthorizedFailure value)?  unauthorized,TResult Function( ForbiddenFailure value)?  forbidden,TResult Function( ValidationFailure value)?  validation,TResult Function( CacheFailure value)?  cache,TResult Function( CancelledFailure value)?  cancelled,TResult Function( UnexpectedFailure value)?  unexpected,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
@@ -102,7 +102,8 @@ return server(_that);case UnauthorizedFailure() when unauthorized != null:
 return unauthorized(_that);case ForbiddenFailure() when forbidden != null:
 return forbidden(_that);case ValidationFailure() when validation != null:
 return validation(_that);case CacheFailure() when cache != null:
-return cache(_that);case UnexpectedFailure() when unexpected != null:
+return cache(_that);case CancelledFailure() when cancelled != null:
+return cancelled(_that);case UnexpectedFailure() when unexpected != null:
 return unexpected(_that);case _:
   return orElse();
 
@@ -121,7 +122,7 @@ return unexpected(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NetworkFailure value)  network,required TResult Function( TimeoutFailure value)  timeout,required TResult Function( ServerFailure value)  server,required TResult Function( UnauthorizedFailure value)  unauthorized,required TResult Function( ForbiddenFailure value)  forbidden,required TResult Function( ValidationFailure value)  validation,required TResult Function( CacheFailure value)  cache,required TResult Function( UnexpectedFailure value)  unexpected,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NetworkFailure value)  network,required TResult Function( TimeoutFailure value)  timeout,required TResult Function( ServerFailure value)  server,required TResult Function( UnauthorizedFailure value)  unauthorized,required TResult Function( ForbiddenFailure value)  forbidden,required TResult Function( ValidationFailure value)  validation,required TResult Function( CacheFailure value)  cache,required TResult Function( CancelledFailure value)  cancelled,required TResult Function( UnexpectedFailure value)  unexpected,}){
 final _that = this;
 switch (_that) {
 case NetworkFailure():
@@ -131,7 +132,8 @@ return server(_that);case UnauthorizedFailure():
 return unauthorized(_that);case ForbiddenFailure():
 return forbidden(_that);case ValidationFailure():
 return validation(_that);case CacheFailure():
-return cache(_that);case UnexpectedFailure():
+return cache(_that);case CancelledFailure():
+return cancelled(_that);case UnexpectedFailure():
 return unexpected(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -146,7 +148,7 @@ return unexpected(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NetworkFailure value)?  network,TResult? Function( TimeoutFailure value)?  timeout,TResult? Function( ServerFailure value)?  server,TResult? Function( UnauthorizedFailure value)?  unauthorized,TResult? Function( ForbiddenFailure value)?  forbidden,TResult? Function( ValidationFailure value)?  validation,TResult? Function( CacheFailure value)?  cache,TResult? Function( UnexpectedFailure value)?  unexpected,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NetworkFailure value)?  network,TResult? Function( TimeoutFailure value)?  timeout,TResult? Function( ServerFailure value)?  server,TResult? Function( UnauthorizedFailure value)?  unauthorized,TResult? Function( ForbiddenFailure value)?  forbidden,TResult? Function( ValidationFailure value)?  validation,TResult? Function( CacheFailure value)?  cache,TResult? Function( CancelledFailure value)?  cancelled,TResult? Function( UnexpectedFailure value)?  unexpected,}){
 final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
@@ -156,7 +158,8 @@ return server(_that);case UnauthorizedFailure() when unauthorized != null:
 return unauthorized(_that);case ForbiddenFailure() when forbidden != null:
 return forbidden(_that);case ValidationFailure() when validation != null:
 return validation(_that);case CacheFailure() when cache != null:
-return cache(_that);case UnexpectedFailure() when unexpected != null:
+return cache(_that);case CancelledFailure() when cancelled != null:
+return cancelled(_that);case UnexpectedFailure() when unexpected != null:
 return unexpected(_that);case _:
   return null;
 
@@ -174,16 +177,17 @@ return unexpected(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? debugMessage)?  network,TResult Function( String? debugMessage)?  timeout,TResult Function( int? statusCode,  String? errorCode,  String? debugMessage)?  server,TResult Function( String? debugMessage)?  unauthorized,TResult Function( String? debugMessage)?  forbidden,TResult Function( Map<String, List<String>> fieldErrors,  String? debugMessage)?  validation,TResult Function( String? debugMessage)?  cache,TResult Function( String? debugMessage)?  unexpected,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? debugMessage)?  network,TResult Function( String? debugMessage)?  timeout,TResult Function( int? statusCode,  String? errorCode,  String? serverMessage,  String? debugMessage)?  server,TResult Function( String? errorCode,  String? serverMessage,  String? debugMessage)?  unauthorized,TResult Function( String? errorCode,  String? serverMessage,  String? debugMessage)?  forbidden,TResult Function( Map<String, List<String>> fieldErrors,  String? errorCode,  String? serverMessage,  String? debugMessage)?  validation,TResult Function( String? debugMessage)?  cache,TResult Function( String? debugMessage)?  cancelled,TResult Function( String? debugMessage)?  unexpected,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
 return network(_that.debugMessage);case TimeoutFailure() when timeout != null:
 return timeout(_that.debugMessage);case ServerFailure() when server != null:
-return server(_that.statusCode,_that.errorCode,_that.debugMessage);case UnauthorizedFailure() when unauthorized != null:
-return unauthorized(_that.debugMessage);case ForbiddenFailure() when forbidden != null:
-return forbidden(_that.debugMessage);case ValidationFailure() when validation != null:
-return validation(_that.fieldErrors,_that.debugMessage);case CacheFailure() when cache != null:
-return cache(_that.debugMessage);case UnexpectedFailure() when unexpected != null:
+return server(_that.statusCode,_that.errorCode,_that.serverMessage,_that.debugMessage);case UnauthorizedFailure() when unauthorized != null:
+return unauthorized(_that.errorCode,_that.serverMessage,_that.debugMessage);case ForbiddenFailure() when forbidden != null:
+return forbidden(_that.errorCode,_that.serverMessage,_that.debugMessage);case ValidationFailure() when validation != null:
+return validation(_that.fieldErrors,_that.errorCode,_that.serverMessage,_that.debugMessage);case CacheFailure() when cache != null:
+return cache(_that.debugMessage);case CancelledFailure() when cancelled != null:
+return cancelled(_that.debugMessage);case UnexpectedFailure() when unexpected != null:
 return unexpected(_that.debugMessage);case _:
   return orElse();
 
@@ -202,16 +206,17 @@ return unexpected(_that.debugMessage);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? debugMessage)  network,required TResult Function( String? debugMessage)  timeout,required TResult Function( int? statusCode,  String? errorCode,  String? debugMessage)  server,required TResult Function( String? debugMessage)  unauthorized,required TResult Function( String? debugMessage)  forbidden,required TResult Function( Map<String, List<String>> fieldErrors,  String? debugMessage)  validation,required TResult Function( String? debugMessage)  cache,required TResult Function( String? debugMessage)  unexpected,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? debugMessage)  network,required TResult Function( String? debugMessage)  timeout,required TResult Function( int? statusCode,  String? errorCode,  String? serverMessage,  String? debugMessage)  server,required TResult Function( String? errorCode,  String? serverMessage,  String? debugMessage)  unauthorized,required TResult Function( String? errorCode,  String? serverMessage,  String? debugMessage)  forbidden,required TResult Function( Map<String, List<String>> fieldErrors,  String? errorCode,  String? serverMessage,  String? debugMessage)  validation,required TResult Function( String? debugMessage)  cache,required TResult Function( String? debugMessage)  cancelled,required TResult Function( String? debugMessage)  unexpected,}) {final _that = this;
 switch (_that) {
 case NetworkFailure():
 return network(_that.debugMessage);case TimeoutFailure():
 return timeout(_that.debugMessage);case ServerFailure():
-return server(_that.statusCode,_that.errorCode,_that.debugMessage);case UnauthorizedFailure():
-return unauthorized(_that.debugMessage);case ForbiddenFailure():
-return forbidden(_that.debugMessage);case ValidationFailure():
-return validation(_that.fieldErrors,_that.debugMessage);case CacheFailure():
-return cache(_that.debugMessage);case UnexpectedFailure():
+return server(_that.statusCode,_that.errorCode,_that.serverMessage,_that.debugMessage);case UnauthorizedFailure():
+return unauthorized(_that.errorCode,_that.serverMessage,_that.debugMessage);case ForbiddenFailure():
+return forbidden(_that.errorCode,_that.serverMessage,_that.debugMessage);case ValidationFailure():
+return validation(_that.fieldErrors,_that.errorCode,_that.serverMessage,_that.debugMessage);case CacheFailure():
+return cache(_that.debugMessage);case CancelledFailure():
+return cancelled(_that.debugMessage);case UnexpectedFailure():
 return unexpected(_that.debugMessage);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -226,16 +231,17 @@ return unexpected(_that.debugMessage);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? debugMessage)?  network,TResult? Function( String? debugMessage)?  timeout,TResult? Function( int? statusCode,  String? errorCode,  String? debugMessage)?  server,TResult? Function( String? debugMessage)?  unauthorized,TResult? Function( String? debugMessage)?  forbidden,TResult? Function( Map<String, List<String>> fieldErrors,  String? debugMessage)?  validation,TResult? Function( String? debugMessage)?  cache,TResult? Function( String? debugMessage)?  unexpected,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? debugMessage)?  network,TResult? Function( String? debugMessage)?  timeout,TResult? Function( int? statusCode,  String? errorCode,  String? serverMessage,  String? debugMessage)?  server,TResult? Function( String? errorCode,  String? serverMessage,  String? debugMessage)?  unauthorized,TResult? Function( String? errorCode,  String? serverMessage,  String? debugMessage)?  forbidden,TResult? Function( Map<String, List<String>> fieldErrors,  String? errorCode,  String? serverMessage,  String? debugMessage)?  validation,TResult? Function( String? debugMessage)?  cache,TResult? Function( String? debugMessage)?  cancelled,TResult? Function( String? debugMessage)?  unexpected,}) {final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
 return network(_that.debugMessage);case TimeoutFailure() when timeout != null:
 return timeout(_that.debugMessage);case ServerFailure() when server != null:
-return server(_that.statusCode,_that.errorCode,_that.debugMessage);case UnauthorizedFailure() when unauthorized != null:
-return unauthorized(_that.debugMessage);case ForbiddenFailure() when forbidden != null:
-return forbidden(_that.debugMessage);case ValidationFailure() when validation != null:
-return validation(_that.fieldErrors,_that.debugMessage);case CacheFailure() when cache != null:
-return cache(_that.debugMessage);case UnexpectedFailure() when unexpected != null:
+return server(_that.statusCode,_that.errorCode,_that.serverMessage,_that.debugMessage);case UnauthorizedFailure() when unauthorized != null:
+return unauthorized(_that.errorCode,_that.serverMessage,_that.debugMessage);case ForbiddenFailure() when forbidden != null:
+return forbidden(_that.errorCode,_that.serverMessage,_that.debugMessage);case ValidationFailure() when validation != null:
+return validation(_that.fieldErrors,_that.errorCode,_that.serverMessage,_that.debugMessage);case CacheFailure() when cache != null:
+return cache(_that.debugMessage);case CancelledFailure() when cancelled != null:
+return cancelled(_that.debugMessage);case UnexpectedFailure() when unexpected != null:
 return unexpected(_that.debugMessage);case _:
   return null;
 
@@ -384,11 +390,12 @@ as String?,
 
 
 class ServerFailure implements Failure {
-  const ServerFailure({this.statusCode, this.errorCode, this.debugMessage});
+  const ServerFailure({this.statusCode, this.errorCode, this.serverMessage, this.debugMessage});
   
 
  final  int? statusCode;
  final  String? errorCode;
+ final  String? serverMessage;
 @override final  String? debugMessage;
 
 /// Create a copy of Failure
@@ -401,18 +408,18 @@ $ServerFailureCopyWith<ServerFailure> get copyWith => _$ServerFailureCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerFailure&&(identical(other.statusCode, statusCode) || other.statusCode == statusCode)&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode)&&(identical(other.debugMessage, debugMessage) || other.debugMessage == debugMessage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerFailure&&(identical(other.statusCode, statusCode) || other.statusCode == statusCode)&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode)&&(identical(other.serverMessage, serverMessage) || other.serverMessage == serverMessage)&&(identical(other.debugMessage, debugMessage) || other.debugMessage == debugMessage));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,statusCode,errorCode,debugMessage);
+    return Object.hash(runtimeType,statusCode,errorCode,serverMessage,debugMessage);
 }
 
 @override
 String toString() {
-    return 'Failure.server(statusCode: $statusCode, errorCode: $errorCode, debugMessage: $debugMessage)';
+    return 'Failure.server(statusCode: $statusCode, errorCode: $errorCode, serverMessage: $serverMessage, debugMessage: $debugMessage)';
 }
 
 
@@ -423,7 +430,7 @@ abstract mixin class $ServerFailureCopyWith<$Res> implements $FailureCopyWith<$R
   factory $ServerFailureCopyWith(ServerFailure value, $Res Function(ServerFailure) _then) = _$ServerFailureCopyWithImpl;
 @override @useResult
 $Res call({
- int? statusCode, String? errorCode, String? debugMessage
+ int? statusCode, String? errorCode, String? serverMessage, String? debugMessage
 });
 
 
@@ -440,10 +447,11 @@ class _$ServerFailureCopyWithImpl<$Res>
 
 /// Create a copy of Failure
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? statusCode = freezed,Object? errorCode = freezed,Object? debugMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? statusCode = freezed,Object? errorCode = freezed,Object? serverMessage = freezed,Object? debugMessage = freezed,}) {
   return _then(ServerFailure(
 statusCode: freezed == statusCode ? _self.statusCode : statusCode // ignore: cast_nullable_to_non_nullable
 as int?,errorCode: freezed == errorCode ? _self.errorCode : errorCode // ignore: cast_nullable_to_non_nullable
+as String?,serverMessage: freezed == serverMessage ? _self.serverMessage : serverMessage // ignore: cast_nullable_to_non_nullable
 as String?,debugMessage: freezed == debugMessage ? _self.debugMessage : debugMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -456,9 +464,11 @@ as String?,
 
 
 class UnauthorizedFailure implements Failure {
-  const UnauthorizedFailure({this.debugMessage});
+  const UnauthorizedFailure({this.errorCode, this.serverMessage, this.debugMessage});
   
 
+ final  String? errorCode;
+ final  String? serverMessage;
 @override final  String? debugMessage;
 
 /// Create a copy of Failure
@@ -471,18 +481,18 @@ $UnauthorizedFailureCopyWith<UnauthorizedFailure> get copyWith => _$Unauthorized
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is UnauthorizedFailure&&(identical(other.debugMessage, debugMessage) || other.debugMessage == debugMessage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UnauthorizedFailure&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode)&&(identical(other.serverMessage, serverMessage) || other.serverMessage == serverMessage)&&(identical(other.debugMessage, debugMessage) || other.debugMessage == debugMessage));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,debugMessage);
+    return Object.hash(runtimeType,errorCode,serverMessage,debugMessage);
 }
 
 @override
 String toString() {
-    return 'Failure.unauthorized(debugMessage: $debugMessage)';
+    return 'Failure.unauthorized(errorCode: $errorCode, serverMessage: $serverMessage, debugMessage: $debugMessage)';
 }
 
 
@@ -493,7 +503,7 @@ abstract mixin class $UnauthorizedFailureCopyWith<$Res> implements $FailureCopyW
   factory $UnauthorizedFailureCopyWith(UnauthorizedFailure value, $Res Function(UnauthorizedFailure) _then) = _$UnauthorizedFailureCopyWithImpl;
 @override @useResult
 $Res call({
- String? debugMessage
+ String? errorCode, String? serverMessage, String? debugMessage
 });
 
 
@@ -510,9 +520,11 @@ class _$UnauthorizedFailureCopyWithImpl<$Res>
 
 /// Create a copy of Failure
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? debugMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? errorCode = freezed,Object? serverMessage = freezed,Object? debugMessage = freezed,}) {
   return _then(UnauthorizedFailure(
-debugMessage: freezed == debugMessage ? _self.debugMessage : debugMessage // ignore: cast_nullable_to_non_nullable
+errorCode: freezed == errorCode ? _self.errorCode : errorCode // ignore: cast_nullable_to_non_nullable
+as String?,serverMessage: freezed == serverMessage ? _self.serverMessage : serverMessage // ignore: cast_nullable_to_non_nullable
+as String?,debugMessage: freezed == debugMessage ? _self.debugMessage : debugMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -524,9 +536,11 @@ as String?,
 
 
 class ForbiddenFailure implements Failure {
-  const ForbiddenFailure({this.debugMessage});
+  const ForbiddenFailure({this.errorCode, this.serverMessage, this.debugMessage});
   
 
+ final  String? errorCode;
+ final  String? serverMessage;
 @override final  String? debugMessage;
 
 /// Create a copy of Failure
@@ -539,18 +553,18 @@ $ForbiddenFailureCopyWith<ForbiddenFailure> get copyWith => _$ForbiddenFailureCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ForbiddenFailure&&(identical(other.debugMessage, debugMessage) || other.debugMessage == debugMessage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ForbiddenFailure&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode)&&(identical(other.serverMessage, serverMessage) || other.serverMessage == serverMessage)&&(identical(other.debugMessage, debugMessage) || other.debugMessage == debugMessage));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,debugMessage);
+    return Object.hash(runtimeType,errorCode,serverMessage,debugMessage);
 }
 
 @override
 String toString() {
-    return 'Failure.forbidden(debugMessage: $debugMessage)';
+    return 'Failure.forbidden(errorCode: $errorCode, serverMessage: $serverMessage, debugMessage: $debugMessage)';
 }
 
 
@@ -561,7 +575,7 @@ abstract mixin class $ForbiddenFailureCopyWith<$Res> implements $FailureCopyWith
   factory $ForbiddenFailureCopyWith(ForbiddenFailure value, $Res Function(ForbiddenFailure) _then) = _$ForbiddenFailureCopyWithImpl;
 @override @useResult
 $Res call({
- String? debugMessage
+ String? errorCode, String? serverMessage, String? debugMessage
 });
 
 
@@ -578,9 +592,11 @@ class _$ForbiddenFailureCopyWithImpl<$Res>
 
 /// Create a copy of Failure
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? debugMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? errorCode = freezed,Object? serverMessage = freezed,Object? debugMessage = freezed,}) {
   return _then(ForbiddenFailure(
-debugMessage: freezed == debugMessage ? _self.debugMessage : debugMessage // ignore: cast_nullable_to_non_nullable
+errorCode: freezed == errorCode ? _self.errorCode : errorCode // ignore: cast_nullable_to_non_nullable
+as String?,serverMessage: freezed == serverMessage ? _self.serverMessage : serverMessage // ignore: cast_nullable_to_non_nullable
+as String?,debugMessage: freezed == debugMessage ? _self.debugMessage : debugMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -592,7 +608,7 @@ as String?,
 
 
 class ValidationFailure implements Failure {
-  const ValidationFailure({ Map<String, List<String>> fieldErrors = const <String, List<String>>{}, this.debugMessage}): _fieldErrors = fieldErrors;
+  const ValidationFailure({ Map<String, List<String>> fieldErrors = const <String, List<String>>{}, this.errorCode, this.serverMessage, this.debugMessage}): _fieldErrors = fieldErrors;
   
 
  final  Map<String, List<String>> _fieldErrors;
@@ -602,6 +618,8 @@ class ValidationFailure implements Failure {
   return EqualUnmodifiableMapView(_fieldErrors);
 }
 
+ final  String? errorCode;
+ final  String? serverMessage;
 @override final  String? debugMessage;
 
 /// Create a copy of Failure
@@ -614,18 +632,18 @@ $ValidationFailureCopyWith<ValidationFailure> get copyWith => _$ValidationFailur
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidationFailure&&const DeepCollectionEquality().equals(other.fieldErrors, _fieldErrors)&&(identical(other.debugMessage, debugMessage) || other.debugMessage == debugMessage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidationFailure&&const DeepCollectionEquality().equals(other.fieldErrors, _fieldErrors)&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode)&&(identical(other.serverMessage, serverMessage) || other.serverMessage == serverMessage)&&(identical(other.debugMessage, debugMessage) || other.debugMessage == debugMessage));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_fieldErrors),debugMessage);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_fieldErrors),errorCode,serverMessage,debugMessage);
 }
 
 @override
 String toString() {
-    return 'Failure.validation(fieldErrors: $fieldErrors, debugMessage: $debugMessage)';
+    return 'Failure.validation(fieldErrors: $fieldErrors, errorCode: $errorCode, serverMessage: $serverMessage, debugMessage: $debugMessage)';
 }
 
 
@@ -636,7 +654,7 @@ abstract mixin class $ValidationFailureCopyWith<$Res> implements $FailureCopyWit
   factory $ValidationFailureCopyWith(ValidationFailure value, $Res Function(ValidationFailure) _then) = _$ValidationFailureCopyWithImpl;
 @override @useResult
 $Res call({
- Map<String, List<String>> fieldErrors, String? debugMessage
+ Map<String, List<String>> fieldErrors, String? errorCode, String? serverMessage, String? debugMessage
 });
 
 
@@ -653,10 +671,12 @@ class _$ValidationFailureCopyWithImpl<$Res>
 
 /// Create a copy of Failure
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? fieldErrors = null,Object? debugMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? fieldErrors = null,Object? errorCode = freezed,Object? serverMessage = freezed,Object? debugMessage = freezed,}) {
   return _then(ValidationFailure(
 fieldErrors: null == fieldErrors ? _self._fieldErrors : fieldErrors // ignore: cast_nullable_to_non_nullable
-as Map<String, List<String>>,debugMessage: freezed == debugMessage ? _self.debugMessage : debugMessage // ignore: cast_nullable_to_non_nullable
+as Map<String, List<String>>,errorCode: freezed == errorCode ? _self.errorCode : errorCode // ignore: cast_nullable_to_non_nullable
+as String?,serverMessage: freezed == serverMessage ? _self.serverMessage : serverMessage // ignore: cast_nullable_to_non_nullable
+as String?,debugMessage: freezed == debugMessage ? _self.debugMessage : debugMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -724,6 +744,74 @@ class _$CacheFailureCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? debugMessage = freezed,}) {
   return _then(CacheFailure(
+debugMessage: freezed == debugMessage ? _self.debugMessage : debugMessage // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class CancelledFailure implements Failure {
+  const CancelledFailure({this.debugMessage});
+  
+
+@override final  String? debugMessage;
+
+/// Create a copy of Failure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CancelledFailureCopyWith<CancelledFailure> get copyWith => _$CancelledFailureCopyWithImpl<CancelledFailure>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CancelledFailure&&(identical(other.debugMessage, debugMessage) || other.debugMessage == debugMessage));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,debugMessage);
+}
+
+@override
+String toString() {
+    return 'Failure.cancelled(debugMessage: $debugMessage)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CancelledFailureCopyWith<$Res> implements $FailureCopyWith<$Res> {
+  factory $CancelledFailureCopyWith(CancelledFailure value, $Res Function(CancelledFailure) _then) = _$CancelledFailureCopyWithImpl;
+@override @useResult
+$Res call({
+ String? debugMessage
+});
+
+
+
+
+}
+/// @nodoc
+class _$CancelledFailureCopyWithImpl<$Res>
+    implements $CancelledFailureCopyWith<$Res> {
+  _$CancelledFailureCopyWithImpl(this._self, this._then);
+
+  final CancelledFailure _self;
+  final $Res Function(CancelledFailure) _then;
+
+/// Create a copy of Failure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? debugMessage = freezed,}) {
+  return _then(CancelledFailure(
 debugMessage: freezed == debugMessage ? _self.debugMessage : debugMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
