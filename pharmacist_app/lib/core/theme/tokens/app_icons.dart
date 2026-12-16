@@ -20,12 +20,21 @@ abstract final class AppIcons {
 
   // Navigation -----------------------------------------------------------
   //
-  // The carets are directional: they point along the reading direction, so
-  // they mirror themselves in Arabic. Do not mirror them again in a widget.
+  // The back arrow and carets are directional: they point along the reading
+  // direction, so they mirror themselves in Arabic. Do not mirror them again
+  // in a widget.
 
-  /// Back, as the design draws it: a caret, not an arrow.
+  /// The chevron back used where the design draws a caret (credit-request
+  /// form header). The shared mobile header uses [backArrow].
   static const AppIconData back = AppIconData(
     '$_base/caret_left.svg',
+    isDirectional: true,
+  );
+
+  /// The stem back arrow of the shared mobile header. Directional: it points
+  /// left in English and mirrors right in Arabic for the design's RTL rotation.
+  static const AppIconData backArrow = AppIconData(
+    '$_base/arrow_left.svg',
     isDirectional: true,
   );
 
@@ -83,6 +92,11 @@ abstract final class AppIcons {
   // Status and feedback -----------------------------------------------------
 
   static const AppIconData success = AppIconData('$_base/check_circle.svg');
+
+  /// The scalloped seal with a check on a completed chosen-order timeline
+  /// step. Distinct from the circular [success] status glyph.
+  static const AppIconData sealCheck = AppIconData('$_base/seal_check.svg');
+
   static const AppIconData warning = AppIconData('$_base/warning.svg');
   static const AppIconData error = AppIconData('$_base/warning_circle.svg');
   static const AppIconData info = AppIconData('$_base/info.svg');
@@ -112,14 +126,19 @@ abstract final class AppIcons {
   static const AppIconData factory = AppIconData('$_base/factory.svg');
   static const AppIconData pharmacy = AppIconData('$_base/storefront.svg');
 
-  /// Medicine, drawn as the rod of Asclepius — the mark the design uses for
-  /// anything pharmaceutical.
+  /// Medicine, drawn as a pill.
   static const AppIconData medicine = AppIconData('$_base/pill.svg');
+
+  /// The rod of Asclepius — the mark the design uses for anything
+  /// pharmaceutical.
   static const AppIconData asclepius = AppIconData('$_base/asclepius.svg');
 
   /// A prescription document. Shares its glyph with [fileText].
   static const AppIconData prescription = AppIconData('$_base/file_text.svg');
   static const AppIconData fileText = AppIconData('$_base/file_text.svg');
+
+  /// A patient or order note, as the design draws the notes headings.
+  static const AppIconData notes = AppIconData('$_base/note.svg');
 
   static const AppIconData offer = AppIconData('$_base/tag.svg');
   static const AppIconData package = AppIconData('$_base/package.svg');
@@ -147,8 +166,6 @@ abstract final class AppIcons {
   static const AppIconData camera = AppIconData('$_base/camera.svg');
   static const AppIconData gallery = AppIconData('$_base/image.svg');
   static const AppIconData microphone = AppIconData('$_base/microphone.svg');
-  static const AppIconData attachment = AppIconData('$_base/note.svg');
-  static const AppIconData upload = AppIconData('$_base/tray_arrow_down.svg');
   static const AppIconData calendar = AppIconData('$_base/calendar_blank.svg');
 
   /// Reveal and hide the contents of a password field.
@@ -159,6 +176,7 @@ abstract final class AppIcons {
   /// no bundled glyph is unused. Keep it in step when adding a role.
   static const List<AppIconData> all = <AppIconData>[
     back,
+    backArrow,
     forward,
     chevronEnd,
     home,
@@ -183,6 +201,7 @@ abstract final class AppIcons {
     clear,
     check,
     success,
+    sealCheck,
     warning,
     error,
     info,
@@ -198,6 +217,7 @@ abstract final class AppIcons {
     asclepius,
     prescription,
     fileText,
+    notes,
     offer,
     package,
     location,
@@ -217,8 +237,6 @@ abstract final class AppIcons {
     camera,
     gallery,
     microphone,
-    attachment,
-    upload,
     calendar,
     passwordShow,
     passwordHide,

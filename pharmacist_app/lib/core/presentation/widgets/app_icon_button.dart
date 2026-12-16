@@ -92,7 +92,7 @@ class AppIconButton extends StatelessWidget {
         border: showBorder ? AppBorders.all : null,
       ),
       // The tile's tight size would stretch a bordered-circle glyph to
-      // fill it; the header back caret is drawn at iconSize instead.
+      // fill it; the header back glyph is drawn at iconSize instead.
       child: circular
           ? Center(
               child: SizedBox.square(dimension: iconSize, child: glyph),

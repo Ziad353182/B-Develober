@@ -6,6 +6,7 @@ import 'package:pharmacist_app/app/di/service_locator.dart';
 import 'package:pharmacist_app/core/error/failure.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/core/result/result.dart';
+import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
 import 'package:pharmacist_app/features/warehouse/data/mock_warehouse_repository.dart';
 import 'package:pharmacist_app/features/warehouse/domain/warehouse.dart';
 import 'package:pharmacist_app/features/warehouse/domain/warehouse_repository.dart';
@@ -202,6 +203,15 @@ void main() {
 
     expect(find.text('إرسال طلب التفعيل'), findsOneWidget);
     expect(find.text('رجوع للدفع'), findsOneWidget);
+  });
+
+  testWidgets('keeps the chevron back glyph from its own header', (
+    tester,
+  ) async {
+    await pumpCreditPage(tester);
+
+    expect(findAppIcon(AppIcons.back), findsOneWidget);
+    expect(findAppIcon(AppIcons.backArrow), findsNothing);
   });
 
   testWidgets('sending shows the success view and reports back to payment', (

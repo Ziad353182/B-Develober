@@ -95,6 +95,7 @@ class _CreditRequestPageState extends State<CreditRequestPage> {
 
     return AppScaffold(
       title: l10n.creditRequestTitle,
+      backIcon: AppIcons.back,
       onBack: widget.onBackToPayment,
       bottomBar: Column(
         mainAxisSize: MainAxisSize.min,

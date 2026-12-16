@@ -43,7 +43,7 @@ class ChosenOrderTimeline extends StatelessWidget {
                   ),
                   child: Center(
                     child: AppIcon(
-                      isDone ? AppIcons.success : AppIcons.clock,
+                      isDone ? AppIcons.sealCheck : AppIcons.clock,
                       size: AppDimensions.iconXs,
                       color: isDone ? colors.iconAccent : colors.textLightGrey,
                     ),

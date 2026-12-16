@@ -6,6 +6,7 @@ import 'package:pharmacist_app/app/di/service_locator.dart';
 import 'package:pharmacist_app/core/error/failure.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/core/result/result.dart';
+import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
 import 'package:pharmacist_app/features/patient_request/data/mock_patient_request_repository.dart';
 import 'package:pharmacist_app/features/patient_request/domain/patient_request.dart';
 import 'package:pharmacist_app/features/patient_request/domain/patient_request_repository.dart';
@@ -126,6 +127,9 @@ void main() {
     expect(find.text('قيد التجهيز'), findsWidgets);
     expect(find.text('جاهز للاستلام'), findsOneWidget);
     expect(find.text('تم التسليم'), findsOneWidget);
+
+    expect(findAppIcon(AppIcons.sealCheck), findsOneWidget);
+    expect(findAppIcon(AppIcons.clock), findsNWidgets(3));
 
     expect(find.text('ملخص الطلب'), findsOneWidget);
     expect(find.text('الروشتة المرفقة'), findsOneWidget);

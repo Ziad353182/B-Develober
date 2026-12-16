@@ -96,7 +96,7 @@ class ChosenOrderSummaryCard extends StatelessWidget {
                 Row(
                   children: <Widget>[
                     AppIcon(
-                      AppIcons.attachment,
+                      AppIcons.notes,
                       size: AppDimensions.iconSm,
                       color: colors.iconAccent,
                     ),

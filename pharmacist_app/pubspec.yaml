@@ -149,6 +149,7 @@ flutter:
   assets:
     - assets/illustrations/credit_request_failure.png
     - assets/illustrations/credit_request_success.png
+    - assets/icons/arrow_left.svg
     - assets/icons/arrows_clockwise.svg
     - assets/icons/arrows_down_up.svg
     - assets/icons/asclepius.svg
@@ -194,6 +195,7 @@ flutter:
     - assets/icons/receipt.svg
     - assets/icons/robot.svg
     - assets/icons/scales.svg
+    - assets/icons/seal_check.svg
     - assets/icons/share_network.svg
     - assets/icons/shield_check.svg
     - assets/icons/sign_out.svg
@@ -201,7 +203,6 @@ flutter:
     - assets/icons/tag.svg
     - assets/icons/translate.svg
     - assets/icons/trash.svg
-    - assets/icons/tray_arrow_down.svg
     - assets/icons/user.svg
     - assets/icons/users.svg
     - assets/icons/warehouse.svg
