@@ -62,12 +62,15 @@ void main() {
     );
   });
 
-  test('a phone ending 1111 belongs to an account that was not approved', () async {
-    final outcome = await source.signIn(credentials('01001111111'));
+  test(
+    'a phone ending 1111 belongs to an account that was not approved',
+    () async {
+      final outcome = await source.signIn(credentials('01001111111'));
 
-    expect(outcome.status, PharmacistAccountStatus.notApproved);
-    expect(outcome.administrationNote, isNotNull);
-  });
+      expect(outcome.status, PharmacistAccountStatus.notApproved);
+      expect(outcome.administrationNote, isNotNull);
+    },
+  );
 
   test('a phone ending 2222 is still awaiting approval', () async {
     final outcome = await source.signIn(credentials('01002222222'));

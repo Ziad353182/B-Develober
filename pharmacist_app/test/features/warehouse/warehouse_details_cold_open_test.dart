@@ -6,10 +6,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pharmacist_app/app/di/service_locator.dart';
 import 'package:pharmacist_app/app/router/app_router.dart';
 import 'package:pharmacist_app/app/router/app_routes.dart';
+import 'package:pharmacist_app/core/error/failure_mapper.dart';
 import 'package:pharmacist_app/core/localization/app_localization_config.dart';
 import 'package:pharmacist_app/core/logging/app_logger.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/core/theme/app_theme.dart';
+import 'package:pharmacist_app/features/auth/auth_module.dart';
 import 'package:pharmacist_app/features/warehouse/warehouse_module.dart';
 import 'package:pharmacist_app/l10n/generated/app_localizations.dart';
 
@@ -20,6 +22,8 @@ void main() {
 
   setUp(() async {
     await resetDependencies();
+    serviceLocator.registerSingleton<FailureMapper>(const FailureMapper());
+    registerAuthModule();
     registerWarehouseModule();
     router = AppRouter.create(logger: const ConsoleAppLogger(isVerbose: false));
     addTearDown(router.dispose);

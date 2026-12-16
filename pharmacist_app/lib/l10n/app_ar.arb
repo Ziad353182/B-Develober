@@ -226,7 +226,7 @@
   "notificationsPermissionTitle": "إشعارات التطبيق",
   "notificationsPermissionMessage": "فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.",
   "notificationsPermissionAction": "تفعيل الإشعارات",
-  "notificationsStaleMessage": "عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى."
+  "notificationsStaleMessage": "عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى.",
   "registrationTitle": "تسجيل صيدلية جديدة",
   "registrationSubtitle": "أدخل بيانات الصيدلية. سيتم مراجعتها من الإدارة قبل تفعيل البحث والشراء.",
   "registrationPharmacyNameLabel": "اسم الصيدلية",

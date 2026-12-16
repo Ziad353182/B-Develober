@@ -153,8 +153,9 @@ void main() {
         expect(find.text(l10n.registrationSignIn), findsOneWidget);
       });
 
-      testWidgets('the submit button is dead until the terms are accepted',
-          (tester) async {
+      testWidgets('the submit button is dead until the terms are accepted', (
+        tester,
+      ) async {
         final l10n = await loadLocalizations(locale);
         await pumpForm(tester, locale: locale);
 
@@ -185,8 +186,9 @@ void main() {
         expect(repository.calls, 0, reason: 'nothing was sent');
       });
 
-      testWidgets('a filled form submits, shows progress and reports back',
-          (tester) async {
+      testWidgets('a filled form submits, shows progress and reports back', (
+        tester,
+      ) async {
         final l10n = await loadLocalizations(locale);
         RegistrationOutcome? submitted;
         useDesignSurface(tester);
@@ -224,9 +226,7 @@ void main() {
 
         // In flight: the button shows its own loader and no longer its label.
         expect(
-          tester
-              .widget<AppButton>(find.byType(AppButton).first)
-              .isLoading,
+          tester.widget<AppButton>(find.byType(AppButton).first).isLoading,
           isTrue,
         );
 
@@ -237,8 +237,9 @@ void main() {
         expect(repository.calls, 1);
       });
 
-      testWidgets('a failure is shown and the form can be sent again',
-          (tester) async {
+      testWidgets('a failure is shown and the form can be sent again', (
+        tester,
+      ) async {
         final l10n = await loadLocalizations(locale);
         repository.answer = (attempt) => attempt == 0
             ? const FailureResult<RegistrationOutcome>(
@@ -290,8 +291,9 @@ void main() {
         expect(repository.calls, 2);
       });
 
-      testWidgets('a field the backend rejected shows its message',
-          (tester) async {
+      testWidgets('a field the backend rejected shows its message', (
+        tester,
+      ) async {
         final l10n = await loadLocalizations(locale);
         repository.answer = (_) => const FailureResult<RegistrationOutcome>(
           Failure.validation(
@@ -343,8 +345,9 @@ void main() {
     });
   }
 
-  testWidgets('a form reopened on a living cubit still holds what was typed',
-      (tester) async {
+  testWidgets('a form reopened on a living cubit still holds what was typed', (
+    tester,
+  ) async {
     // The regression guard for the rejected screen's only action. Its
     // "edit the details" button returns here, and a pharmacist told to
     // correct one field must not find the other six empty — so the router
@@ -390,14 +393,18 @@ void main() {
   testWidgets('the Arabic form lays out right to left', (tester) async {
     await pumpForm(tester, locale: const Locale('ar'));
 
-    expect(Directionality.of(tester.element(find.byType(Form))),
-        TextDirection.rtl);
+    expect(
+      Directionality.of(tester.element(find.byType(Form))),
+      TextDirection.rtl,
+    );
   });
 
   testWidgets('the English form lays out left to right', (tester) async {
     await pumpForm(tester, locale: const Locale('en'));
 
-    expect(Directionality.of(tester.element(find.byType(Form))),
-        TextDirection.ltr);
+    expect(
+      Directionality.of(tester.element(find.byType(Form))),
+      TextDirection.ltr,
+    );
   });
 }

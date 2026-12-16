@@ -18,15 +18,17 @@ void main() {
   });
 
   test('every illustration points at a file that exists', () {
-    final missing =
-        AppImages.all.where((path) => !File(path).existsSync()).toSet();
+    final missing = AppImages.all
+        .where((path) => !File(path).existsSync())
+        .toSet();
 
     expect(missing, isEmpty, reason: 'illustrations that are not there');
   });
 
   test('every illustration is declared in pubspec.yaml', () {
-    final undeclared =
-        AppImages.all.where((path) => !declaredAssets.contains(path)).toSet();
+    final undeclared = AppImages.all
+        .where((path) => !declaredAssets.contains(path))
+        .toSet();
 
     expect(undeclared, isEmpty, reason: 'assets missing from the pubspec');
   });

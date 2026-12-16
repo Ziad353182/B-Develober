@@ -117,8 +117,7 @@ void main() {
       expect(cubit.state.canSubmit, isTrue);
     });
 
-    test('submitting without agreeing does not reach the repository',
-        () async {
+    test('submitting without agreeing does not reach the repository', () async {
       final cubit = build();
       addTearDown(cubit.close);
 
@@ -130,16 +129,18 @@ void main() {
       expect(cubit.state.submission.isInProgress, isFalse);
     });
 
-    test('a form the validators rejected does not reach the repository',
-        () async {
-      final cubit = build()..termsToggled(accepted: true);
-      addTearDown(cubit.close);
+    test(
+      'a form the validators rejected does not reach the repository',
+      () async {
+        final cubit = build()..termsToggled(accepted: true);
+        addTearDown(cubit.close);
 
-      await cubit.submit(isFormValid: false);
+        await cubit.submit(isFormValid: false);
 
-      expect(repository.calls, 0);
-      expect(cubit.state.hasAttemptedSubmit, isTrue);
-    });
+        expect(repository.calls, 0);
+        expect(cubit.state.hasAttemptedSubmit, isTrue);
+      },
+    );
   });
 
   group('submission', () {
@@ -202,18 +203,20 @@ void main() {
       expect(cubit.state.isSubmitting, isFalse);
     });
 
-    test('acknowledging returns the form to rest but keeps the outcome',
-        () async {
-      final cubit = build();
-      addTearDown(cubit.close);
-      fill(cubit);
+    test(
+      'acknowledging returns the form to rest but keeps the outcome',
+      () async {
+        final cubit = build();
+        addTearDown(cubit.close);
+        fill(cubit);
 
-      await cubit.submit(isFormValid: true);
-      cubit.acknowledgeSubmission();
+        await cubit.submit(isFormValid: true);
+        cubit.acknowledgeSubmission();
 
-      expect(cubit.state.submission, isA<SubmissionIdle>());
-      expect(cubit.state.outcome, _underReview);
-    });
+        expect(cubit.state.submission, isA<SubmissionIdle>());
+        expect(cubit.state.outcome, _underReview);
+      },
+    );
   });
 
   group('failures', () {
@@ -244,33 +247,35 @@ void main() {
       expect(cubit.state.submission.isFailed, isTrue);
     });
 
-    test('editing a field clears the message about it, and only that one',
-        () async {
-      repository.answer = (_) => const FailureResult<RegistrationOutcome>(
-        Failure.validation(
-          fieldErrors: <String, List<String>>{
-            RegistrationFields.licenceNumber: <String>['غير مسجّل'],
-            RegistrationFields.phone: <String>['مستخدم'],
-          },
-        ),
-      );
-      final cubit = build();
-      addTearDown(cubit.close);
-      fill(cubit);
-      await cubit.submit(isFormValid: true);
+    test(
+      'editing a field clears the message about it, and only that one',
+      () async {
+        repository.answer = (_) => const FailureResult<RegistrationOutcome>(
+          Failure.validation(
+            fieldErrors: <String, List<String>>{
+              RegistrationFields.licenceNumber: <String>['غير مسجّل'],
+              RegistrationFields.phone: <String>['مستخدم'],
+            },
+          ),
+        );
+        final cubit = build();
+        addTearDown(cubit.close);
+        fill(cubit);
+        await cubit.submit(isFormValid: true);
 
-      cubit.licenceNumberChanged('54321');
+        cubit.licenceNumberChanged('54321');
 
-      expect(
-        cubit.state.fieldErrors.containsKey(RegistrationFields.licenceNumber),
-        isFalse,
-      );
-      expect(
-        cubit.state.fieldErrors[RegistrationFields.phone],
-        'مستخدم',
-        reason: 'an untouched field keeps its message',
-      );
-    });
+        expect(
+          cubit.state.fieldErrors.containsKey(RegistrationFields.licenceNumber),
+          isFalse,
+        );
+        expect(
+          cubit.state.fieldErrors[RegistrationFields.phone],
+          'مستخدم',
+          reason: 'an untouched field keeps its message',
+        );
+      },
+    );
 
     test('a server failure can be retried and then succeed', () async {
       repository.answer = (attempt) => attempt == 0
@@ -293,26 +298,28 @@ void main() {
       expect(repository.calls, 2);
     });
 
-    test('a retry clears the field messages from the attempt before it',
-        () async {
-      repository.answer = (attempt) => attempt == 0
-          ? const FailureResult<RegistrationOutcome>(
-              Failure.validation(
-                fieldErrors: <String, List<String>>{
-                  RegistrationFields.phone: <String>['مستخدم'],
-                },
-              ),
-            )
-          : const Success(_underReview);
-      final cubit = build();
-      addTearDown(cubit.close);
-      fill(cubit);
+    test(
+      'a retry clears the field messages from the attempt before it',
+      () async {
+        repository.answer = (attempt) => attempt == 0
+            ? const FailureResult<RegistrationOutcome>(
+                Failure.validation(
+                  fieldErrors: <String, List<String>>{
+                    RegistrationFields.phone: <String>['مستخدم'],
+                  },
+                ),
+              )
+            : const Success(_underReview);
+        final cubit = build();
+        addTearDown(cubit.close);
+        fill(cubit);
 
-      await cubit.submit(isFormValid: true);
-      await cubit.submit(isFormValid: true);
+        await cubit.submit(isFormValid: true);
+        await cubit.submit(isFormValid: true);
 
-      expect(cubit.state.fieldErrors, isEmpty);
-    });
+        expect(cubit.state.fieldErrors, isEmpty);
+      },
+    );
 
     test('dismissing the banner keeps what was typed', () async {
       repository.answer = (_) => const FailureResult<RegistrationOutcome>(
@@ -393,8 +400,10 @@ void main() {
 
       await cubit.submit(isFormValid: true);
 
-      expect(repository.received.single.licenceDocument?.filename,
-          'licence.pdf');
+      expect(
+        repository.received.single.licenceDocument?.filename,
+        'licence.pdf',
+      );
     });
 
     test('a pick that lands after the screen closed is dropped', () async {

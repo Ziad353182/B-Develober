@@ -6,21 +6,19 @@ import '../../core/extensions/context_extensions.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/presentation/widgets/widgets.dart';
 import '../../core/theme/tokens/tokens.dart';
-import '../../features/splash/presentation/pages/splash_page.dart';
-import '../../features/warehouse/presentation/pages/credit_request_page.dart';
-import '../../features/warehouse/presentation/pages/warehouse_details_page.dart';
-import '../../features/notifications/presentation/pages/notifications_page.dart';
-import '../../core/theme/tokens/tokens.dart';
 import '../../features/auth/domain/entities/login_outcome.dart';
 import '../../features/auth/presentation/cubit/login_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/login_success_page.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/registration/domain/entities/registration_outcome.dart';
 import '../../features/registration/presentation/cubit/registration_cubit.dart';
 import '../../features/registration/presentation/pages/pharmacy_registration_page.dart';
 import '../../features/registration/presentation/pages/registration_rejected_page.dart';
 import '../../features/registration/presentation/pages/registration_under_review_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
+import '../../features/warehouse/presentation/pages/credit_request_page.dart';
+import '../../features/warehouse/presentation/pages/warehouse_details_page.dart';
 import '../di/service_locator.dart';
 import 'app_routes.dart';
 
@@ -186,10 +184,14 @@ abstract final class AppRouter {
                   ),
                 ],
               ),
+          ],
+        ),
+        GoRoute(
           path: AppRoutes.notificationsPath,
           name: AppRoutes.notificationsName,
           builder: (context, state) =>
               NotificationsPage(onOpenRoute: (route) => context.push(route)),
+        ),
         // One cubit for the whole sign-in flow. A shell rather than a plain
         // route for the same reason the registration flow has one: the
         // pharmacist can be sent from this form to a result screen and back,
@@ -248,8 +250,7 @@ abstract final class AppRouter {
                 state,
                 PharmacyRegistrationPage(
                   onSubmitted: (outcome) => _goToResult(context, outcome),
-                  onSignInRequested: () =>
-                      context.goNamed(AppRoutes.loginName),
+                  onSignInRequested: () => context.goNamed(AppRoutes.loginName),
                 ),
               ),
             ),
@@ -302,6 +303,7 @@ abstract final class AppRouter {
         AppBottomNavDestination.prescriptionRequest => AppRoutes.requestsName,
         AppBottomNavDestination.account => AppRoutes.accountName,
       };
+
   /// Sends a recognised account to the screen its status belongs on.
   ///
   /// An account still waiting, or sent back with notes, lands on the screens

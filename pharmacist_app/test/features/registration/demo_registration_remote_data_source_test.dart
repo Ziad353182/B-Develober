@@ -24,14 +24,16 @@ void main() {
     acceptedTerms: true,
   );
 
-  test('an ordinary licence number is accepted and left under review',
-      () async {
-    final outcome = await source.submit(registration('12345'));
+  test(
+    'an ordinary licence number is accepted and left under review',
+    () async {
+      final outcome = await source.submit(registration('12345'));
 
-    expect(outcome.status, RegistrationStatus.underReview);
-    expect(outcome.reference, startsWith('DEMO-'));
-    expect(outcome.administrationNote, isNull);
-  });
+      expect(outcome.status, RegistrationStatus.underReview);
+      expect(outcome.reference, startsWith('DEMO-'));
+      expect(outcome.administrationNote, isNull);
+    },
+  );
 
   test('a licence ending in 1111 comes back with reviewer notes', () async {
     final outcome = await source.submit(registration('991111'));
@@ -60,8 +62,7 @@ void main() {
     await expectLater(
       source.submit(registration('129999')),
       throwsA(
-        isA<ServerException>()
-            .having((e) => e.statusCode, 'status code', 503),
+        isA<ServerException>().having((e) => e.statusCode, 'status code', 503),
       ),
     );
   });

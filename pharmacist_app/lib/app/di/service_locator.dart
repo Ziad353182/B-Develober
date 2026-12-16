@@ -21,10 +21,10 @@ import '../../core/notifications/push_notification_service.dart';
 import '../../core/permissions/permission_service.dart';
 import '../../core/storage/key_value_storage_service.dart';
 import '../../core/storage/secure_storage_service.dart';
-import '../../features/warehouse/warehouse_module.dart';
-import '../../features/notifications/notifications_module.dart';
 import '../../features/auth/auth_module.dart';
+import '../../features/notifications/notifications_module.dart';
 import '../../features/registration/registration_module.dart';
+import '../../features/warehouse/warehouse_module.dart';
 
 /// The single service locator instance of the application.
 final GetIt serviceLocator = GetIt.instance;

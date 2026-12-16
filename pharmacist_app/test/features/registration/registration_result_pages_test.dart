@@ -71,8 +71,9 @@ void main() {
         expect(edited, isTrue);
       });
 
-      testWidgets('a rejection with no note draws no empty block',
-          (tester) async {
+      testWidgets('a rejection with no note draws no empty block', (
+        tester,
+      ) async {
         final l10n = await loadLocalizations(locale);
         useDesignSurface(tester);
 
@@ -95,8 +96,9 @@ void main() {
     });
   }
 
-  testWidgets('a long reviewer note scrolls rather than overflowing',
-      (tester) async {
+  testWidgets('a long reviewer note scrolls rather than overflowing', (
+    tester,
+  ) async {
     useDesignSurface(tester);
 
     await tester.pumpWidget(

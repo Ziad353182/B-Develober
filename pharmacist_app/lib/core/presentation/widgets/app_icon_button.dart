@@ -58,6 +58,7 @@ class AppIconButton extends StatelessWidget {
   /// Rounds the tile into the circle the header back button is drawn as,
   /// instead of the small radius every other icon button keeps.
   final bool circular;
+
   /// Whether tapping this button moves keyboard focus to it.
   ///
   /// Pass false for a button that lives **inside** a focused control — the
@@ -79,8 +80,6 @@ class AppIconButton extends StatelessWidget {
     final tile = Container(
       height: tileSize,
       width: tileSize,
-      height: AppDimensions.iconButtonSize,
-      width: AppDimensions.iconButtonSize,
       // Without an alignment a sized `Container` hands its child **tight**
       // constraints, and a tight 44x44 overrides the glyph's own width and
       // height: every icon button in the app drew its glyph at 44 whatever
@@ -118,7 +117,6 @@ class AppIconButton extends StatelessWidget {
                 minWidth: AppDimensions.minTapTarget,
               ),
               child: Center(
-                child: badgeCount == null || badgeCount! <= 0
                 // Sized to the tile, not to whatever room is going. An
                 // unconstrained `Center` takes the largest size its parent
                 // allows, which inside a text field's suffix slot is the
@@ -126,7 +124,7 @@ class AppIconButton extends StatelessWidget {
                 // instead of sitting at its trailing edge.
                 widthFactor: 1,
                 heightFactor: 1,
-                child: badgeCount == null || badgeCount == 0
+                child: badgeCount == null || badgeCount! <= 0
                     ? tile
                     : Stack(
                         clipBehavior: Clip.none,

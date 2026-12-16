@@ -23,9 +23,7 @@ class _FakeRepository implements AuthRepository {
   int calls = 0;
 
   @override
-  Future<Result<LoginOutcome>> signIn(
-    PharmacistCredentials credentials,
-  ) async {
+  Future<Result<LoginOutcome>> signIn(PharmacistCredentials credentials) async {
     await Future<void>.delayed(const Duration(milliseconds: 20));
     return answer(calls++);
   }
@@ -263,12 +261,12 @@ void main() {
     expect(events, hasLength(1));
   });
 
-  testWidgets('wrong credentials are reported without a retry', (
-    tester,
-  ) async {
+  testWidgets('wrong credentials are reported without a retry', (tester) async {
     final l10n = await loadLocalizations(const Locale('ar'));
     repository.answer = (_) => const FailureResult(
-      UnauthorizedFailure(serverMessage: 'رقم الهاتف أو كلمة المرور غير صحيحة.'),
+      UnauthorizedFailure(
+        serverMessage: 'رقم الهاتف أو كلمة المرور غير صحيحة.',
+      ),
     );
     await pumpLogin(tester);
     await fill(tester, l10n);

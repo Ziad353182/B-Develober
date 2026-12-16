@@ -16,9 +16,7 @@ class _FakeRepository implements AuthRepository {
   PharmacistCredentials? lastCredentials;
 
   @override
-  Future<Result<LoginOutcome>> signIn(
-    PharmacistCredentials credentials,
-  ) async {
+  Future<Result<LoginOutcome>> signIn(PharmacistCredentials credentials) async {
     lastCredentials = credentials;
     await Future<void>.delayed(const Duration(milliseconds: 20));
     return answer(calls++);
@@ -119,20 +117,23 @@ void main() {
     expect(cubit.state.fieldErrors, isEmpty);
   });
 
-  test('wrong credentials surface as a failure, not as an account status', () async {
-    repository.answer = (_) =>
-        const FailureResult(UnauthorizedFailure(serverMessage: 'wrong'));
-    cubit
-      ..phoneChanged('01012345678')
-      ..passwordChanged('nope');
+  test(
+    'wrong credentials surface as a failure, not as an account status',
+    () async {
+      repository.answer = (_) =>
+          const FailureResult(UnauthorizedFailure(serverMessage: 'wrong'));
+      cubit
+        ..phoneChanged('01012345678')
+        ..passwordChanged('nope');
 
-    await cubit.submit(isFormValid: true);
+      await cubit.submit(isFormValid: true);
 
-    expect(cubit.state.submission.isFailed, isTrue);
-    expect(cubit.state.outcome, isNull);
-    // Nothing to retry: the same credentials will be refused again.
-    expect(cubit.state.submission.failureOrNull?.isRetryable, isFalse);
-  });
+      expect(cubit.state.submission.isFailed, isTrue);
+      expect(cubit.state.outcome, isNull);
+      // Nothing to retry: the same credentials will be refused again.
+      expect(cubit.state.submission.failureOrNull?.isRetryable, isFalse);
+    },
+  );
 
   test('a server failure is offered a retry, and the retry succeeds', () async {
     repository.answer = (attempt) => attempt == 0
