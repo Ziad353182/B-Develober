@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_notification_kit/flutter_notification_kit.dart';
 import 'package:flutter_notification_kit/src/data/notification_repository_impl.dart';
@@ -100,6 +101,31 @@ final class _EmptyRemote implements NotificationRemoteDataSource {
   @override
   Future<List<AppNotification>> fetchNotifications() async =>
       const <AppNotification>[];
+}
+
+/// Never answers until the test completes [gate], so loading stays on screen.
+final class _PendingRemote implements NotificationRemoteDataSource {
+  final Completer<List<AppNotification>> gate =
+      Completer<List<AppNotification>>();
+
+  @override
+  Future<List<AppNotification>> fetchNotifications() => gate.future;
+}
+
+/// Fails the repository's three attempts, then stays pending on retry.
+final class _FailThenPendingRemote implements NotificationRemoteDataSource {
+  final Completer<List<AppNotification>> gate =
+      Completer<List<AppNotification>>();
+  int calls = 0;
+
+  @override
+  Future<List<AppNotification>> fetchNotifications() async {
+    calls++;
+    if (calls <= 3) {
+      throw const SocketException('network down');
+    }
+    return gate.future;
+  }
 }
 
 final class _FakeNotificationService implements LocalNotificationService {
@@ -653,6 +679,125 @@ void main() {
 
       expect(service.settingsCalls, 1);
       expect(service.requestCalls, 0);
+    });
+
+    testWidgets('loading shows the skeleton, the empty state shows none', (
+      tester,
+    ) async {
+      final remote = _PendingRemote();
+      final cubit = _cubitFor(remote);
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byType(AppSkeleton), findsOneWidget);
+
+      remote.gate.complete(const <AppNotification>[]);
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.byType(AppSkeleton), findsNothing);
+      expect(find.text(l10n.notificationsEmptyTitle), findsOneWidget);
+    });
+
+    testWidgets('error shows no skeleton and retry returns to it', (
+      tester,
+    ) async {
+      final remote = _FailThenPendingRemote();
+      final cubit = _cubitFor(remote);
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.byType(AppSkeleton), findsNothing);
+      expect(find.text(l10n.actionRetry), findsOneWidget);
+
+      await tester.tap(find.text(l10n.actionRetry));
+      await tester.pump();
+
+      expect(find.byType(AppSkeleton), findsOneWidget);
+
+      remote.gate.complete(const <AppNotification>[]);
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('skeleton rows match loaded row heights at 360 and 375', (
+      tester,
+    ) async {
+      double heightOfFirstTile() =>
+          tester.getSize(find.byType(AppListTile).first).height;
+
+      for (final width in <double>[360, 375]) {
+        final pending = _PendingRemote();
+        final loadingCubit = _cubitFor(pending);
+        addTearDown(loadingCubit.close);
+        await tester.pumpWidget(
+          testHarness(
+            NotificationsPage(
+              cubit: loadingCubit,
+              notificationService: _FakeNotificationService(
+                NotificationPermissionStatus.granted,
+              ),
+              onOpenRoute: (_) {},
+            ),
+            surfaceSize: Size(width, 800),
+            freshApp: true,
+          ),
+        );
+        await tester.pump();
+        final skeletonHeight = heightOfFirstTile();
+        pending.gate.complete(const <AppNotification>[]);
+
+        final loadedCubit = _cubitFor(
+          MockPharmacistNotificationRemoteDataSource(),
+        );
+        addTearDown(loadedCubit.close);
+        await tester.pumpWidget(
+          testHarness(
+            NotificationsPage(
+              cubit: loadedCubit,
+              notificationService: _FakeNotificationService(
+                NotificationPermissionStatus.granted,
+              ),
+              onOpenRoute: (_) {},
+            ),
+            surfaceSize: Size(width, 800),
+            freshApp: true,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          skeletonHeight,
+          closeTo(heightOfFirstTile(), 2),
+          reason: 'row height at width $width',
+        );
+      }
     });
   });
 }
