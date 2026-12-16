@@ -1,6 +1,6 @@
 # Open Questions
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-16.
 
 Questions waiting on a named owner. When answered, move the answer to DECISIONS.md with date and delete the question here.
 
@@ -8,7 +8,8 @@ Questions waiting on a named owner. When answered, move the answer to DECISIONS.
 
 - Warehouse entry point: fifth bottom-nav destination, account entry, or home entry? And which warehouse id source?
 - Cart owner: who builds cart, and when does add-to-cart enable?
-- Promo banner data source and product images source?
+- Backend image URLs for promo banners and product images? The mock uses bundled TEST artwork behind `imageUrl` until then.
+- Should prescription placeholders stay `example.invalid` or get bundled TEST artwork?
 - Price upper bound for patient request offers?
 - Chat badge: what counts as unread?
 - Ahmed scope and feature ownership confirmation.
