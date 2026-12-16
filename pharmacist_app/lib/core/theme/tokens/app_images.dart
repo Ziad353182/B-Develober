@@ -39,6 +39,10 @@ abstract final class AppImages {
   /// The mint shape the design places behind a result illustration.
   static const String resultBlob = '$_base/registration/result_blob.svg';
 
+  /// Shown when the inbox loaded and has nothing in it.
+  static const String notificationsEmpty =
+      'assets/illustrations/notifications_empty.svg';
+
   /// Everything declared above, for the test that checks each file is both on
   /// disk and declared to the bundler.
   static const List<String> all = <String>[
@@ -47,5 +51,6 @@ abstract final class AppImages {
     registrationRejected,
     registrationRejectedStill,
     resultBlob,
+    notificationsEmpty,
   ];
 }

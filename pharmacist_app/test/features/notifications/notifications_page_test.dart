@@ -8,8 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pharmacist_app/app/di/service_locator.dart';
 import 'package:pharmacist_app/core/logging/app_logger.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
+import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
 import 'package:pharmacist_app/features/notifications/data/mock_notification_remote_data_source.dart';
 import 'package:pharmacist_app/features/notifications/presentation/pages/notifications_page.dart';
+import 'package:pharmacist_app/features/notifications/presentation/widgets/notification_tile.dart';
 
 import '../../support/test_harness.dart';
 
@@ -256,7 +258,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final l10n = await loadLocalizations(const Locale('ar'));
-      expect(find.byType(AppListTile), findsWidgets);
+      expect(find.byType(NotificationTile), findsWidgets);
       expect(find.text(l10n.notificationsTitle), findsOneWidget);
       // Three seeded unread items, drawn as the badge count.
       expect(find.text('3'), findsOneWidget);
@@ -368,7 +370,7 @@ void main() {
 
       // Still failing, so the retry is offered again rather than a list.
       expect(find.text(l10n.actionRetry), findsOneWidget);
-      expect(find.byType(AppListTile), findsNothing);
+      expect(find.byType(NotificationTile), findsNothing);
     });
 
     testWidgets('permission banner is neutral and requests on tap', (
@@ -492,7 +494,7 @@ void main() {
 
       final l10n = await loadLocalizations(const Locale('ar'));
       expect(find.text(l10n.notificationsStaleMessage), findsNothing);
-      expect(find.byType(AppListTile), findsWidgets);
+      expect(find.byType(NotificationTile), findsWidgets);
     });
 
     testWidgets('a failing permission check is logged and stays hidden', (
@@ -521,7 +523,7 @@ void main() {
 
       final l10n = await loadLocalizations(const Locale('ar'));
       expect(find.text(l10n.notificationsPermissionMessage), findsNothing);
-      expect(find.byType(AppListTile), findsWidgets);
+      expect(find.byType(NotificationTile), findsWidgets);
       expect(
         logger.warnings.join('\n'),
         contains('Notification permission check failed'),
@@ -750,7 +752,7 @@ void main() {
       tester,
     ) async {
       double heightOfFirstTile() =>
-          tester.getSize(find.byType(AppListTile).first).height;
+          tester.getSize(find.byType(NotificationTile).first).height;
 
       for (final width in <double>[360, 375]) {
         final pending = _PendingRemote();
@@ -799,7 +801,206 @@ void main() {
         );
       }
     });
+
+    testWidgets('groups notifications by local day with day headers', (
+      tester,
+    ) async {
+      final now = DateTime(2026, 12, 16, 10);
+      final cubit = _cubitFor(
+        _FixedRemote(<AppNotification>[
+          AppNotification(
+            id: 'today-1',
+            title: 'Today one',
+            body: 'First today item',
+            type: 'order_confirmed',
+            createdAt: DateTime(2026, 12, 16, 9),
+          ),
+          AppNotification(
+            id: 'today-2',
+            title: 'Today two',
+            body: 'Second today item',
+            type: 'order_status_changed',
+            createdAt: DateTime(2026, 12, 16, 8),
+          ),
+          AppNotification(
+            id: 'yesterday-1',
+            title: 'Yesterday one',
+            body: 'Yesterday item',
+            type: 'promotion',
+            createdAt: DateTime(2026, 12, 15, 9),
+          ),
+          AppNotification(
+            id: 'older-1',
+            title: 'Older one',
+            body: 'Older item',
+            type: 'system_alert',
+            createdAt: DateTime(2026, 12, 10, 9),
+          ),
+        ]),
+      );
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+            now: () => now,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      final material = MaterialLocalizations.of(
+        tester.element(find.byType(NotificationsPage)),
+      );
+      final olderLabel = material.formatMediumDate(DateTime(2026, 12, 10));
+
+      expect(find.text(l10n.notificationsToday), findsOneWidget);
+      expect(find.text(l10n.notificationsYesterday), findsOneWidget);
+      expect(find.text(olderLabel), findsOneWidget);
+
+      final todayY = tester.getTopLeft(find.text(l10n.notificationsToday)).dy;
+      final yesterdayY = tester
+          .getTopLeft(find.text(l10n.notificationsYesterday))
+          .dy;
+      final olderY = tester.getTopLeft(find.text(olderLabel)).dy;
+      expect(todayY, lessThan(yesterdayY));
+      expect(yesterdayY, lessThan(olderY));
+    });
+
+    testWidgets('shows relative times and highlights unread rows', (
+      tester,
+    ) async {
+      final now = DateTime(2026, 12, 16, 10);
+      NotificationTile tileFor(String title) => tester.widget<NotificationTile>(
+        find.ancestor(
+          of: find.text(title),
+          matching: find.byType(NotificationTile),
+        ),
+      );
+      Material tileSurfaceFor(String title) => tester.widget<Material>(
+        find
+            .descendant(
+              of: find.ancestor(
+                of: find.text(title),
+                matching: find.byType(NotificationTile),
+              ),
+              matching: find.byType(Material),
+            )
+            .first,
+      );
+
+      final cubit = _cubitFor(
+        _FixedRemote(<AppNotification>[
+          AppNotification(
+            id: 'just-now',
+            title: 'Just now item',
+            body: 'Arrived moments ago',
+            type: 'order_confirmed',
+            createdAt: now.subtract(const Duration(seconds: 30)),
+          ),
+          AppNotification(
+            id: 'minutes',
+            title: 'Minutes item',
+            body: 'Arrived minutes ago',
+            type: 'order_status_changed',
+            createdAt: now.subtract(const Duration(minutes: 8)),
+          ),
+          AppNotification(
+            id: 'hours',
+            title: 'Hours item',
+            body: 'Arrived hours ago',
+            type: 'promotion',
+            createdAt: now.subtract(const Duration(hours: 2)),
+            isRead: true,
+          ),
+          AppNotification(
+            id: 'days',
+            title: 'Days item',
+            body: 'Arrived days ago',
+            type: 'system_alert',
+            createdAt: now.subtract(const Duration(days: 3)),
+            isRead: true,
+          ),
+        ]),
+      );
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+            now: () => now,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.text(l10n.notificationsJustNow), findsOneWidget);
+      expect(find.text(l10n.notificationsMinutesAgo(8)), findsOneWidget);
+      expect(find.text(l10n.notificationsHoursAgo(2)), findsOneWidget);
+      expect(find.text(l10n.notificationsDaysAgo(3)), findsOneWidget);
+
+      expect(find.byType(NotificationUnreadDot), findsNWidgets(2));
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is NotificationUnreadDot &&
+              widget.semanticLabel == l10n.notificationsUnreadMarker,
+        ),
+        findsNWidgets(2),
+      );
+      expect(tileFor('Just now item').isUnread, isTrue);
+      expect(tileFor('Hours item').isUnread, isFalse);
+      expect(tileSurfaceFor('Just now item').color, AppColors.surfaceAccent);
+      expect(tileSurfaceFor('Hours item').color, AppColors.surfaceWhite);
+    });
+
+    testWidgets('shows the empty state illustration', (tester) async {
+      final cubit = _cubitFor(_EmptyRemote());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.byKey(notificationsEmptyIllustrationKey), findsOneWidget);
+      expect(find.text(l10n.notificationsEmptyTitle), findsOneWidget);
+      expect(find.text(l10n.notificationsEmptyMessage), findsOneWidget);
+    });
   });
+}
+
+final class _FixedRemote implements NotificationRemoteDataSource {
+  _FixedRemote(this.items);
+
+  final List<AppNotification> items;
+
+  @override
+  Future<List<AppNotification>> fetchNotifications() async => items;
 }
 
 final class _UnknownRemote implements NotificationRemoteDataSource {

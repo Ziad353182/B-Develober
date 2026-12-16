@@ -428,6 +428,34 @@
   "@notificationsStaleMessage": {
     "description": "Shown above the inbox when the list comes from the saved cache because the connection failed"
   },
+  "notificationsToday": "Today",
+  "notificationsYesterday": "Yesterday",
+  "notificationsJustNow": "Just now",
+  "notificationsUnreadMarker": "Unread",
+  "notificationsMinutesAgo": "{count, plural, =1{1 min ago} other{{count} min ago}}",
+  "@notificationsMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@notificationsHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@notificationsDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "registrationTitle": "Register a new pharmacy",
   "@registrationTitle": {
     "description": "Title of the pharmacy registration form"

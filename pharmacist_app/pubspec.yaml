@@ -149,6 +149,7 @@ flutter:
   assets:
     - assets/illustrations/credit_request_failure.png
     - assets/illustrations/credit_request_success.png
+    - assets/illustrations/notifications_empty.svg
     - assets/icons/arrow_left.svg
     - assets/icons/arrows_clockwise.svg
     - assets/icons/arrows_down_up.svg

@@ -325,5 +325,33 @@
   "demoForgotPasswordPending": "نسخة تجريبية: شاشة استرجاع كلمة المرور غير موجودة في التصميم المعتمد ولم تُنفَّذ بعد.",
   "@demoForgotPasswordPending": {
     "description": "Shown when the forgot-password link is tapped"
+  },
+  "notificationsToday": "اليوم",
+  "notificationsYesterday": "أمس",
+  "notificationsJustNow": "الآن",
+  "notificationsUnreadMarker": "غير مقروء",
+  "notificationsMinutesAgo": "{count, plural, =0{الآن} =1{منذ دقيقة} =2{منذ دقيقتين} few{منذ {count} دقائق} many{منذ {count} دقيقة} other{منذ {count} دقيقة}}",
+  "@notificationsMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsHoursAgo": "{count, plural, =1{منذ ساعة} =2{منذ ساعتين} few{منذ {count} ساعات} many{منذ {count} ساعة} other{منذ {count} ساعة}}",
+  "@notificationsHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsDaysAgo": "{count, plural, =1{منذ يوم} =2{منذ يومين} few{منذ {count} أيام} many{منذ {count} يوم} other{منذ {count} يوم}}",
+  "@notificationsDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }
