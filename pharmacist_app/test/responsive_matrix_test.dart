@@ -6,6 +6,13 @@ import 'package:pharmacist_app/core/error/failure.dart';
 import 'package:pharmacist_app/core/localization/app_localization_config.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/core/result/result.dart';
+import 'package:pharmacist_app/features/patient_request/data/mock_patient_request_repository.dart';
+import 'package:pharmacist_app/features/patient_request/domain/patient_request.dart';
+import 'package:pharmacist_app/features/patient_request/domain/patient_request_repository.dart';
+import 'package:pharmacist_app/features/patient_request/patient_request_module.dart';
+import 'package:pharmacist_app/features/patient_request/presentation/pages/chosen_order_page.dart';
+import 'package:pharmacist_app/features/patient_request/presentation/pages/patient_request_details_page.dart';
+import 'package:pharmacist_app/features/patient_request/presentation/pages/patient_request_list_page.dart';
 import 'package:pharmacist_app/features/warehouse/data/mock_warehouse_repository.dart';
 import 'package:pharmacist_app/features/warehouse/domain/warehouse.dart';
 import 'package:pharmacist_app/features/warehouse/domain/warehouse_repository.dart';
@@ -14,6 +21,85 @@ import 'package:pharmacist_app/features/warehouse/presentation/pages/warehouse_d
 import 'package:pharmacist_app/features/warehouse/warehouse_module.dart';
 
 import 'support/test_harness.dart';
+
+/// A repository that returns no requests, for the empty state.
+final class _EmptyRepository implements PatientRequestRepository {
+  @override
+  Future<Result<List<PatientRequest>>> fetchRequests({
+    RequestStatus? status,
+  }) async => const Success(<PatientRequest>[]);
+
+  @override
+  Future<Result<PatientRequest>> fetchRequestDetails(String requestId) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<PharmacistOffer>> sendOffer(PharmacistOffer offer) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<ChosenOrder>> fetchChosenOrder(String requestId) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<ChosenOrder>> advanceOrderStatus(
+    String requestId,
+    RequestStatus nextStatus,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<Result<List<ChatMessage>>> fetchChatMessages(String requestId) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<ChatMessage>> sendChatMessage(String requestId, String body) =>
+      throw UnimplementedError();
+}
+
+/// A repository whose first offer send fails.
+final class _FailFirstSendRepository implements PatientRequestRepository {
+  _FailFirstSendRepository(this._delegate);
+
+  final PatientRequestRepository _delegate;
+  int _sendAttempts = 0;
+
+  @override
+  Future<Result<List<PatientRequest>>> fetchRequests({RequestStatus? status}) =>
+      _delegate.fetchRequests(status: status);
+
+  @override
+  Future<Result<PatientRequest>> fetchRequestDetails(String requestId) =>
+      _delegate.fetchRequestDetails(requestId);
+
+  @override
+  Future<Result<PharmacistOffer>> sendOffer(PharmacistOffer offer) async {
+    _sendAttempts += 1;
+    if (_sendAttempts == 1) {
+      return const FailureResult(
+        Failure.unexpected(debugMessage: 'send failed once'),
+      );
+    }
+    return _delegate.sendOffer(offer);
+  }
+
+  @override
+  Future<Result<ChosenOrder>> fetchChosenOrder(String requestId) =>
+      _delegate.fetchChosenOrder(requestId);
+
+  @override
+  Future<Result<ChosenOrder>> advanceOrderStatus(
+    String requestId,
+    RequestStatus nextStatus,
+  ) => _delegate.advanceOrderStatus(requestId, nextStatus);
+
+  @override
+  Future<Result<List<ChatMessage>>> fetchChatMessages(String requestId) =>
+      _delegate.fetchChatMessages(requestId);
+
+  @override
+  Future<Result<ChatMessage>> sendChatMessage(String requestId, String body) =>
+      _delegate.sendChatMessage(requestId, body);
+}
 
 /// A warehouse repository that fails the first credit send.
 final class _FakeWarehouseRepository implements WarehouseRepository {
@@ -157,9 +243,37 @@ void main() {
     );
   }
 
+  Future<void> usePatientMock() async {
+    await resetDependencies();
+    registerPatientRequestModule();
+  }
+
   Future<void> useWarehouseMock() async {
     await resetDependencies();
     registerWarehouseModule();
+  }
+
+  Future<void> driveSendOffer(WidgetTester tester, Size size) async {
+    final chip = find.text('متوفر');
+    await reveal(tester, chip, size);
+    // On the surface is not enough: in landscape the chip can sit under
+    // the fixed bottom button. ensureVisible lifts it into the scroll
+    // viewport, above that button, before the tap.
+    await tester.ensureVisible(chip.first);
+    await tester.pumpAndSettle();
+    await tester.tap(chip.first);
+    await tester.pumpAndSettle();
+    final priceField = find.widgetWithText(
+      TextFormField,
+      'السعر بالجنية المصري',
+    );
+    await reveal(tester, priceField, size);
+    await tester.enterText(priceField, '250');
+    await tester.pumpAndSettle();
+    final sendButton = find.text('ارسال العرض');
+    await reveal(tester, sendButton, size);
+    await tester.tap(sendButton.first);
+    await tester.pumpAndSettle();
   }
 
   setUp(() async {
@@ -169,6 +283,278 @@ void main() {
   tearDown(() async {
     await resetDependencies();
   });
+
+  // Section 4 screen 01: loaded request list.
+  testWidgets('matrix screen 01 request list loaded', (tester) async {
+    for (final (name, size) in geometries) {
+      for (final scale in scales) {
+        final label = 'screen01 $name scale $scale';
+        await usePatientMock();
+        setCombo(tester, size, scale);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        addTearDown(tester.view.resetPhysicalSize);
+        await tester.pumpWidget(
+          harness(PatientRequestListPage(onReviewRequest: (_) {})),
+        );
+        await tester.pumpAndSettle();
+        expectClean(tester, label);
+        await expectVisible(
+          tester,
+          find.text('طلب دواء req-001'),
+          label,
+          size,
+          scroll: true,
+        );
+        await expectVisible(
+          tester,
+          find.text('راجع الروشتة').first,
+          label,
+          size,
+          scroll: true,
+        );
+        expectClean(tester, label);
+      }
+    }
+  });
+
+  // Section 4 screen 02: empty request list.
+  testWidgets('matrix screen 02 request list empty', (tester) async {
+    for (final (name, size) in geometries) {
+      for (final scale in scales) {
+        final label = 'screen02 $name scale $scale';
+        await resetDependencies();
+        serviceLocator.registerSingleton<PatientRequestRepository>(
+          _EmptyRepository(),
+        );
+        registerPatientRequestModule();
+        setCombo(tester, size, scale);
+        await tester.pumpWidget(
+          harness(PatientRequestListPage(onReviewRequest: (_) {})),
+        );
+        await tester.pumpAndSettle();
+        expectClean(tester, label);
+        await expectVisible(
+          tester,
+          find.text('لم يتم ارسال طلبات بعد!'),
+          label,
+          size,
+        );
+        expectClean(tester, label);
+      }
+    }
+  });
+
+  // Section 4 screen 03: reply form.
+  testWidgets('matrix screen 03 reply form', (tester) async {
+    for (final (name, size) in geometries) {
+      for (final scale in scales) {
+        final label = 'screen03 $name scale $scale';
+        await usePatientMock();
+        setCombo(tester, size, scale);
+        await tester.pumpWidget(
+          harness(
+            PatientRequestDetailsPage(
+              requestId: 'req-001',
+              onOpenChosenOrder: (_) {},
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expectClean(tester, label);
+        await expectVisible(
+          tester,
+          find.text('الروشتة المرفقة'),
+          label,
+          size,
+          scroll: true,
+        );
+        await expectVisible(
+          tester,
+          find.text('غير متوفر'),
+          label,
+          size,
+          scroll: true,
+        );
+        await expectVisible(tester, find.text('ارسال العرض'), label, size);
+        expectClean(tester, label);
+      }
+    }
+  });
+
+  // Section 4 screen 04: reply sent.
+  testWidgets('matrix screen 04 reply sent', (tester) async {
+    for (final (name, size) in geometries) {
+      for (final scale in scales) {
+        final label = 'screen04 $name scale $scale';
+        await usePatientMock();
+        setCombo(tester, size, scale);
+        await tester.pumpWidget(
+          harness(
+            PatientRequestDetailsPage(
+              requestId: 'req-001',
+              onOpenChosenOrder: (_) {},
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await driveSendOffer(tester, size);
+        expectClean(tester, label);
+        await expectVisible(tester, find.text('تم إرسال ردك'), label, size);
+        await expectVisible(tester, find.text('عرض الطلب'), label, size);
+        expectClean(tester, label);
+      }
+    }
+  });
+
+  // Section 4 screen 05: send failed.
+  testWidgets('matrix screen 05 reply failed', (tester) async {
+    for (final (name, size) in geometries) {
+      for (final scale in scales) {
+        final label = 'screen05 $name scale $scale';
+        await resetDependencies();
+        serviceLocator.registerSingleton<PatientRequestRepository>(
+          _FailFirstSendRepository(MockPatientRequestRepository()),
+        );
+        registerPatientRequestModule();
+        setCombo(tester, size, scale);
+        await tester.pumpWidget(
+          harness(
+            PatientRequestDetailsPage(
+              requestId: 'req-001',
+              onOpenChosenOrder: (_) {},
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await driveSendOffer(tester, size);
+        expectClean(tester, label);
+        await expectVisible(tester, find.text('فشل ارسال الرد'), label, size);
+        await expectVisible(tester, find.text('اعادة المحاولة'), label, size);
+        expectClean(tester, label);
+      }
+    }
+  });
+
+  // Section 4 screen 06: chosen order with timeline.
+  testWidgets('matrix screen 06 chosen order', (tester) async {
+    for (final (name, size) in geometries) {
+      for (final scale in scales) {
+        final label = 'screen06 $name scale $scale';
+        await usePatientMock();
+        setCombo(tester, size, scale);
+        await tester.pumpWidget(
+          harness(const ChosenOrderPage(requestId: 'req-001')),
+        );
+        await tester.pumpAndSettle();
+        expectClean(tester, label);
+        await expectVisible(
+          tester,
+          find.text('حالة الطلب'),
+          label,
+          size,
+          scroll: true,
+        );
+        await expectVisible(
+          tester,
+          find.text('ملخص الطلب'),
+          label,
+          size,
+          scroll: true,
+        );
+        await expectVisible(
+          tester,
+          find.text('بيانات المريض'),
+          label,
+          size,
+          scroll: true,
+        );
+        expectClean(tester, label);
+      }
+    }
+  });
+
+  // Section 4 screen 07: patient chat sheet.
+  testWidgets('matrix screen 07 chat sheet', (tester) async {
+    for (final (name, size) in geometries) {
+      for (final scale in scales) {
+        final label = 'screen07 $name scale $scale';
+        await usePatientMock();
+        setCombo(tester, size, scale);
+        await tester.pumpWidget(
+          harness(const ChosenOrderPage(requestId: 'req-001')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('chosenOpenChat')));
+        await tester.pumpAndSettle();
+        expectClean(tester, label);
+        final field = find.widgetWithText(TextField, 'اكتب رسالتك...');
+        expect(field, findsOneWidget, reason: label);
+        final rect = tester.getRect(field);
+        expect(
+          rect.top >= -1 && rect.bottom <= size.height + 1,
+          isTrue,
+          reason: '$label chat input off surface: $rect at $size',
+        );
+        await expectVisible(
+          tester,
+          find.byKey(const Key('chatSendButton')),
+          label,
+          size,
+        );
+        expectClean(tester, label);
+      }
+    }
+  });
+
+  // Chat input stays above a simulated keyboard inset.
+  testWidgets('chat input stays above keyboard inset', (tester) async {
+    await usePatientMock();
+    const size = Size(375, 812);
+    setCombo(tester, size, 1.0);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpWidget(
+      harness(const ChosenOrderPage(requestId: 'req-001')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('chosenOpenChat')));
+    await tester.pumpAndSettle();
+    expectClean(tester, 'chat keyboard inset');
+    final field = find.widgetWithText(TextField, 'اكتب رسالتك...');
+    final rect = tester.getRect(field);
+    expect(
+      rect.bottom,
+      lessThanOrEqualTo(size.height - 300 + 1),
+      reason: 'chat input rect $rect covers keyboard inset',
+    );
+  });
+
+  // The form primary button stays reachable above the keyboard inset:
+  // the device showed it slid under the IME.
+  testWidgets('primary button stays above keyboard inset', (tester) async {
+    await usePatientMock();
+    const size = Size(375, 812);
+    setCombo(tester, size, 1.0);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpWidget(
+      harness(
+        PatientRequestDetailsPage(
+          requestId: 'req-001',
+          onOpenChosenOrder: (_) {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expectClean(tester, 'details keyboard inset');
+    final rect = tester.getRect(find.text('ارسال العرض'));
+    expect(
+      rect.bottom,
+      lessThanOrEqualTo(size.height - 300 + 1),
+      reason: 'send button rect $rect covers keyboard inset',
+    );
+  });
+
   // Section 7 screen 01: warehouse details with products.
   testWidgets('matrix section7 screen01 warehouse details', (tester) async {
     for (final (name, size) in geometries) {
@@ -371,6 +757,44 @@ void main() {
           reason: '$label label "$text" truncated',
         );
       }
+    }
+  });
+
+  // English spot check on the request list at a narrow phone width.
+  testWidgets('matrix english spot check request list', (tester) async {
+    await usePatientMock();
+    setCombo(tester, const Size(320, 640), 1.0);
+    await tester.pumpWidget(
+      harness(
+        PatientRequestListPage(onReviewRequest: (_) {}),
+        locale: AppLocalizationConfig.english,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expectClean(tester, 'english list');
+    expect(find.text('Prescription requests'), findsWidgets);
+  });
+
+  // Tablet and wide content stays inside the existing width cap.
+  testWidgets('tablet and wide content stays capped', (tester) async {
+    for (final size in <Size>[
+      const Size(768, 1024),
+      const Size(1024, 768),
+      const Size(1024, 1366),
+    ]) {
+      await usePatientMock();
+      setCombo(tester, size, 1.0);
+      await tester.pumpWidget(
+        harness(PatientRequestListPage(onReviewRequest: (_) {})),
+      );
+      await tester.pumpAndSettle();
+      expectClean(tester, 'cap $size');
+      final card = tester.getRect(find.text('طلب دواء req-001'));
+      expect(
+        card.width,
+        lessThanOrEqualTo(640),
+        reason: 'card width ${card.width} exceeds cap at $size',
+      );
     }
   });
 }
