@@ -238,7 +238,7 @@ class _RequestAccepted extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           AppResultView(
-            illustration: AppResultIllustration.signedIn(
+            illustration: AppResultIllustration.requestReceived(
               l10n.authRecoverySentIllustration,
             ),
             pillLabel: l10n.authRecoverySentPill,

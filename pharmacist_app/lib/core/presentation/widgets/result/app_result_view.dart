@@ -98,6 +98,8 @@ class AppResultIllustration {
     required this.blobTop,
     this.gapBelow = AppSpacing.xs,
     this.stillAssetPath,
+    this.status,
+    this.glyph,
   });
 
   /// The under-review artwork: the designer's own animated GIF, drawn at the
@@ -137,17 +139,44 @@ class AppResultIllustration {
   /// the offsets differ because this scene is squarer than either of them.
   factory AppResultIllustration.signedIn(String semanticLabel) =>
       AppResultIllustration(
-        assetPath: AppImages.loginSuccess,
-        stillAssetPath: AppImages.loginSuccessStill,
+        assetPath: AppImages.authScene,
+        status: AppStatus.success,
+        glyph: AppResultGlyph.check,
         semanticLabel: semanticLabel,
-        width: 173,
-        height: 164,
+        width: 186,
+        height: 176,
+        blobStart: 0,
+        blobTop: -4,
+        gapBelow: AppSpacing.md,
+      );
+
+  /// The password-recovery request was accepted.
+  ///
+  /// Its own state rather than [signedIn]: nobody has signed in, and showing
+  /// the sign-in artwork for a reset request tells the pharmacist something
+  /// that did not happen. Informational rather than success-coloured,
+  /// because the request was received — the password has not changed.
+  factory AppResultIllustration.requestReceived(String semanticLabel) =>
+      AppResultIllustration(
+        assetPath: AppImages.authScene,
+        status: AppStatus.info,
+        glyph: AppResultGlyph.clock,
+        semanticLabel: semanticLabel,
+        width: 186,
+        height: 176,
         blobStart: 0,
         blobTop: -4,
         gapBelow: AppSpacing.md,
       );
 
   final String assetPath;
+
+  /// When set, the artwork is still and `AppResultArt` draws the motion over
+  /// it — an arriving badge whose glyph strokes itself in, coloured by
+  /// [status]. [stillAssetPath] is then unused, because the scene never
+  /// moves on its own and has nothing to fall back to.
+  final AppStatus? status;
+  final AppResultGlyph? glyph;
 
   /// The resting frame to draw instead of [assetPath] when the platform asks
   /// for reduced motion.
@@ -302,18 +331,30 @@ class _BlobbedIllustration extends StatelessWidget {
             ),
           ),
         ),
-        Positioned.fill(
-          child: Image.asset(
-            context.disableAnimations && illustration.stillAssetPath != null
-                ? illustration.stillAssetPath!
-                : illustration.assetPath,
-            // The artwork is wider than it is tall in the file and is drawn
-            // to the box's width; `fitWidth` reproduces the crop the design
-            // applies, and the box clips the rest.
-            fit: BoxFit.fitWidth,
-            semanticLabel: illustration.semanticLabel,
+        if (illustration.glyph != null)
+          Positioned.fill(
+            child: AppResultArt(
+              assetPath: illustration.assetPath,
+              status: illustration.status ?? AppStatus.info,
+              glyph: illustration.glyph!,
+              width: illustration.width,
+              height: illustration.height,
+              semanticLabel: illustration.semanticLabel,
+            ),
+          )
+        else
+          Positioned.fill(
+            child: Image.asset(
+              context.disableAnimations && illustration.stillAssetPath != null
+                  ? illustration.stillAssetPath!
+                  : illustration.assetPath,
+              // The artwork is wider than it is tall in the file and is drawn
+              // to the box's width; `fitWidth` reproduces the crop the design
+              // applies, and the box clips the rest.
+              fit: BoxFit.fitWidth,
+              semanticLabel: illustration.semanticLabel,
+            ),
           ),
-        ),
       ],
     ),
   );

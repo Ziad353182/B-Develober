@@ -44,6 +44,14 @@ abstract final class AppImages {
   /// artwork's cross has (box and stroke as fractions of the lens radius),
   /// and the accent strokes are that artwork's own pair recoloured to
   /// `AppColors.statusSuccessBase`. Same 1920 ms loop as the other two.
+  /// The shared authentication scene: the designer's documents and
+  /// magnifier, with the lens left empty.
+  ///
+  /// Still artwork on purpose. The motion is drawn over it by `AppResultArt`
+  /// at the display's own refresh rate, which the baked GIFs could not do —
+  /// they ran at about four frames a second.
+  static const String authScene = '$_base/auth/auth_scene.png';
+
   static const String loginSuccess = '$_base/auth/login_success.gif';
 
   static const String loginSuccessStill = '$_base/auth/login_success_still.png';
@@ -58,6 +66,7 @@ abstract final class AppImages {
     registrationUnderReviewStill,
     registrationRejected,
     registrationRejectedStill,
+    authScene,
     loginSuccess,
     loginSuccessStill,
     resultBlob,

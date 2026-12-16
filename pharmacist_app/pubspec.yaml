@@ -220,6 +220,7 @@ flutter:
     - assets/images/registration/review_pending_still.png
     - assets/images/registration/registration_rejected.gif
     - assets/images/registration/registration_rejected.png
+    - assets/images/auth/auth_scene.png
     - assets/images/auth/login_success.gif
     - assets/images/auth/login_success_still.png
     - assets/images/registration/result_blob.svg
