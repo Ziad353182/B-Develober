@@ -23,6 +23,7 @@ import '../../core/storage/key_value_storage_service.dart';
 import '../../core/storage/secure_storage_service.dart';
 import '../../features/auth/auth_module.dart';
 import '../../features/notifications/notifications_module.dart';
+import '../../features/patient_request/patient_request_module.dart';
 import '../../features/registration/registration_module.dart';
 import '../../features/warehouse/warehouse_module.dart';
 
@@ -135,6 +136,7 @@ Future<void> _registerCore() async {
 /// }
 /// ```
 Future<void> registerFeatureModules() async {
+  registerPatientRequestModule();
   registerWarehouseModule();
   await registerNotificationsModule();
   registerAuthModule();

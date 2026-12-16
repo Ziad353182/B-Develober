@@ -20,6 +20,18 @@ abstract final class AppRoutes {
   static const String accountPath = '/account';
   static const String accountName = 'account';
 
+  static const String requestDetailsName = 'requestDetails';
+
+  /// The details screen for one prescription request, opened from the list.
+  static String requestDetailsPath(String requestId) => '/requests/$requestId';
+
+  static const String chosenOrderName = 'chosenOrder';
+
+  /// The chosen-order screen for one request, opened after the patient picks
+  /// this pharmacy.
+  static String chosenOrderPath(String requestId) =>
+      '/requests/$requestId/chosen-order';
+
   static const String warehouseDetailsName = 'warehouseDetails';
 
   /// One warehouse with its credit card and products.
