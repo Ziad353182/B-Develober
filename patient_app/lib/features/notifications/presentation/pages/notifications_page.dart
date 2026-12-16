@@ -389,12 +389,12 @@ DateTime _localDay(DateTime value) {
 ) => switch (type) {
   'pharmacy_reply' => (
     icon: AppIcons.chat,
-    background: AppColors.surfaceAccent,
+    background: AppColors.actionPrimaryTint,
     foreground: AppColors.iconAccent,
   ),
   'patient_order_status_changed' => (
     icon: AppIcons.package,
-    background: AppColors.surfaceAccent,
+    background: AppColors.actionPrimaryTint,
     foreground: AppColors.iconAccent,
   ),
   'patient_system_alert' => (

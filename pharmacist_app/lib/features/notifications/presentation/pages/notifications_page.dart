@@ -389,12 +389,12 @@ DateTime _localDay(DateTime value) {
 ) => switch (type) {
   'account_status' => (
     icon: AppIcons.profile,
-    background: AppColors.surfaceAccent,
+    background: AppColors.actionPrimaryTint,
     foreground: AppColors.iconAccent,
   ),
   'order_confirmed' => (
     icon: AppIcons.prescription,
-    background: AppColors.surfaceAccent,
+    background: AppColors.actionPrimaryTint,
     foreground: AppColors.iconAccent,
   ),
   'order_rejected' => (
@@ -404,12 +404,12 @@ DateTime _localDay(DateTime value) {
   ),
   'order_quantities_updated' => (
     icon: AppIcons.checklist,
-    background: AppColors.surfaceAccent,
+    background: AppColors.actionPrimaryTint,
     foreground: AppColors.iconAccent,
   ),
   'order_status_changed' => (
     icon: AppIcons.package,
-    background: AppColors.surfaceAccent,
+    background: AppColors.actionPrimaryTint,
     foreground: AppColors.iconAccent,
   ),
   'cart_price_changed' => (
@@ -429,7 +429,7 @@ DateTime _localDay(DateTime value) {
   ),
   'dispute_reply' => (
     icon: AppIcons.chat,
-    background: AppColors.surfaceAccent,
+    background: AppColors.actionPrimaryTint,
     foreground: AppColors.iconAccent,
   ),
   'system_alert' => (
