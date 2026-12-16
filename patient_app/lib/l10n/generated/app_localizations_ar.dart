@@ -39,6 +39,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionRetry => 'إعادة المحاولة';
 
   @override
+  String get actionClose => 'إغلاق';
+
+  @override
+  String get actionLoading => 'جارٍ التحميل';
+
+  @override
+  String get stateErrorTitle => 'حدث خطأ ما';
+
+  @override
+  String get stateOfflineTitle => 'أنت غير متصل بالإنترنت';
+
+  @override
   String get notificationsTitle => 'الإشعارات';
 
   @override
@@ -47,6 +59,61 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notificationsEmptyMessage =>
       'أول ما يوصلك تحديث عن طلباتك، هتلاقيه هنا.';
+
+  @override
+  String get notificationsToday => 'اليوم';
+
+  @override
+  String get notificationsYesterday => 'أمس';
+
+  @override
+  String get notificationsJustNow => 'الآن';
+
+  @override
+  String get notificationsUnreadMarker => 'غير مقروء';
+
+  @override
+  String notificationsMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count دقيقة',
+      many: 'منذ $count دقيقة',
+      few: 'منذ $count دقائق',
+      two: 'منذ دقيقتين',
+      one: 'منذ دقيقة',
+      zero: 'الآن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count ساعة',
+      many: 'منذ $count ساعة',
+      few: 'منذ $count ساعات',
+      two: 'منذ ساعتين',
+      one: 'منذ ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count يوم',
+      many: 'منذ $count يوم',
+      few: 'منذ $count أيام',
+      two: 'منذ يومين',
+      one: 'منذ يوم',
+    );
+    return '$_temp0';
+  }
 
   @override
   String notificationsUnreadLabel(String count) {

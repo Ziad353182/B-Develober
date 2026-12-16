@@ -36,9 +36,41 @@
   "@actionRetry": {
     "description": "Label of the button that repeats a failed operation"
   },
+  "actionClose": "Close",
+  "actionLoading": "Loading",
+  "stateErrorTitle": "Something went wrong",
+  "stateOfflineTitle": "You are offline",
   "notificationsTitle": "Notifications",
   "notificationsEmptyTitle": "No notifications yet",
   "notificationsEmptyMessage": "Updates about your orders will appear here.",
+  "notificationsToday": "Today",
+  "notificationsYesterday": "Yesterday",
+  "notificationsJustNow": "Just now",
+  "notificationsUnreadMarker": "Unread",
+  "notificationsMinutesAgo": "{count, plural, =1{1 min ago} other{{count} min ago}}",
+  "@notificationsMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@notificationsHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@notificationsDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "notificationsUnreadLabel": "You have {count} unread notifications",
   "@notificationsUnreadLabel": {
     "placeholders": {

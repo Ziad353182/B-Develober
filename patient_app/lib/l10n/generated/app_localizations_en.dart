@@ -41,6 +41,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionRetry => 'Try again';
 
   @override
+  String get actionClose => 'Close';
+
+  @override
+  String get actionLoading => 'Loading';
+
+  @override
+  String get stateErrorTitle => 'Something went wrong';
+
+  @override
+  String get stateOfflineTitle => 'You are offline';
+
+  @override
   String get notificationsTitle => 'Notifications';
 
   @override
@@ -49,6 +61,51 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationsEmptyMessage =>
       'Updates about your orders will appear here.';
+
+  @override
+  String get notificationsToday => 'Today';
+
+  @override
+  String get notificationsYesterday => 'Yesterday';
+
+  @override
+  String get notificationsJustNow => 'Just now';
+
+  @override
+  String get notificationsUnreadMarker => 'Unread';
+
+  @override
+  String notificationsMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count min ago',
+      one: '1 min ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
 
   @override
   String notificationsUnreadLabel(String count) {
