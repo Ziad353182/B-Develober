@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../core/localization/app_localization_config.dart';
 import '../core/localization/locale_controller.dart';
 import '../core/logging/app_logger.dart';
+import '../core/network/network_status.dart';
+import '../core/presentation/widgets/offline_toast_listener.dart';
 import '../core/theme/app_theme.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'di/service_locator.dart';
@@ -53,6 +55,12 @@ class _PharmacistAppViewState extends State<_PharmacistAppView> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       routerConfig: _router,
+      // Below the MaterialApp-owned ScaffoldMessenger, so the offline toast
+      // can be shown over every route from this one listener.
+      builder: (context, child) => OfflineToastListener(
+        networkStatus: serviceLocator<NetworkStatus>(),
+        child: child ?? const SizedBox.shrink(),
+      ),
       locale: locale,
       // `GlobalMaterialLocalizations.delegates` — plural — is used instead
       // of listing the delegates one by one. It carries the Cupertino
