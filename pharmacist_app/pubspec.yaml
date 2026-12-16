@@ -200,6 +200,8 @@ flutter:
     # mint shape that sits behind both result illustrations. Declared file by
     # file for the same reason as the icons above.
     - assets/images/registration/review_pending.gif
+    - assets/images/registration/review_pending_still.png
+    - assets/images/registration/registration_rejected.gif
     - assets/images/registration/registration_rejected.png
     - assets/images/registration/result_blob.svg
 

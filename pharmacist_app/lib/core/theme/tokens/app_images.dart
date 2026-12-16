@@ -17,8 +17,23 @@ abstract final class AppImages {
   static const String registrationUnderReview =
       '$_base/registration/review_pending.gif';
 
-  /// The artwork for a registration the administration sent back.
+  /// The artwork for a registration the administration sent back, animated to
+  /// the same 1920 ms loop as [registrationUnderReview] so the two result
+  /// screens read as one set.
   static const String registrationRejected =
+      '$_base/registration/registration_rejected.gif';
+
+  /// Resting frames of the two animated illustrations above.
+  ///
+  /// A GIF plays whatever the platform's reduce-motion setting says, so a
+  /// screen that honours that setting needs a still to show instead. These are
+  /// frame 0 of each clip, which is its resting pose.
+  static const String registrationUnderReviewStill =
+      '$_base/registration/review_pending_still.png';
+
+  /// The designer's original flat export, which is the rejected clip's own
+  /// resting pose — the GIF was built from it.
+  static const String registrationRejectedStill =
       '$_base/registration/registration_rejected.png';
 
   /// The mint shape the design places behind a result illustration.
@@ -28,7 +43,9 @@ abstract final class AppImages {
   /// disk and declared to the bundler.
   static const List<String> all = <String>[
     registrationUnderReview,
+    registrationUnderReviewStill,
     registrationRejected,
+    registrationRejectedStill,
     resultBlob,
   ];
 }
