@@ -17,7 +17,16 @@ abstract final class AppDimensions {
   // Fields ---------------------------------------------------------------
 
   /// Height of the input box itself, label and error excluded.
-  static const double fieldHeight = 48;
+  ///
+  /// 12 of padding above and below the 18 pt line of the design's Input
+  /// component. Measured from the register screens, where the component
+  /// instance is 72 tall as a block: 22 label + 8 gap + 42 box.
+  static const double fieldHeight = 42;
+
+  /// Border of an input at rest. The design draws it heavier than the hairline
+  /// it uses around a card, and lighter than the emphasis border a focused
+  /// control gets, so it is its own value rather than a reuse of either.
+  static const double fieldBorderWidth = 1.5;
 
   /// Height of a labelled field as a block: label, gap and box. A form that
   /// reserves this per row keeps its rhythm when one field grows an error.
@@ -38,6 +47,9 @@ abstract final class AppDimensions {
   static const double minTapTarget = 48;
 
   // Indicators -----------------------------------------------------------
+
+  /// The box of a checkbox, as the design draws it. Material's own is 18.
+  static const double checkboxSize = 24;
 
   static const double statusPillHeight = 28;
   static const double chipHeight = 26;

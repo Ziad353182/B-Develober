@@ -71,12 +71,10 @@ abstract final class AppTheme {
         filled: true,
         fillColor: AppColors.surfaceWhite,
         isDense: true,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.sm,
-        ),
-        hintStyle: AppTypography.labelRegular.copyWith(
-          color: AppColors.textLightGrey,
+        // 12 on every side, which is what gives the box its 42 pt height.
+        contentPadding: const EdgeInsets.all(AppSpacing.sm),
+        hintStyle: AppTypography.captionRegular.copyWith(
+          color: AppColors.textGrey,
         ),
         labelStyle: AppTypography.labelMedium,
         errorStyle: AppTypography.captionRegular.copyWith(
@@ -87,11 +85,11 @@ abstract final class AppTheme {
         errorMaxLines: 2,
         border: const OutlineInputBorder(
           borderRadius: AppRadius.field,
-          borderSide: AppBorders.side,
+          borderSide: AppBorders.sideField,
         ),
         enabledBorder: const OutlineInputBorder(
           borderRadius: AppRadius.field,
-          borderSide: AppBorders.side,
+          borderSide: AppBorders.sideField,
         ),
         focusedBorder: const OutlineInputBorder(
           borderRadius: AppRadius.field,
@@ -107,7 +105,7 @@ abstract final class AppTheme {
         ),
         disabledBorder: const OutlineInputBorder(
           borderRadius: AppRadius.field,
-          borderSide: AppBorders.side,
+          borderSide: AppBorders.sideField,
         ),
       ),
 
@@ -166,7 +164,8 @@ abstract final class AppTheme {
           return AppColors.surfaceWhite;
         }),
         checkColor: const WidgetStatePropertyAll<Color>(AppColors.iconWhite),
-        side: AppBorders.sideStrong,
+        // The design outlines an unchecked box in the brand colour.
+        side: AppBorders.sideCheckbox,
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.allXs),
         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),

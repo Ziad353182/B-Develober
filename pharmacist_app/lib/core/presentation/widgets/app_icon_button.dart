@@ -25,6 +25,7 @@ class AppIconButton extends StatelessWidget {
     this.backgroundColor,
     this.iconSize = AppDimensions.iconMd,
     this.showBorder = false,
+    this.canRequestFocus = true,
     super.key,
   });
 
@@ -48,6 +49,14 @@ class AppIconButton extends StatelessWidget {
   /// white surface and needs an edge to read as a control.
   final bool showBorder;
 
+  /// Whether tapping this button moves keyboard focus to it.
+  ///
+  /// Pass false for a button that lives **inside** a focused control — the
+  /// reveal toggle in a password field is the case that matters. Taking focus
+  /// there closes the keyboard and ends the edit, so the pharmacist reveals
+  /// the password and then has to tap back into the field to carry on typing.
+  final bool canRequestFocus;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
@@ -59,6 +68,12 @@ class AppIconButton extends StatelessWidget {
     final tile = Container(
       height: AppDimensions.iconButtonSize,
       width: AppDimensions.iconButtonSize,
+      // Without an alignment a sized `Container` hands its child **tight**
+      // constraints, and a tight 44x44 overrides the glyph's own width and
+      // height: every icon button in the app drew its glyph at 44 whatever
+      // `iconSize` asked for. Aligning the child makes the constraints loose,
+      // so the glyph is the size it was told to be.
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: backgroundColor ?? AppColors.transparent,
         borderRadius: AppRadius.allSm,
@@ -76,6 +91,7 @@ class AppIconButton extends StatelessWidget {
         child: ExcludeSemantics(
           child: InkResponse(
             onTap: onPressed,
+            canRequestFocus: canRequestFocus,
             radius: AppDimensions.minTapTarget / 2,
             child: ConstrainedBox(
               constraints: const BoxConstraints(
@@ -83,6 +99,13 @@ class AppIconButton extends StatelessWidget {
                 minWidth: AppDimensions.minTapTarget,
               ),
               child: Center(
+                // Sized to the tile, not to whatever room is going. An
+                // unconstrained `Center` takes the largest size its parent
+                // allows, which inside a text field's suffix slot is the
+                // whole field: the glyph then floats in the middle of the box
+                // instead of sitting at its trailing edge.
+                widthFactor: 1,
+                heightFactor: 1,
                 child: badgeCount == null || badgeCount == 0
                     ? tile
                     : Stack(

@@ -101,7 +101,7 @@ void main() {
 
     test('role aliases point at the design radii', () {
       expect(AppRadius.button, AppRadius.allLg);
-      expect(AppRadius.field, AppRadius.allSm);
+      expect(AppRadius.field, AppRadius.allLg);
       expect(AppRadius.card, AppRadius.allMd);
       expect(AppRadius.pill, AppRadius.allFull);
     });

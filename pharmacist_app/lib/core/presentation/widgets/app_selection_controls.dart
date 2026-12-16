@@ -15,6 +15,8 @@ class AppCheckboxTile extends StatelessWidget {
     required this.onChanged,
     this.description,
     this.enabled = true,
+    this.labelStyle,
+    this.crossAxisAlignment = CrossAxisAlignment.start,
     super.key,
   });
 
@@ -27,6 +29,15 @@ class AppCheckboxTile extends StatelessWidget {
 
   final bool enabled;
 
+  /// Overrides the label's type. The register screen's terms line is set at
+  /// caption size in the design rather than at the row's default, so the
+  /// style is a parameter instead of a second component.
+  final TextStyle? labelStyle;
+
+  /// How the box sits against the label. Centre it when the label is one
+  /// line, as the design draws the terms row.
+  final CrossAxisAlignment crossAxisAlignment;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
@@ -38,16 +49,28 @@ class AppCheckboxTile extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: crossAxisAlignment,
           children: <Widget>[
             // The checkbox itself is excluded from semantics and from input:
             // the row reports and handles both, so a screen reader announces
             // one control instead of two.
+            //
+            // Material draws the box at 18; the design draws it at 24, and
+            // `Checkbox` has no size of its own, so it is scaled inside a box
+            // of the size the design gives it.
             ExcludeSemantics(
               child: IgnorePointer(
-                child: Checkbox(
-                  value: value,
-                  onChanged: isEnabled ? (_) {} : null,
+                child: SizedBox.square(
+                  dimension: AppDimensions.checkboxSize,
+                  child: Center(
+                    child: Transform.scale(
+                      scale: AppDimensions.checkboxSize / _materialCheckboxSize,
+                      child: Checkbox(
+                        value: value,
+                        onChanged: isEnabled ? (_) {} : null,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -58,9 +81,9 @@ class AppCheckboxTile extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     label,
-                    style: AppTypography.labelRegular.copyWith(
+                    style: (labelStyle ?? AppTypography.labelRegular).copyWith(
                       color: isEnabled
-                          ? colors.textPrimary
+                          ? (labelStyle?.color ?? colors.textPrimary)
                           : colors.textDisabled,
                     ),
                   ),
@@ -82,6 +105,10 @@ class AppCheckboxTile extends StatelessWidget {
     );
   }
 }
+
+/// The size Material draws a `Checkbox` at, which is not exposed as a
+/// constant by the framework. Only used to scale it up to the design's box.
+const double _materialCheckboxSize = 18;
 
 /// A group of radio options.
 ///

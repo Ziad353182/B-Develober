@@ -397,6 +397,311 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Showing saved notifications. Check your connection and try again.'**
   String get notificationsStaleMessage;
+  /// Title of the pharmacy registration form
+  ///
+  /// In en, this message translates to:
+  /// **'Register a new pharmacy'**
+  String get registrationTitle;
+
+  /// Explains what happens after the registration form is submitted
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the pharmacy\'s details. The administration reviews them before search and purchasing are enabled.'**
+  String get registrationSubtitle;
+
+  /// Label of the pharmacy name field
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy name'**
+  String get registrationPharmacyNameLabel;
+
+  /// Placeholder of the pharmacy name field
+  ///
+  /// In en, this message translates to:
+  /// **'The pharmacy\'s name as it appears on the licence'**
+  String get registrationPharmacyNameHint;
+
+  /// Label of the field naming the pharmacist accountable for the pharmacy
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible pharmacist'**
+  String get registrationPharmacistNameLabel;
+
+  /// Placeholder of the responsible pharmacist field
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get registrationPharmacistNameHint;
+
+  /// Label of the phone number field
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get registrationPhoneLabel;
+
+  /// Placeholder showing the shape of an Egyptian mobile number
+  ///
+  /// In en, this message translates to:
+  /// **'01XXXXXXXXX'**
+  String get registrationPhoneHint;
+
+  /// Label of the practice licence number field
+  ///
+  /// In en, this message translates to:
+  /// **'Licence number'**
+  String get registrationLicenceNumberLabel;
+
+  /// Placeholder of the licence number field
+  ///
+  /// In en, this message translates to:
+  /// **'Practice licence number'**
+  String get registrationLicenceNumberHint;
+
+  /// Call to action inside the licence upload box
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the licence'**
+  String get registrationLicenceUploadTitle;
+
+  /// The file types the licence upload accepts
+  ///
+  /// In en, this message translates to:
+  /// **'PDF, PNG or JPG'**
+  String get registrationLicenceUploadFormats;
+
+  /// Action that swaps an already attached licence file for another
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the file'**
+  String get registrationLicenceUploadChange;
+
+  /// Accessibility label of the upload box once a file is attached
+  ///
+  /// In en, this message translates to:
+  /// **'Licence attached'**
+  String get registrationLicenceUploadSelected;
+
+  /// Label above the control that opens the map
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy location'**
+  String get registrationLocationLabel;
+
+  /// Title of the row that opens the map picker
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the pharmacy\'s location on the map'**
+  String get registrationLocationTitle;
+
+  /// Explains why the location is asked for
+  ///
+  /// In en, this message translates to:
+  /// **'Used to work out which warehouses cover your area'**
+  String get registrationLocationSubtitle;
+
+  /// Label of the password field on the registration form
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get registrationPasswordLabel;
+
+  /// Placeholder of the registration password field
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get registrationPasswordHint;
+
+  /// Label of the checkbox that accepts the terms
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the terms and conditions and the privacy policy'**
+  String get registrationTermsAgreement;
+
+  /// Label of the button that submits the registration
+  ///
+  /// In en, this message translates to:
+  /// **'Send for review'**
+  String get registrationSubmit;
+
+  /// Precedes the link to the sign-in screen
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get registrationHaveAccount;
+
+  /// Link from the registration form to the sign-in screen
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get registrationSignIn;
+
+  /// Title of the banner shown when submitting the registration failed
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be sent'**
+  String get registrationSubmitFailedTitle;
+
+  /// Status pill on the screen shown after a registration is submitted
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get registrationUnderReviewPill;
+
+  /// Title of the screen shown after a registration is submitted
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is under review'**
+  String get registrationUnderReviewTitle;
+
+  /// Body of the screen shown after a registration is submitted
+  ///
+  /// In en, this message translates to:
+  /// **'We have received your details. The administration is reviewing your account and you will be notified once it is approved.'**
+  String get registrationUnderReviewMessage;
+
+  /// Accessibility description of the under-review illustration
+  ///
+  /// In en, this message translates to:
+  /// **'A document being examined under a magnifying glass'**
+  String get registrationUnderReviewIllustration;
+
+  /// Status pill on the screen shown when a registration was sent back
+  ///
+  /// In en, this message translates to:
+  /// **'Needs changes'**
+  String get registrationRejectedPill;
+
+  /// Title of the screen shown when a registration was sent back
+  ///
+  /// In en, this message translates to:
+  /// **'The request was not approved'**
+  String get registrationRejectedTitle;
+
+  /// Body of the screen shown when a registration was sent back
+  ///
+  /// In en, this message translates to:
+  /// **'Read the administration\'s notes below, then correct the details and send them again.'**
+  String get registrationRejectedMessage;
+
+  /// Accessibility description of the rejected illustration
+  ///
+  /// In en, this message translates to:
+  /// **'A document marked as rejected'**
+  String get registrationRejectedIllustration;
+
+  /// Heading of the block carrying the reviewer's notes
+  ///
+  /// In en, this message translates to:
+  /// **'Administration notes'**
+  String get registrationAdminNotesTitle;
+
+  /// Button that returns a rejected applicant to the registration form
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the details'**
+  String get registrationEditDetails;
+
+  /// Placeholder shown when the undesigned map picker is tapped. Remove with the demo data source.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo build: the map screen has not been built yet, so no location is attached.'**
+  String get demoMapScreenPending;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back, doctor'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to the pharmacy\'s account to follow your orders and offers.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get loginPhoneLabel;
+
+  /// No description provided for @loginPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'01XXXXXXXXX'**
+  String get loginPhoneHint;
+
+  /// No description provided for @loginPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get loginPasswordLabel;
+
+  /// No description provided for @loginPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get loginPasswordHint;
+
+  /// No description provided for @loginForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get loginForgotPassword;
+
+  /// No description provided for @loginSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginSubmit;
+
+  /// No description provided for @loginNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get loginNoAccount;
+
+  /// No description provided for @loginRegisterPharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Register your pharmacy'**
+  String get loginRegisterPharmacy;
+
+  /// No description provided for @loginFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in'**
+  String get loginFailedTitle;
+
+  /// No description provided for @loginSuccessPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get loginSuccessPill;
+
+  /// No description provided for @loginSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get loginSuccessTitle;
+
+  /// No description provided for @loginSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in. The home screen has not been built in this version.'**
+  String get loginSuccessMessage;
+
+  /// No description provided for @loginSuccessIllustration.
+  ///
+  /// In en, this message translates to:
+  /// **'A tick inside a circle'**
+  String get loginSuccessIllustration;
+
+  /// No description provided for @demoForgotPasswordPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo build: the approved design has no password-recovery screen, so it has not been built.'**
+  String get demoForgotPasswordPending;
 }
 
 class _AppLocalizationsDelegate
