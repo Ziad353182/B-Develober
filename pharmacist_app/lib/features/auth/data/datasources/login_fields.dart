@@ -1,14 +1,10 @@
-/// The names the app uses for the sign-in form's fields.
+/// The keys a sign-in validation error arrives under.
 ///
-/// A `ValidationFailure` arrives as a map keyed by field, and the screen has
-/// to know which of its inputs a key belongs to. **These names are the app's
-/// own.** They are not taken from a contract, because there is no contract
-/// yet; when the real one lands, either the backend uses these names or this
-/// file gains the translation, and nothing else moves.
-///
-/// They match `RegistrationFields.phone` and `RegistrationFields.password`
-/// deliberately: it is the same pharmacy and the same two values.
+/// These are the contract's, not the app's. ASP.NET Core returns model-state
+/// errors keyed by the camelCased DTO property name, and `LoginRequestDto`
+/// (section 2.1) declares `EmailOrPhone` and `Password` — so a 400 from
+/// `/api/auth/login` keys its `errors` map by exactly these two strings.
 abstract final class LoginFields {
-  static const String phone = 'phone';
+  static const String emailOrPhone = 'emailOrPhone';
   static const String password = 'password';
 }

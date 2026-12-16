@@ -6,10 +6,12 @@ import '../../core/extensions/context_extensions.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/presentation/widgets/widgets.dart';
 import '../../core/theme/tokens/tokens.dart';
-import '../../features/auth/domain/entities/login_outcome.dart';
+import '../../features/auth/domain/entities/auth_session.dart';
 import '../../features/auth/presentation/cubit/login_cubit.dart';
+import '../../features/auth/presentation/cubit/password_recovery_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/login_success_page.dart';
+import '../../features/auth/presentation/pages/password_recovery_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/patient_request/presentation/pages/chosen_order_page.dart';
 import '../../features/patient_request/presentation/pages/patient_request_details_page.dart';
@@ -282,16 +284,11 @@ abstract final class AppRouter {
               pageBuilder: (context, state) => _fadeThrough(
                 state,
                 LoginPage(
-                  onSignedIn: (outcome) => _goToAccount(context, outcome),
+                  onSignedIn: (session) => _goToAccount(context, session),
                   onRegisterRequested: () =>
                       context.goNamed(AppRoutes.registrationName),
-                  // The approved design has no password-recovery screen, so
-                  // there is nothing to open. The router says so rather than
-                  // the form knowing anything about it.
-                  onForgotPasswordRequested: () => AppSnackBar.info(
-                    context,
-                    context.l10n.demoForgotPasswordPending,
-                  ),
+                  onForgotPasswordRequested: () =>
+                      context.goNamed(AppRoutes.passwordRecoveryName),
                 ),
               ),
             ),
@@ -302,6 +299,23 @@ abstract final class AppRouter {
                   _fadeThrough(state, const LoginSuccessPage()),
             ),
           ],
+        ),
+        // Recovery gets its own cubit, outside the sign-in shell: it is a
+        // separate request with its own in-flight state, and leaving it
+        // inside would keep a half-typed recovery alive behind the sign-in
+        // form for as long as the shell lives.
+        GoRoute(
+          path: AppRoutes.passwordRecoveryPath,
+          name: AppRoutes.passwordRecoveryName,
+          pageBuilder: (context, state) => _fadeThrough(
+            state,
+            BlocProvider<PasswordRecoveryCubit>(
+              create: (_) => serviceLocator<PasswordRecoveryCubit>(),
+              child: PasswordRecoveryPage(
+                onBackToSignIn: () => context.goNamed(AppRoutes.loginName),
+              ),
+            ),
+          ),
         ),
         // One cubit for the whole registration flow, not one per screen.
         //
@@ -378,25 +392,20 @@ abstract final class AppRouter {
         AppBottomNavDestination.account => AppRoutes.accountName,
       };
 
-  /// Sends a recognised account to the screen its status belongs on.
+  /// Sends a signed-in pharmacist on.
   ///
-  /// An account still waiting, or sent back with notes, lands on the screens
-  /// the registration flow already has: it is the same condition, and a
-  /// second pair of screens saying the same thing is two places to keep in
-  /// step. `go` rather than `push`, because there is nothing behind a result
-  /// to go back to.
-  static void _goToAccount(BuildContext context, LoginOutcome outcome) {
-    switch (outcome.status) {
-      case PharmacistAccountStatus.active:
-        context.goNamed(AppRoutes.loginSuccessName);
-      case PharmacistAccountStatus.pendingApproval:
-        context.goNamed(AppRoutes.registrationUnderReviewName);
-      case PharmacistAccountStatus.notApproved:
-        context.goNamed(
-          AppRoutes.registrationRejectedName,
-          extra: outcome.administrationNote,
-        );
-    }
+  /// There is nothing to branch on. A successful sign-in means the backend
+  /// issued tokens, and section 3.1.7 of the API contract refuses every other
+  /// case with a 401 — including an account that exists but is not yet
+  /// active. So the "awaiting approval" and "not approved" screens, which an
+  /// earlier version of this method routed to, are unreachable from sign-in;
+  /// they belong to registration, which does return an `approvalStatus`.
+  ///
+  /// `go` rather than `push`, because there is nothing behind a result to go
+  /// back to. The destination is the placeholder success screen until the
+  /// home screen exists.
+  static void _goToAccount(BuildContext context, AuthSession session) {
+    context.goNamed(AppRoutes.loginSuccessName);
   }
 
   /// Sends a completed submission to the screen its outcome belongs on.

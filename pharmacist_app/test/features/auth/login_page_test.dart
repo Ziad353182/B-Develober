@@ -6,7 +6,7 @@ import 'package:pharmacist_app/core/error/failure.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/core/result/result.dart';
 import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
-import 'package:pharmacist_app/features/auth/domain/entities/login_outcome.dart';
+import 'package:pharmacist_app/features/auth/domain/entities/auth_session.dart';
 import 'package:pharmacist_app/features/auth/domain/entities/pharmacist_credentials.dart';
 import 'package:pharmacist_app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:pharmacist_app/features/auth/domain/usecases/sign_in_pharmacist.dart';
@@ -19,17 +19,35 @@ import '../../support/test_harness.dart';
 class _FakeRepository implements AuthRepository {
   _FakeRepository(this.answer);
 
-  Result<LoginOutcome> Function(int attempt) answer;
+  Result<AuthSession> Function(int attempt) answer;
   int calls = 0;
 
   @override
-  Future<Result<LoginOutcome>> signIn(PharmacistCredentials credentials) async {
+  Future<Result<AuthSession>> signIn(PharmacistCredentials credentials) async {
     await Future<void>.delayed(const Duration(milliseconds: 20));
     return answer(calls++);
   }
+
+  @override
+  Future<Result<void>> requestPasswordReset(String phone) async =>
+      throw UnimplementedError('not exercised by these tests');
 }
 
-const _active = LoginOutcome(status: PharmacistAccountStatus.active);
+final _active = AuthSession(
+  accessToken: 'test.access.token',
+  refreshToken: 'test-refresh-token',
+  accessTokenExpiresAtUtc: DateTime.utc(2030),
+  user: const AuthenticatedUser(
+    id: '00000000-0000-4000-8000-000000000001',
+    userName: 'test.pharmacist',
+    firstName: 'Test',
+    lastName: 'Pharmacist',
+    phoneNumber: '01012345678',
+    email: 'test@example.com',
+    accountType: AccountType.pharmacy,
+    isActive: true,
+  ),
+);
 
 void main() {
   late _FakeRepository repository;
@@ -42,7 +60,7 @@ void main() {
   }
 
   setUp(() {
-    repository = _FakeRepository((_) => const Success(_active));
+    repository = _FakeRepository((_) => Success(_active));
     serviceLocator.registerFactory<LoginCubit>(
       () => LoginCubit(signIn: SignInPharmacist(repository)),
     );
@@ -185,7 +203,23 @@ void main() {
     expect(repository.calls, 0);
   });
 
-  testWidgets('the phone field rejects anything that is not a digit', (
+  testWidgets('the identifier field keeps an email intact', (tester) async {
+    // It used to strip everything that was not a digit. It must not any
+    // more: `LoginRequestDto.EmailOrPhone` takes either, so dropping the
+    // letters would make it impossible to sign in with an address.
+    final l10n = await loadLocalizations(const Locale('ar'));
+    await pumpLogin(tester);
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, l10n.loginPhoneHint),
+      'sara@example.com',
+    );
+    await tester.pump();
+
+    expect(find.text('sara@example.com'), findsOneWidget);
+  });
+
+  testWidgets('a value that is neither an email nor a number is refused', (
     tester,
   ) async {
     final l10n = await loadLocalizations(const Locale('ar'));
@@ -193,13 +227,39 @@ void main() {
 
     await tester.enterText(
       find.widgetWithText(TextFormField, l10n.loginPhoneHint),
-      'ab01c0123456789',
+      'not-an-identifier',
     );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, l10n.loginPasswordHint),
+      'dawaa1234',
+    );
+    await tester.tap(find.text(l10n.loginSubmit));
     await tester.pump();
 
-    // Letters dropped, and no more than the eleven digits the validator
-    // accepts.
-    expect(find.text('01012345678'), findsOneWidget);
+    // No `@`, so it is judged as a phone number and reported as one.
+    expect(find.text(l10n.validationPhone), findsOneWidget);
+  });
+
+  testWidgets('a password under eight characters is refused locally', (
+    tester,
+  ) async {
+    // The contract's own rule (section 11): MinimumLength = 8. Catching it
+    // here saves a round trip that can only come back 400.
+    final l10n = await loadLocalizations(const Locale('ar'));
+    await pumpLogin(tester);
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, l10n.loginPhoneHint),
+      '01012345678',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, l10n.loginPasswordHint),
+      'short',
+    );
+    await tester.tap(find.text(l10n.loginSubmit));
+    await tester.pump();
+
+    expect(find.text(l10n.validationPasswordLength(8)), findsOneWidget);
   });
 
   testWidgets('a signed-in account is handed to the caller once', (
@@ -218,7 +278,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(events, hasLength(1));
-    expect((events.single! as LoginOutcome).isActive, isTrue);
+    expect((events.single! as AuthSession).user.isActive, isTrue);
     expect(repository.calls, 1);
   });
 
@@ -244,7 +304,7 @@ void main() {
     final l10n = await loadLocalizations(const Locale('ar'));
     repository.answer = (attempt) => attempt == 0
         ? const FailureResult(ServerFailure(statusCode: 503))
-        : const Success(_active);
+        : Success(_active);
     final events = await pumpLogin(tester);
     await fill(tester, l10n);
 
@@ -283,7 +343,7 @@ void main() {
     tester,
   ) async {
     final cubit = LoginCubit(signIn: SignInPharmacist(repository))
-      ..phoneChanged('01012345678')
+      ..emailOrPhoneChanged('01012345678')
       ..passwordChanged('dawaa1234');
     addTearDown(cubit.close);
     useDesignSurface(tester);

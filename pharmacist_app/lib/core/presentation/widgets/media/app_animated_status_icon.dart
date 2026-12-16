@@ -40,6 +40,7 @@ class AppAnimatedStatusIcon extends StatefulWidget {
     this.size = AppDimensions.iconSm,
     this.showBackground = false,
     this.semanticLabel,
+    this.color,
     super.key,
   });
 
@@ -57,6 +58,14 @@ class AppAnimatedStatusIcon extends StatefulWidget {
   final bool showBackground;
 
   final String? semanticLabel;
+
+  /// Overrides the glyph's colour, leaving the motion and the circle behind
+  /// it to [status].
+  ///
+  /// For a surface whose palette is not the status palette — an empty list
+  /// draws its glyph grey because nothing has gone wrong, while still wanting
+  /// the arrive-and-settle motion that `info` carries.
+  final Color? color;
 
   /// How much larger the circle is than the glyph it holds.
   static const double backgroundScale = 2.2;
@@ -94,7 +103,7 @@ class _AppAnimatedStatusIconState extends State<AppAnimatedStatusIcon>
     final glyph = AppIcon(
       widget.icon ?? _iconFor(widget.status),
       size: widget.size,
-      color: palette.base,
+      color: widget.color ?? palette.base,
       semanticLabel: widget.semanticLabel,
     );
 

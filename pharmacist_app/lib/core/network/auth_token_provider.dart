@@ -10,10 +10,12 @@ abstract interface class AuthTokenProvider {
   Future<void> onSessionExpired();
 }
 
-/// Placeholder used until the authentication feature is implemented.
+/// Reports a permanently signed-out session.
 ///
-/// It reports a signed out session, which keeps the networking layer usable
-/// and keeps the composition root honest about what is not wired yet.
+/// The authentication feature now supplies the real implementation
+/// (`SessionTokenProvider`), which the composition root adapts in. This
+/// remains for a build that deliberately has no authentication — a test that
+/// wants every request to go out unauthenticated, for instance.
 class UnauthenticatedTokenProvider implements AuthTokenProvider {
   const UnauthenticatedTokenProvider();
 

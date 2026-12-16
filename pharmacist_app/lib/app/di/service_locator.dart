@@ -22,6 +22,7 @@ import '../../core/permissions/permission_service.dart';
 import '../../core/storage/key_value_storage_service.dart';
 import '../../core/storage/secure_storage_service.dart';
 import '../../features/auth/auth_module.dart';
+import '../../features/auth/data/repositories/session_token_provider.dart';
 import '../../features/notifications/notifications_module.dart';
 import '../../features/patient_request/patient_request_module.dart';
 import '../../features/registration/registration_module.dart';
@@ -71,11 +72,19 @@ Future<void> _registerCore() async {
   // `Accept-Language` header reads from this controller.
   final localeController = LocaleController(storage, logger)..restore();
 
-  // Placeholders until the authentication feature supplies the real ones.
-  // Named so that reading this file makes clear what is not wired yet.
-  const tokenProvider = UnauthenticatedTokenProvider();
+  // The HTTP stack and the authentication feature need each other: Dio needs
+  // something to read the access token from, and the thing that reads it
+  // needs an `ApiClient` to call `/api/auth/refresh` with. These two adapters
+  // break the cycle by resolving the real provider at call time instead of at
+  // construction time — by which point `registerAuthModule` has run.
+  //
+  // The composition root is the right place for this. It is the one file
+  // allowed to know both sides; putting the lookup in `core/network` would
+  // make the HTTP layer depend on the auth feature, and putting it in the
+  // feature would not help, because Dio is built first either way.
+  const tokenProvider = _LateAuthTokenProvider();
   final refreshCoordinator = TokenRefreshCoordinator(
-    const UnavailableTokenRefresher(),
+    const _LateTokenRefresher(),
     logger,
   );
 
@@ -169,4 +178,37 @@ Future<void> resetDependencies() async {
     await serviceLocator<NetworkStatus>().dispose();
   }
   await serviceLocator.reset();
+}
+
+/// Reads the access token from the authentication feature, once it exists.
+///
+/// Reports a signed-out session until `registerAuthModule` has run, which is
+/// both true and the safe answer: a request made before the feature is wired
+/// goes out unauthenticated rather than crashing on a missing registration.
+class _LateAuthTokenProvider implements AuthTokenProvider {
+  const _LateAuthTokenProvider();
+
+  SessionTokenProvider? get _delegate =>
+      serviceLocator.isRegistered<SessionTokenProvider>()
+      ? serviceLocator<SessionTokenProvider>()
+      : null;
+
+  @override
+  Future<String?> readAccessToken() async => await _delegate?.readAccessToken();
+
+  @override
+  Future<void> onSessionExpired() async => _delegate?.onSessionExpired();
+}
+
+/// Renews the session through the authentication feature, once it exists.
+class _LateTokenRefresher implements TokenRefresher {
+  const _LateTokenRefresher();
+
+  @override
+  Future<TokenRefreshOutcome> refresh() async {
+    if (!serviceLocator.isRegistered<SessionTokenProvider>()) {
+      return TokenRefreshOutcome.sessionExpired;
+    }
+    return serviceLocator<SessionTokenProvider>().refresh();
+  }
 }

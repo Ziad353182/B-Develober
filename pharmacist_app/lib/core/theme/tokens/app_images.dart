@@ -36,6 +36,26 @@ abstract final class AppImages {
   static const String registrationRejectedStill =
       '$_base/registration/registration_rejected.png';
 
+  /// The signed-in artwork.
+  ///
+  /// Built from the designer's own parts rather than drawn fresh: the scene,
+  /// documents and magnifier are frame 0 of [registrationUnderReview], the
+  /// check in the lens is drawn to the same proportions the rejected
+  /// artwork's cross has (box and stroke as fractions of the lens radius),
+  /// and the accent strokes are that artwork's own pair recoloured to
+  /// `AppColors.statusSuccessBase`. Same 1920 ms loop as the other two.
+  /// The shared authentication scene: the designer's documents and
+  /// magnifier, with the lens left empty.
+  ///
+  /// Still artwork on purpose. The motion is drawn over it by `AppResultArt`
+  /// at the display's own refresh rate, which the baked GIFs could not do —
+  /// they ran at about four frames a second.
+  static const String authScene = '$_base/auth/auth_scene.png';
+
+  static const String loginSuccess = '$_base/auth/login_success.gif';
+
+  static const String loginSuccessStill = '$_base/auth/login_success_still.png';
+
   /// The mint shape the design places behind a result illustration.
   static const String resultBlob = '$_base/registration/result_blob.svg';
 
@@ -50,6 +70,9 @@ abstract final class AppImages {
     registrationUnderReviewStill,
     registrationRejected,
     registrationRejectedStill,
+    authScene,
+    loginSuccess,
+    loginSuccessStill,
     resultBlob,
     notificationsEmpty,
   ];

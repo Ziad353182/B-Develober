@@ -34,9 +34,9 @@ void main() {
   });
 
   test('every shipped illustration is used by a name', () {
-    const directory = 'assets/images/registration';
+    const directory = 'assets/images';
     final shipped = Directory(directory)
-        .listSync()
+        .listSync(recursive: true)
         .whereType<File>()
         .map((file) => file.path.replaceAll(r'\', '/'))
         .where((path) => !path.endsWith('.DS_Store'))

@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pharmacist_app/core/error/app_exception.dart';
 import 'package:pharmacist_app/features/auth/data/datasources/demo_auth_remote_data_source.dart';
 import 'package:pharmacist_app/features/auth/data/datasources/login_fields.dart';
-import 'package:pharmacist_app/features/auth/domain/entities/login_outcome.dart';
+import 'package:pharmacist_app/features/auth/domain/entities/auth_session.dart';
 import 'package:pharmacist_app/features/auth/domain/entities/pharmacist_credentials.dart';
 
 /// The stand-in is fabricated, so the thing worth testing is that its
@@ -14,7 +14,7 @@ void main() {
   PharmacistCredentials credentials(
     String phone, {
     String password = DemoAuthRemoteDataSource.demoPassword,
-  }) => PharmacistCredentials(phone: phone, password: password);
+  }) => PharmacistCredentials(emailOrPhone: phone, password: password);
 
   test('a phone ending 0000 is rejected per field', () async {
     await expectLater(
@@ -23,7 +23,7 @@ void main() {
         isA<ValidationException>().having(
           (e) => e.fieldErrors.keys,
           'the fields it names',
-          contains(LoginFields.phone),
+          contains(LoginFields.emailOrPhone),
         ),
       ),
     );
@@ -52,44 +52,66 @@ void main() {
     );
   });
 
-  test('wrong credentials are checked before the account status', () async {
-    // Otherwise a reviewer reaching for the "not approved" scenario with the
-    // wrong password would be told the account is not approved, which is a
-    // different thing from the backend refusing them.
+  test('wrong credentials are refused before anything else', () async {
     await expectLater(
       source.signIn(credentials('01001111111', password: 'not-the-one')),
       throwsA(isA<UnauthorizedException>()),
     );
   });
 
-  test(
-    'a phone ending 1111 belongs to an account that was not approved',
-    () async {
-      final outcome = await source.signIn(credentials('01001111111'));
-
-      expect(outcome.status, PharmacistAccountStatus.notApproved);
-      expect(outcome.administrationNote, isNotNull);
-    },
-  );
-
-  test('a phone ending 2222 is still awaiting approval', () async {
-    final outcome = await source.signIn(credentials('01002222222'));
-
-    expect(outcome.status, PharmacistAccountStatus.pendingApproval);
+  test('an identifier ending 1111 is an inactive account, and so a 401', () {
+    // Section 3.1.7 of the API contract: 401 covers wrong credentials *and*
+    // an account that is not active, with one generic message. The demo
+    // source has to behave the same way, or the screens get built against a
+    // distinction the backend will never make.
+    expect(
+      source.signIn(credentials('01001111111')),
+      throwsA(isA<UnauthorizedException>()),
+    );
   });
 
-  test('anything else signs in', () async {
-    final outcome = await source.signIn(credentials('01012345678'));
-
-    expect(outcome.status, PharmacistAccountStatus.active);
-    expect(outcome.isActive, isTrue);
+  test('an identifier ending 3333 is locked — 423', () async {
+    await expectLater(
+      source.signIn(credentials('01003333333')),
+      throwsA(
+        isA<ServerException>().having((e) => e.statusCode, 'status', 423),
+      ),
+    );
   });
 
-  test('Arabic-Indic digits reach the same scenario as Western ones', () async {
+  test('anything else signs in and returns a usable session', () async {
+    final session = await source.signIn(credentials('01012345678'));
+
+    expect(session.accessToken, isNotEmpty);
+    expect(session.refreshToken, isNotEmpty);
+    expect(session.user.isActive, isTrue);
+    expect(session.user.accountType, AccountType.pharmacy);
+    expect(session.isAccessTokenExpired(), isFalse);
+  });
+
+  test('Arabic-Indic digits reach the same scenario as Western ones', () {
     // The field accepts both scripts, so a reviewer typing on an Arabic
     // keyboard must not silently land on a different outcome.
-    final outcome = await source.signIn(credentials('٠١٠٠٢٢٢٢٢٢٢'));
+    expect(
+      source.signIn(
+        credentials(
+          '\u0660\u0661\u0660\u0660\u0663\u0663\u0663\u0663\u0663\u0663\u0663',
+        ),
+      ),
+      throwsA(
+        isA<ServerException>().having((e) => e.statusCode, 'status', 423),
+      ),
+    );
+  });
 
-    expect(outcome.status, PharmacistAccountStatus.pendingApproval);
+  test('refresh returns a fresh session', () async {
+    final session = await source.refreshSession('demo-refresh-token');
+
+    expect(session.accessToken, isNotEmpty);
+    expect(session.isAccessTokenExpired(), isFalse);
+  });
+
+  test('refreshing with an empty token is a 401', () {
+    expect(source.refreshSession(''), throwsA(isA<UnauthorizedException>()));
   });
 }

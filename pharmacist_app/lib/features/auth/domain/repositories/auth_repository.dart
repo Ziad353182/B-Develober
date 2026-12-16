@@ -1,6 +1,7 @@
 import '../../../../core/result/result.dart';
-import '../entities/login_outcome.dart';
+import '../entities/auth_session.dart';
 import '../entities/pharmacist_credentials.dart';
+import '../usecases/request_password_reset.dart';
 
 /// The authentication feature's one way out of the application.
 ///
@@ -15,5 +16,11 @@ import '../entities/pharmacist_credentials.dart';
 /// a guess written into the domain.
 abstract interface class AuthRepository {
   /// Signs a pharmacist in.
-  Future<Result<LoginOutcome>> signIn(PharmacistCredentials credentials);
+  Future<Result<AuthSession>> signIn(PharmacistCredentials credentials);
+
+  /// Starts password recovery for a phone number.
+  ///
+  /// Returns no value: see [RequestPasswordReset] for why the recovery
+  /// mechanism cannot be modelled yet.
+  Future<Result<void>> requestPasswordReset(String phone);
 }

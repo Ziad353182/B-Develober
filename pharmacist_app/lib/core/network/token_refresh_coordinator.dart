@@ -19,10 +19,10 @@ enum TokenRefreshOutcome {
 
 /// Renews the session.
 ///
-/// Implemented by the authentication feature, which owns the refresh token and
-/// knows the endpoint. **The endpoint is deliberately absent here**: the API
-/// contract has not been published, and a guessed path would have to be
-/// unpicked from the networking layer later.
+/// Implemented by the authentication feature, which owns the refresh token
+/// and knows the endpoint. The endpoint is deliberately absent here: it is
+/// `POST /api/auth/refresh` (API contract, section 3.2), and naming it in the
+/// networking layer would tie the HTTP stack to one feature's routes.
 abstract interface class TokenRefresher {
   /// Exchanges the stored refresh token for a new access token and stores it.
   Future<TokenRefreshOutcome> refresh();

@@ -10,8 +10,15 @@ part 'api_error_response.g.dart';
 /// the app does not pick between an Arabic and an English field, it asks for one
 /// language and gets it.
 ///
-/// **The contract is not published yet.** When it is, adjust the [JsonKey]
-/// names here; nothing else should have to change, because no call site reads
+/// **`error_code` is not in the contract.** Version 1.0 defines the envelope
+/// as `{ status, message, errors }` (section 2.5) and sends no machine
+/// readable code, so [errorCode] is always null today and nothing can branch
+/// on it — a screen that needs to tell two failures apart has to use the
+/// status code or the keys in [errors]. The field is kept because the
+/// contract's section 10 is explicitly a list of things still to be added,
+/// and a code is a likely one.
+///
+/// [message] and [errors] do match the contract exactly. No call site reads
 /// this type directly — `NetworkExceptionMapper` turns it into an
 /// `AppException` immediately.
 @JsonSerializable(createToJson: false)

@@ -5,7 +5,7 @@ import '../../error/failure_message_resolver.dart';
 import '../../extensions/context_extensions.dart';
 import '../../theme/tokens/tokens.dart';
 import 'app_status_pill.dart';
-import 'media/app_icon.dart';
+import 'media/app_animated_status_icon.dart';
 
 /// Transient confirmations and errors.
 ///
@@ -78,10 +78,7 @@ abstract final class AppSnackBar {
     AppIconData? icon,
     Duration? duration,
   }) {
-    final messenger = ScaffoldMessenger.of(context);
-    final palette = status.resolve(context);
-
-    messenger
+    ScaffoldMessenger.of(context)
       // See the class comment: replace rather than queue.
       ..removeCurrentSnackBar()
       // The four seconds `AppDurations.snackBar` records, unless the caller
@@ -91,11 +88,10 @@ abstract final class AppSnackBar {
           duration: duration ?? AppDurations.snackBar,
           content: Row(
             children: <Widget>[
-              AppIcon(
-                icon ?? _iconFor(status),
-                size: AppDimensions.iconSm,
-                color: palette.base,
-              ),
+              // Animated for the same reason the banner's glyph is: a snack
+              // bar arrives while the pharmacist is looking somewhere else,
+              // and the motion is what brings the eye to it.
+              AppAnimatedStatusIcon(status: status, icon: icon),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
@@ -120,13 +116,4 @@ abstract final class AppSnackBar {
         ),
       );
   }
-
-  static AppIconData _iconFor(AppStatus status) => switch (status) {
-    AppStatus.success => AppIcons.success,
-    AppStatus.warning => AppIcons.warning,
-    AppStatus.error => AppIcons.error,
-    AppStatus.info ||
-    AppStatus.prescription ||
-    AppStatus.neutral => AppIcons.info,
-  };
 }

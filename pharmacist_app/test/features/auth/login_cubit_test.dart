@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pharmacist_app/core/error/failure.dart';
 import 'package:pharmacist_app/core/result/result.dart';
 import 'package:pharmacist_app/features/auth/data/datasources/login_fields.dart';
-import 'package:pharmacist_app/features/auth/domain/entities/login_outcome.dart';
+import 'package:pharmacist_app/features/auth/domain/entities/auth_session.dart';
 import 'package:pharmacist_app/features/auth/domain/entities/pharmacist_credentials.dart';
 import 'package:pharmacist_app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:pharmacist_app/features/auth/domain/usecases/sign_in_pharmacist.dart';
@@ -11,33 +11,51 @@ import 'package:pharmacist_app/features/auth/presentation/cubit/login_cubit.dart
 class _FakeRepository implements AuthRepository {
   _FakeRepository(this.answer);
 
-  Result<LoginOutcome> Function(int attempt) answer;
+  Result<AuthSession> Function(int attempt) answer;
   int calls = 0;
   PharmacistCredentials? lastCredentials;
 
   @override
-  Future<Result<LoginOutcome>> signIn(PharmacistCredentials credentials) async {
+  Future<Result<AuthSession>> signIn(PharmacistCredentials credentials) async {
     lastCredentials = credentials;
     await Future<void>.delayed(const Duration(milliseconds: 20));
     return answer(calls++);
   }
+
+  @override
+  Future<Result<void>> requestPasswordReset(String phone) async =>
+      throw UnimplementedError('not exercised by these tests');
 }
 
-const _active = LoginOutcome(status: PharmacistAccountStatus.active);
+final _active = AuthSession(
+  accessToken: 'test.access.token',
+  refreshToken: 'test-refresh-token',
+  accessTokenExpiresAtUtc: DateTime.utc(2030),
+  user: const AuthenticatedUser(
+    id: '00000000-0000-4000-8000-000000000001',
+    userName: 'test.pharmacist',
+    firstName: 'Test',
+    lastName: 'Pharmacist',
+    phoneNumber: '01012345678',
+    email: 'test@example.com',
+    accountType: AccountType.pharmacy,
+    isActive: true,
+  ),
+);
 
 void main() {
   late _FakeRepository repository;
   late LoginCubit cubit;
 
   setUp(() {
-    repository = _FakeRepository((_) => const Success(_active));
+    repository = _FakeRepository((_) => Success(_active));
     cubit = LoginCubit(signIn: SignInPharmacist(repository));
   });
 
   tearDown(() => cubit.close());
 
   test('starts idle, empty and quiet', () {
-    expect(cubit.state.phone, isEmpty);
+    expect(cubit.state.emailOrPhone, isEmpty);
     expect(cubit.state.password, isEmpty);
     expect(cubit.state.hasAttemptedSubmit, isFalse);
     expect(cubit.state.canSubmit, isTrue);
@@ -53,22 +71,22 @@ void main() {
 
   test('a valid form reaches the repository with trimmed values', () async {
     cubit
-      ..phoneChanged('  01012345678  ')
+      ..emailOrPhoneChanged('  01012345678  ')
       ..passwordChanged('dawaa1234');
 
     await cubit.submit(isFormValid: true);
 
-    expect(repository.lastCredentials?.phone, '01012345678');
+    expect(repository.lastCredentials?.emailOrPhone, '01012345678');
     // The password is sent exactly as typed: trimming it would change a
     // password that legitimately ends in a space.
     expect(repository.lastCredentials?.password, 'dawaa1234');
     expect(cubit.state.submission.isSucceeded, isTrue);
-    expect(cubit.state.outcome?.isActive, isTrue);
+    expect(cubit.state.outcome?.user.isActive, isTrue);
   });
 
   test('a second submit while one is in flight is ignored', () async {
     cubit
-      ..phoneChanged('01012345678')
+      ..emailOrPhoneChanged('01012345678')
       ..passwordChanged('dawaa1234');
 
     final first = cubit.submit(isFormValid: true);
@@ -84,35 +102,35 @@ void main() {
     repository.answer = (_) => const FailureResult(
       ValidationFailure(
         fieldErrors: <String, List<String>>{
-          LoginFields.phone: <String>['first', 'second'],
+          LoginFields.emailOrPhone: <String>['first', 'second'],
         },
       ),
     );
     cubit
-      ..phoneChanged('01012345678')
+      ..emailOrPhoneChanged('01012345678')
       ..passwordChanged('dawaa1234');
 
     await cubit.submit(isFormValid: true);
 
     // The first message only: a field that lists two is a field nobody reads.
-    expect(cubit.state.fieldErrors[LoginFields.phone], 'first');
+    expect(cubit.state.fieldErrors[LoginFields.emailOrPhone], 'first');
   });
 
   test('editing a field clears the message the backend put on it', () async {
     repository.answer = (_) => const FailureResult(
       ValidationFailure(
         fieldErrors: <String, List<String>>{
-          LoginFields.phone: <String>['no account with this number'],
+          LoginFields.emailOrPhone: <String>['no account with this number'],
         },
       ),
     );
     cubit
-      ..phoneChanged('01000000000')
+      ..emailOrPhoneChanged('01000000000')
       ..passwordChanged('dawaa1234');
     await cubit.submit(isFormValid: true);
     expect(cubit.state.fieldErrors, isNotEmpty);
 
-    cubit.phoneChanged('01012345678');
+    cubit.emailOrPhoneChanged('01012345678');
 
     expect(cubit.state.fieldErrors, isEmpty);
   });
@@ -123,7 +141,7 @@ void main() {
       repository.answer = (_) =>
           const FailureResult(UnauthorizedFailure(serverMessage: 'wrong'));
       cubit
-        ..phoneChanged('01012345678')
+        ..emailOrPhoneChanged('01012345678')
         ..passwordChanged('nope');
 
       await cubit.submit(isFormValid: true);
@@ -138,9 +156,9 @@ void main() {
   test('a server failure is offered a retry, and the retry succeeds', () async {
     repository.answer = (attempt) => attempt == 0
         ? const FailureResult(ServerFailure(statusCode: 503))
-        : const Success(_active);
+        : Success(_active);
     cubit
-      ..phoneChanged('01009999999')
+      ..emailOrPhoneChanged('01009999999')
       ..passwordChanged('dawaa1234');
 
     await cubit.submit(isFormValid: true);
@@ -154,27 +172,27 @@ void main() {
 
   test('acknowledging a result keeps what was typed', () async {
     cubit
-      ..phoneChanged('01012345678')
+      ..emailOrPhoneChanged('01012345678')
       ..passwordChanged('dawaa1234');
     await cubit.submit(isFormValid: true);
 
     cubit.acknowledgeSubmission();
 
     expect(cubit.state.submission.isSucceeded, isFalse);
-    expect(cubit.state.phone, '01012345678');
+    expect(cubit.state.emailOrPhone, '01012345678');
     expect(cubit.state.password, 'dawaa1234');
   });
 
   test('dismissing a failure clears the banner and nothing else', () async {
     repository.answer = (_) => const FailureResult(NetworkFailure());
     cubit
-      ..phoneChanged('01012345678')
+      ..emailOrPhoneChanged('01012345678')
       ..passwordChanged('dawaa1234');
     await cubit.submit(isFormValid: true);
 
     cubit.dismissFailure();
 
     expect(cubit.state.submission.isFailed, isFalse);
-    expect(cubit.state.phone, '01012345678');
+    expect(cubit.state.emailOrPhone, '01012345678');
   });
 }

@@ -270,11 +270,11 @@
   "@loginSubtitle": {
     "description": "The sentence under the sign-in heading"
   },
-  "loginPhoneLabel": "رقم الهاتف",
+  "loginPhoneLabel": "البريد الإلكتروني أو رقم الهاتف",
   "@loginPhoneLabel": {
     "description": "Label of the sign-in phone field"
   },
-  "loginPhoneHint": "01XXXXXXXXX",
+  "loginPhoneHint": "اكتب بريدك أو رقم هاتفك",
   "@loginPhoneHint": {
     "description": "Placeholder of the sign-in phone field"
   },
@@ -322,10 +322,6 @@
   "@loginSuccessIllustration": {
     "description": "Describes the sign-in success icon for a screen reader"
   },
-  "demoForgotPasswordPending": "نسخة تجريبية: شاشة استرجاع كلمة المرور غير موجودة في التصميم المعتمد ولم تُنفَّذ بعد.",
-  "@demoForgotPasswordPending": {
-    "description": "Shown when the forgot-password link is tapped"
-  },
   "notificationsToday": "اليوم",
   "notificationsYesterday": "أمس",
   "notificationsJustNow": "الآن",
@@ -353,5 +349,23 @@
         "type": "int"
       }
     }
-  }
+  },
+  "authRecoveryTitle": "نسيت كلمة المرور؟",
+  "authRecoverySubtitle": "اكتب رقم هاتف الصيدلية وهنبدأ معاك خطوات استعادة الحساب.",
+  "authRecoverySubmit": "إرسال الطلب",
+  "authRecoveryRemembered": "فاكر كلمة المرور؟",
+  "authRecoveryBackToSignIn": "ارجع لتسجيل الدخول",
+  "authRecoveryFailedTitle": "تعذّر إرسال الطلب",
+  "authRecoverySentPill": "تم الاستلام",
+  "authRecoverySentTitle": "استلمنا طلبك",
+  "authRecoverySentMessage": "وصلنا طلب استعادة الحساب المسجّل برقم {phone}. هنتواصل معاك بخطوات تغيير كلمة المرور.",
+  "@authRecoverySentMessage": {
+    "description": "Confirms a recovery request was received. Deliberately claims no mechanism: no code, no link, no inbox. Rewrite this one string when the backend settles how recovery works.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "authRecoverySentIllustration": "رسمة توضح استلام طلب استعادة كلمة المرور"
 }

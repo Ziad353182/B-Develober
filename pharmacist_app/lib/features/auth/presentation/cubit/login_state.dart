@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart' show immutable;
 
 import '../../../../core/presentation/state/submission_state.dart';
-import '../../domain/entities/login_outcome.dart';
+import '../../domain/entities/auth_session.dart';
 import '../../domain/entities/pharmacist_credentials.dart';
 
 /// Everything the sign-in screen is showing.
@@ -13,7 +13,7 @@ import '../../domain/entities/pharmacist_credentials.dart';
 @immutable
 class LoginState {
   const LoginState({
-    this.phone = '',
+    this.emailOrPhone = '',
     this.password = '',
     this.submission = const SubmissionState.idle(),
     this.fieldErrors = const <String, String>{},
@@ -21,7 +21,7 @@ class LoginState {
     this.hasAttemptedSubmit = false,
   });
 
-  final String phone;
+  final String emailOrPhone;
   final String password;
 
   final SubmissionState submission;
@@ -34,7 +34,7 @@ class LoginState {
 
   /// Set once the request came back with an account. Decides where the screen
   /// sends the pharmacist next.
-  final LoginOutcome? outcome;
+  final AuthSession? outcome;
 
   /// Whether sign in has been pressed at least once. Until it has, the form
   /// stays quiet: marking a field red before anyone has finished typing in it
@@ -52,18 +52,20 @@ class LoginState {
   bool get canSubmit => !isSubmitting;
 
   /// The form as the domain sees it.
-  PharmacistCredentials toCredentials() =>
-      PharmacistCredentials(phone: phone.trim(), password: password);
+  PharmacistCredentials toCredentials() => PharmacistCredentials(
+    emailOrPhone: emailOrPhone.trim(),
+    password: password,
+  );
 
   LoginState copyWith({
-    String? phone,
+    String? emailOrPhone,
     String? password,
     SubmissionState? submission,
     Map<String, String>? fieldErrors,
-    LoginOutcome? outcome,
+    AuthSession? outcome,
     bool? hasAttemptedSubmit,
   }) => LoginState(
-    phone: phone ?? this.phone,
+    emailOrPhone: emailOrPhone ?? this.emailOrPhone,
     password: password ?? this.password,
     submission: submission ?? this.submission,
     fieldErrors: fieldErrors ?? this.fieldErrors,
@@ -75,7 +77,7 @@ class LoginState {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is LoginState &&
-          other.phone == phone &&
+          other.emailOrPhone == emailOrPhone &&
           other.password == password &&
           other.submission == submission &&
           _sameErrors(other.fieldErrors, fieldErrors) &&
@@ -84,7 +86,7 @@ class LoginState {
 
   @override
   int get hashCode => Object.hash(
-    phone,
+    emailOrPhone,
     password,
     submission,
     Object.hashAllUnordered(

@@ -1,5 +1,12 @@
 # Authentication — what is decided, and what is not
 
+> **Superseded in part by the API contract.** Version 1.0 of the backend
+> contract arrived on 16 December 2026 and closes several questions this file
+> listed as open — the password rule, the shape of sign-in, and what sign-in
+> returns. It also opens new ones. Read
+> [`api-contract-gaps.md`](api-contract-gaps.md) first; where the two
+> disagree, the contract wins.
+
 This file is the companion to `lib/features/auth`. It exists because the login
 screen was built against a design file and a task description, not against an
 API contract or a written set of business rules. Everything below separates

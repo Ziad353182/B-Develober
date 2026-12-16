@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/presentation/widgets/widgets.dart';
 import '../../../../core/theme/tokens/tokens.dart';
-import '../widgets/registration_result_view.dart';
 
 /// Where a submitted registration lands while the administration decides.
 ///
@@ -26,8 +25,8 @@ class RegistrationUnderReviewPage extends StatelessWidget {
           // the page margin the scaffold applies.
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-            child: RegistrationResultView(
-              illustration: RegistrationIllustration.underReview(
+            child: AppResultView(
+              illustration: AppResultIllustration.underReview(
                 l10n.registrationUnderReviewIllustration,
               ),
               pillLabel: l10n.registrationUnderReviewPill,

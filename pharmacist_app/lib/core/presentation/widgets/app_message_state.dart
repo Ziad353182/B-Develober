@@ -5,7 +5,8 @@ import '../../error/failure_message_resolver.dart';
 import '../../extensions/context_extensions.dart';
 import '../../theme/tokens/tokens.dart';
 import 'app_button.dart';
-import 'media/app_icon.dart';
+import 'app_status_pill.dart' show AppStatus;
+import 'media/app_animated_status_icon.dart';
 
 /// A full-body message: empty, failed, or offline.
 ///
@@ -20,6 +21,7 @@ class AppMessageState extends StatelessWidget {
   const AppMessageState({
     required this.icon,
     required this.title,
+    this.status = AppStatus.info,
     this.message,
     this.actionLabel,
     this.onActionPressed,
@@ -39,7 +41,9 @@ class AppMessageState extends StatelessWidget {
     this.onActionPressed,
     super.key,
   }) : icon = AppIcons.empty,
-       iconColor = AppColors.iconLightGrey;
+       iconColor = AppColors.iconLightGrey,
+       // Arrives and settles. Nothing failed, so nothing should flinch.
+       status = AppStatus.info;
 
   /// Something failed. [onActionPressed] should repeat the request.
   const AppMessageState.error({
@@ -49,7 +53,9 @@ class AppMessageState extends StatelessWidget {
     this.onActionPressed,
     super.key,
   }) : icon = AppIcons.error,
-       iconColor = AppColors.statusErrorBase;
+       iconColor = AppColors.statusErrorBase,
+       // Arrives, then shakes once: the "no" gesture.
+       status = AppStatus.error;
 
   /// The device has no connection.
   ///
@@ -63,7 +69,10 @@ class AppMessageState extends StatelessWidget {
     this.onActionPressed,
     super.key,
   }) : icon = AppIcons.offline,
-       iconColor = AppColors.iconGrey;
+       iconColor = AppColors.iconGrey,
+       // Takes one breath, like the other waiting states: a connection that
+       // is gone may come back, which is not the same as a failure.
+       status = AppStatus.warning;
 
   /// Builds the right variant for [failure], with the right wording.
   factory AppMessageState.forFailure({
@@ -97,6 +106,10 @@ class AppMessageState extends StatelessWidget {
   }
 
   final AppIconData icon;
+
+  /// Which motion the glyph makes when the state appears. Set by the named
+  /// constructors, because the motion is part of what the state means.
+  final AppStatus status;
   final String title;
   final String? message;
   final String? actionLabel;
@@ -115,9 +128,12 @@ class AppMessageState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            AppIcon(
-              icon,
+            AppAnimatedStatusIcon(
+              status: status,
+              icon: icon,
               size: AppDimensions.iconXl,
+              // The surface keeps its own palette; only the motion comes
+              // from the status.
               color: iconColor ?? colors.textLightGrey,
             ),
             const SizedBox(height: AppSpacing.md),
