@@ -177,10 +177,20 @@ class _NotificationsPageState extends State<NotificationsPage> {
     final l10n = context.l10n;
 
     return switch (state) {
-      NotificationsInitial() || NotificationsLoading() => const AppListShimmer(
-        itemCount: 3,
-        itemHeight: 88,
-        padding: EdgeInsets.only(top: AppSpacing.md),
+      NotificationsInitial() || NotificationsLoading() => AppSkeleton(
+        child: ListView.separated(
+          padding: const EdgeInsets.only(top: AppSpacing.md),
+          itemCount: 3,
+          physics: const NeverScrollableScrollPhysics(),
+          separatorBuilder: (context, index) =>
+              const SizedBox(height: AppSpacing.xs),
+          itemBuilder: (context, index) => const AppListTile(
+            title: 'رسالة جديدة',
+            subtitle: 'وصلتك رسالة جديدة الآن. افتحها لقراءة التفاصيل كاملة والرد عليها في الوقت المتاح.',
+            leadingIcon: AppIcons.notification,
+            showChevron: true,
+          ),
+        ),
       ),
       NotificationsEmpty() => AppMessageState.empty(
         title: l10n.notificationsEmptyTitle,
