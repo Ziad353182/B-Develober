@@ -31,28 +31,36 @@ class ChosenOrderCubit extends Cubit<ChosenOrderState> {
     if (isClosed || sequence != _loadSequence) {
       return;
     }
-    final order = orderResult.valueOrNull;
+    final order = orderResult.fold<ChosenOrder?>(
+      onSuccess: (value) => value,
+      onFailure: (failure) {
+        _logger?.warning(
+          'chosen order load failed (request: $requestId)',
+          error: failure,
+        );
+        emit(ChosenOrderError(failure: failure, requestId: requestId));
+        return null;
+      },
+    );
     if (order == null) {
-      final failure = orderResult.failureOrNull!;
-      _logger?.warning(
-        'chosen order load failed (request: $requestId)',
-        error: failure,
-      );
-      emit(ChosenOrderError(failure: failure, requestId: requestId));
       return;
     }
     final chatResult = await _repository.fetchChatMessages(requestId);
     if (isClosed || sequence != _loadSequence) {
       return;
     }
-    final messages = chatResult.valueOrNull;
+    final messages = chatResult.fold<List<ChatMessage>?>(
+      onSuccess: (value) => value,
+      onFailure: (failure) {
+        _logger?.warning(
+          'chosen order chat load failed (request: $requestId)',
+          error: failure,
+        );
+        emit(ChosenOrderError(failure: failure, requestId: requestId));
+        return null;
+      },
+    );
     if (messages == null) {
-      final failure = chatResult.failureOrNull!;
-      _logger?.warning(
-        'chosen order chat load failed (request: $requestId)',
-        error: failure,
-      );
-      emit(ChosenOrderError(failure: failure, requestId: requestId));
       return;
     }
     emit(ChosenOrderLoaded(order: order, messages: messages));

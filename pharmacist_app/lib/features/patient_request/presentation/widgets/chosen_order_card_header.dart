@@ -49,9 +49,9 @@ class ChosenOrderCardHeader extends StatelessWidget {
                   color: colors.textPrimary,
                 ),
               ),
-              if (subtitle != null)
+              if (subtitle case final subtitle?)
                 Text(
-                  subtitle!,
+                  subtitle,
                   style: AppTypography.captionRegular.copyWith(
                     color: colors.textGrey,
                   ),
