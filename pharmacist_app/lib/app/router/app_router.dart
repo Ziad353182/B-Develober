@@ -11,6 +11,9 @@ import '../../features/auth/presentation/cubit/login_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/login_success_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
+import '../../features/patient_request/presentation/pages/chosen_order_page.dart';
+import '../../features/patient_request/presentation/pages/patient_request_details_page.dart';
+import '../../features/patient_request/presentation/pages/patient_request_list_page.dart';
 import '../../features/registration/domain/entities/registration_outcome.dart';
 import '../../features/registration/presentation/cubit/registration_cubit.dart';
 import '../../features/registration/presentation/pages/pharmacy_registration_page.dart';
@@ -82,6 +85,70 @@ abstract final class AppRouter {
           path: AppRoutes.splashPath,
           name: AppRoutes.splashName,
           builder: (context, state) => const SplashPage(),
+        ),
+        GoRoute(
+          path: '/requests/:requestId/chosen-order',
+          name: AppRoutes.chosenOrderName,
+          builder: (context, state) {
+            final requestId = state.pathParameters['requestId']!;
+            void backToDetails() {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(AppRoutes.requestDetailsPath(requestId));
+              }
+            }
+
+            return PopScope(
+              // A cold deep link has nothing underneath, so system back
+              // would otherwise close the app. Route it to the details
+              // page this order was chosen from.
+              canPop: context.canPop(),
+              onPopInvokedWithResult: (didPop, _) {
+                if (!didPop) {
+                  backToDetails();
+                }
+              },
+              child: ChosenOrderPage(
+                requestId: requestId,
+                onBack: backToDetails,
+                onViewPrescription: () =>
+                    context.push(AppRoutes.requestDetailsPath(requestId)),
+              ),
+            );
+          },
+        ),
+        GoRoute(
+          path: '/requests/:requestId',
+          name: AppRoutes.requestDetailsName,
+          builder: (context, state) {
+            final requestId = state.pathParameters['requestId']!;
+            void backToList() {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(AppRoutes.requestsPath);
+              }
+            }
+
+            return PopScope(
+              // A cold deep link has nothing underneath, so system back
+              // would otherwise close the app. Route it to the request
+              // list instead of assuming a stack.
+              canPop: context.canPop(),
+              onPopInvokedWithResult: (didPop, _) {
+                if (!didPop) {
+                  backToList();
+                }
+              },
+              child: PatientRequestDetailsPage(
+                requestId: requestId,
+                onBack: backToList,
+                onOpenChosenOrder: (id) =>
+                    context.push(AppRoutes.chosenOrderPath(id)),
+              ),
+            );
+          },
         ),
         GoRoute(
           path: '/warehouses/:warehouseId/credit-request',
@@ -180,7 +247,14 @@ abstract final class AppRouter {
                     path: _pathOf(destination),
                     name: _nameOfDestination(destination),
                     builder: (context, state) =>
-                        _ShellPlaceholderPage(destination: destination),
+                        destination ==
+                            AppBottomNavDestination.prescriptionRequest
+                        ? PatientRequestListPage(
+                            onReviewRequest: (requestId) => context.push(
+                              AppRoutes.requestDetailsPath(requestId),
+                            ),
+                          )
+                        : _ShellPlaceholderPage(destination: destination),
                   ),
                 ],
               ),

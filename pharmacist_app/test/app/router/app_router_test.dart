@@ -13,6 +13,8 @@ import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/core/theme/app_theme.dart';
 import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
 import 'package:pharmacist_app/features/auth/auth_module.dart';
+import 'package:pharmacist_app/features/patient_request/patient_request_module.dart';
+import 'package:pharmacist_app/features/patient_request/presentation/pages/patient_request_list_page.dart';
 import 'package:pharmacist_app/features/warehouse/presentation/pages/credit_request_page.dart';
 import 'package:pharmacist_app/features/warehouse/presentation/pages/warehouse_details_page.dart';
 import 'package:pharmacist_app/features/warehouse/warehouse_module.dart';
@@ -22,6 +24,7 @@ void main() {
   void registerRouterModules() {
     serviceLocator.registerSingleton<FailureMapper>(const FailureMapper());
     registerAuthModule();
+    registerPatientRequestModule();
     registerWarehouseModule();
   }
 
@@ -144,10 +147,9 @@ void main() {
       // Every branch here declares only its root route, so branch depth is
       // the place a reset would throw away: push one more copy of the
       // branch root onto the branch stack, then switch away and back.
-      // The branch root is the shell placeholder carrying the requests
-      // label; minus the same label in the bottom bar itself.
-      int requestsPages() =>
-          find.text('طلب روشتة', skipOffstage: false).evaluate().length - 1;
+      int requestsPages() => tester
+          .widgetList(find.byType(PatientRequestListPage, skipOffstage: false))
+          .length;
 
       expect(requestsPages(), 1);
       // The push future completes only when the pushed page is popped, so
