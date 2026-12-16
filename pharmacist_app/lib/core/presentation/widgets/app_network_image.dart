@@ -13,6 +13,10 @@ import 'media/app_icon.dart';
 /// crash. And both are sized, so a list of cards keeps its rhythm whatever the
 /// network does.
 ///
+/// A URL beginning with [assetScheme] is a bundled test asset instead of a
+/// network address, so mock repositories can fill image slots through the same
+/// `imageUrl` fields a backend will later populate.
+///
 /// **No disk cache.** Flutter's `Image.network` caches in memory for the
 /// session and this widget adds nothing on top. An image in this app may be a
 /// prescription, and a prescription must never be written to the device.
@@ -38,6 +42,9 @@ class AppNetworkImage extends StatelessWidget {
   }) : height = size,
        width = size;
 
+  /// Scheme marking a bundled asset path inside [url].
+  static const String assetScheme = 'asset://';
+
   /// `null` or empty renders the placeholder without attempting a request.
   final String? url;
 
@@ -55,6 +62,25 @@ class AppNetworkImage extends StatelessWidget {
     final address = url;
     if (address == null || address.isEmpty) {
       return _placeholder(context);
+    }
+
+    if (address.startsWith(assetScheme)) {
+      final assetPath = address.substring(assetScheme.length);
+      if (assetPath.isEmpty) {
+        return _placeholder(context);
+      }
+      return ClipRRect(
+        borderRadius: borderRadius,
+        child: Image.asset(
+          assetPath,
+          height: height,
+          width: width,
+          fit: fit,
+          semanticLabel: semanticLabel,
+          excludeFromSemantics: semanticLabel == null,
+          errorBuilder: (context, error, stackTrace) => _placeholder(context),
+        ),
+      );
     }
 
     return ClipRRect(
