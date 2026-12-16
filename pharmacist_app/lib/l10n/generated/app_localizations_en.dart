@@ -151,6 +151,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'This link does not open anything in the app. It may be out of date.';
 
   @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications yet';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'Updates about your orders or account will appear here.';
+
+  @override
+  String notificationsUnreadLabel(String count) {
+    return 'You have $count unread notifications';
+  }
+
+  @override
+  String get notificationsPermissionTitle => 'App notifications';
+
+  @override
+  String get notificationsPermissionMessage =>
+      'Turn on app notifications so order updates and important messages reach you in time.';
+
+  @override
+  String get notificationsPermissionAction => 'Turn on notifications';
+
+  @override
+  String get notificationsStaleMessage =>
+      'Showing saved notifications. Check your connection and try again.';
   String get registrationTitle => 'Register a new pharmacy';
 
   @override

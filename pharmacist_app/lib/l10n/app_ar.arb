@@ -70,6 +70,21 @@
   "imageUnavailable": "تعذّر عرض الصورة",
   "routeNotFoundTitle": "الصفحة غير موجودة",
   "routeNotFoundMessage": "هذا الرابط لا يفتح أي شيء في التطبيق. قد يكون قديماً.",
+  "notificationsTitle": "الإشعارات",
+  "notificationsEmptyTitle": "لا توجد إشعارات بعد",
+  "notificationsEmptyMessage": "أول ما يوصلك تحديث عن طلباتك أو حسابك، هتلاقيه هنا.",
+  "notificationsUnreadLabel": "لديك {count} إشعارات غير مقروءة",
+  "@notificationsUnreadLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsPermissionTitle": "إشعارات التطبيق",
+  "notificationsPermissionMessage": "فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.",
+  "notificationsPermissionAction": "تفعيل الإشعارات",
+  "notificationsStaleMessage": "عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى."
   "registrationTitle": "تسجيل صيدلية جديدة",
   "registrationSubtitle": "أدخل بيانات الصيدلية. سيتم مراجعتها من الإدارة قبل تفعيل البحث والشراء.",
   "registrationPharmacyNameLabel": "اسم الصيدلية",

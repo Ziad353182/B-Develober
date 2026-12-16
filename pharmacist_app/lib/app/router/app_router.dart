@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/extensions/context_extensions.dart';
 import '../../core/logging/app_logger.dart';
 import '../../core/presentation/widgets/widgets.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../core/theme/tokens/tokens.dart';
 import '../../features/auth/domain/entities/login_outcome.dart';
 import '../../features/auth/presentation/cubit/login_cubit.dart';
@@ -80,6 +81,11 @@ abstract final class AppRouter {
           name: AppRoutes.splashName,
           builder: (context, state) => const SplashPage(),
         ),
+        GoRoute(
+          path: AppRoutes.notificationsPath,
+          name: AppRoutes.notificationsName,
+          builder: (context, state) =>
+              NotificationsPage(onOpenRoute: (route) => context.push(route)),
         // One cubit for the whole sign-in flow. A shell rather than a plain
         // route for the same reason the registration flow has one: the
         // pharmacist can be sent from this form to a result screen and back,
