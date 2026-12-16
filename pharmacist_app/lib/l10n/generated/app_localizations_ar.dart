@@ -630,10 +630,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'سجل الدخول لحساب الصيدلية لمتابعة الطلبات والعروض';
 
   @override
-  String get loginPhoneLabel => 'رقم الهاتف';
+  String get loginPhoneLabel => 'البريد الإلكتروني أو رقم الهاتف';
 
   @override
-  String get loginPhoneHint => '01XXXXXXXXX';
+  String get loginPhoneHint => 'اكتب بريدك أو رقم هاتفك';
 
   @override
   String get loginPasswordLabel => 'كلمة المرور';
@@ -670,6 +670,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginSuccessIllustration => 'علامة صح داخل دائرة';
 
   @override
-  String get demoForgotPasswordPending =>
-      'نسخة تجريبية: شاشة استرجاع كلمة المرور غير موجودة في التصميم المعتمد ولم تُنفَّذ بعد.';
+  String get authRecoveryTitle => 'نسيت كلمة المرور؟';
+
+  @override
+  String get authRecoverySubtitle =>
+      'اكتب رقم هاتف الصيدلية وهنبدأ معاك خطوات استعادة الحساب.';
+
+  @override
+  String get authRecoverySubmit => 'إرسال الطلب';
+
+  @override
+  String get authRecoveryRemembered => 'فاكر كلمة المرور؟';
+
+  @override
+  String get authRecoveryBackToSignIn => 'ارجع لتسجيل الدخول';
+
+  @override
+  String get authRecoveryFailedTitle => 'تعذّر إرسال الطلب';
+
+  @override
+  String get authRecoverySentPill => 'تم الاستلام';
+
+  @override
+  String get authRecoverySentTitle => 'استلمنا طلبك';
+
+  @override
+  String authRecoverySentMessage(String phone) {
+    return 'وصلنا طلب استعادة الحساب المسجّل برقم $phone. هنتواصل معاك بخطوات تغيير كلمة المرور.';
+  }
+
+  @override
+  String get authRecoverySentIllustration =>
+      'رسمة توضح استلام طلب استعادة كلمة المرور';
 }

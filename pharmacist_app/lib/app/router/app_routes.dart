@@ -60,6 +60,14 @@ abstract final class AppRoutes {
   static const String loginSuccessPath = '/login/welcome';
   static const String loginSuccessName = 'loginSuccess';
 
+  /// Password recovery, step one.
+  ///
+  /// A sibling of sign-in rather than a child of it: it is reached from the
+  /// sign-in screen but it is not part of signing in, and a pharmacist who
+  /// lands on it from a link has not failed to sign in first.
+  static const String passwordRecoveryPath = '/password-recovery';
+  static const String passwordRecoveryName = 'passwordRecovery';
+
   // Registration -------------------------------------------------------
   //
   // These are the app's own paths, not deep links the backend sends: the

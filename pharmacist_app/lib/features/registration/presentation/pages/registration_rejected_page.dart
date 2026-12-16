@@ -4,7 +4,6 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/presentation/widgets/widgets.dart';
 import '../../../../core/theme/tokens/tokens.dart';
 import '../widgets/administration_note.dart';
-import '../widgets/registration_result_view.dart';
 
 /// Where a registration the administration sent back lands.
 ///
@@ -45,8 +44,8 @@ class RegistrationRejectedPage extends StatelessWidget {
             child: Center(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(vertical: _buttonReserve),
-                child: RegistrationResultView(
-                  illustration: RegistrationIllustration.rejected(
+                child: AppResultView(
+                  illustration: AppResultIllustration.rejected(
                     l10n.registrationRejectedIllustration,
                   ),
                   pillLabel: l10n.registrationRejectedPill,

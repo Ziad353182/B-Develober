@@ -6,13 +6,14 @@ import '../../../../core/theme/tokens/tokens.dart';
 
 /// Where a signed-in pharmacist lands.
 ///
-/// **Not in the approved design**, and deliberately plain because of it. The
-/// design has no screen after a successful sign-in — the home screen belongs
-/// to a feature that has not been built — and an invented illustration would
-/// be a design decision taken in code. So this screen is the composition the
-/// two result screens already use (status mark, pill, heading, sentence),
-/// drawn from the icon vocabulary rather than from new artwork, and it says
-/// plainly that the home screen is missing.
+/// **Not in the approved design**: the design has no screen after a successful
+/// sign-in, because the home screen belongs to a feature that has not been
+/// built. So this screen borrows the composition the two registration result
+/// screens use — `AppResultView`, the mint shape, the illustration, a pill, a
+/// heading and a sentence — and says plainly that the home screen is missing.
+///
+/// Its artwork is built from the designer's own parts rather than invented:
+/// see [AppImages.loginSuccess].
 ///
 /// When the home screen exists, this page is deleted and the router sends an
 /// active account there instead. Nothing else changes.
@@ -22,45 +23,25 @@ class LoginSuccessPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.appColors;
 
     return AppScaffold(
       showBackButton: false,
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              AppAnimatedStatusIcon(
-                status: AppStatus.success,
-                size: AppDimensions.iconXl,
-                showBackground: true,
-                semanticLabel: l10n.loginSuccessIllustration,
+          // The same extra inset the registration result screens take, so the
+          // three sit at one measure.
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+            child: AppResultView(
+              illustration: AppResultIllustration.signedIn(
+                l10n.loginSuccessIllustration,
               ),
-              const SizedBox(height: AppSpacing.xl),
-              AppStatusPill(
-                label: l10n.loginSuccessPill,
-                status: AppStatus.success,
-                showDot: true,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                l10n.loginSuccessTitle,
-                textAlign: TextAlign.center,
-                style: AppTypography.headingSmall.copyWith(
-                  color: colors.textPrimary,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                l10n.loginSuccessMessage,
-                textAlign: TextAlign.center,
-                style: AppTypography.labelRegular.copyWith(
-                  color: colors.textSecondary,
-                ),
-              ),
-            ],
+              pillLabel: l10n.loginSuccessPill,
+              status: AppStatus.success,
+              title: l10n.loginSuccessTitle,
+              message: l10n.loginSuccessMessage,
+            ),
           ),
         ),
       ),

@@ -570,8 +570,8 @@
   },
   "loginTitle": "Welcome back, doctor",
   "loginSubtitle": "Sign in to the pharmacy's account to follow your orders and offers.",
-  "loginPhoneLabel": "Phone number",
-  "loginPhoneHint": "01XXXXXXXXX",
+  "loginPhoneLabel": "Email or phone number",
+  "loginPhoneHint": "Enter your email or phone number",
   "loginPasswordLabel": "Password",
   "loginPasswordHint": "Enter your password",
   "loginForgotPassword": "Forgot your password?",
@@ -583,5 +583,22 @@
   "loginSuccessTitle": "Welcome",
   "loginSuccessMessage": "You are signed in. The home screen has not been built in this version.",
   "loginSuccessIllustration": "A tick inside a circle",
-  "demoForgotPasswordPending": "Demo build: the approved design has no password-recovery screen, so it has not been built."
+  "authRecoveryTitle": "Forgot your password?",
+  "authRecoverySubtitle": "Enter the pharmacy's phone number and we'll start recovering your account.",
+  "authRecoverySubmit": "Send request",
+  "authRecoveryRemembered": "Remembered it?",
+  "authRecoveryBackToSignIn": "Back to sign in",
+  "authRecoveryFailedTitle": "Couldn't send the request",
+  "authRecoverySentPill": "Received",
+  "authRecoverySentTitle": "We have your request",
+  "authRecoverySentMessage": "We received a recovery request for the account registered to {phone}. We will contact you with the steps to change your password.",
+  "@authRecoverySentMessage": {
+    "description": "Confirms a recovery request was received. Deliberately claims no mechanism: no code, no link, no inbox. Rewrite this one string when the backend settles how recovery works.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "authRecoverySentIllustration": "An illustration showing a password recovery request was received"
 }

@@ -20,9 +20,12 @@ import 'package:pharmacist_app/features/warehouse/presentation/pages/warehouse_d
 import 'package:pharmacist_app/features/warehouse/warehouse_module.dart';
 import 'package:pharmacist_app/l10n/generated/app_localizations.dart';
 
+import '../../support/test_harness.dart';
+
 void main() {
   void registerRouterModules() {
     serviceLocator.registerSingleton<FailureMapper>(const FailureMapper());
+    registerAuthModuleDependencies();
     registerAuthModule();
     registerPatientRequestModule();
     registerWarehouseModule();

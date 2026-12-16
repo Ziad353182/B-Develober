@@ -23,10 +23,10 @@ class LoginCubit extends Cubit<LoginState> {
 
   final SignInPharmacist _signIn;
 
-  void phoneChanged(String value) => emit(
+  void emailOrPhoneChanged(String value) => emit(
     state
-        .copyWith(phone: value)
-        .copyWith(fieldErrors: _without(LoginFields.phone)),
+        .copyWith(emailOrPhone: value)
+        .copyWith(fieldErrors: _without(LoginFields.emailOrPhone)),
   );
 
   void passwordChanged(String value) => emit(

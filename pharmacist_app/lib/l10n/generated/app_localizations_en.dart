@@ -636,10 +636,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign in to the pharmacy\'s account to follow your orders and offers.';
 
   @override
-  String get loginPhoneLabel => 'Phone number';
+  String get loginPhoneLabel => 'Email or phone number';
 
   @override
-  String get loginPhoneHint => '01XXXXXXXXX';
+  String get loginPhoneHint => 'Enter your email or phone number';
 
   @override
   String get loginPasswordLabel => 'Password';
@@ -676,6 +676,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginSuccessIllustration => 'A tick inside a circle';
 
   @override
-  String get demoForgotPasswordPending =>
-      'Demo build: the approved design has no password-recovery screen, so it has not been built.';
+  String get authRecoveryTitle => 'Forgot your password?';
+
+  @override
+  String get authRecoverySubtitle =>
+      'Enter the pharmacy\'s phone number and we\'ll start recovering your account.';
+
+  @override
+  String get authRecoverySubmit => 'Send request';
+
+  @override
+  String get authRecoveryRemembered => 'Remembered it?';
+
+  @override
+  String get authRecoveryBackToSignIn => 'Back to sign in';
+
+  @override
+  String get authRecoveryFailedTitle => 'Couldn\'t send the request';
+
+  @override
+  String get authRecoverySentPill => 'Received';
+
+  @override
+  String get authRecoverySentTitle => 'We have your request';
+
+  @override
+  String authRecoverySentMessage(String phone) {
+    return 'We received a recovery request for the account registered to $phone. We will contact you with the steps to change your password.';
+  }
+
+  @override
+  String get authRecoverySentIllustration =>
+      'An illustration showing a password recovery request was received';
 }

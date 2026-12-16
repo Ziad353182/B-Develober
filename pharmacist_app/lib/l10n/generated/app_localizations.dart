@@ -1205,13 +1205,13 @@ abstract class AppLocalizations {
   /// No description provided for @loginPhoneLabel.
   ///
   /// In en, this message translates to:
-  /// **'Phone number'**
+  /// **'Email or phone number'**
   String get loginPhoneLabel;
 
   /// No description provided for @loginPhoneHint.
   ///
   /// In en, this message translates to:
-  /// **'01XXXXXXXXX'**
+  /// **'Enter your email or phone number'**
   String get loginPhoneHint;
 
   /// No description provided for @loginPasswordLabel.
@@ -1280,11 +1280,65 @@ abstract class AppLocalizations {
   /// **'A tick inside a circle'**
   String get loginSuccessIllustration;
 
-  /// No description provided for @demoForgotPasswordPending.
+  /// No description provided for @authRecoveryTitle.
   ///
   /// In en, this message translates to:
-  /// **'Demo build: the approved design has no password-recovery screen, so it has not been built.'**
-  String get demoForgotPasswordPending;
+  /// **'Forgot your password?'**
+  String get authRecoveryTitle;
+
+  /// No description provided for @authRecoverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the pharmacy\'s phone number and we\'ll start recovering your account.'**
+  String get authRecoverySubtitle;
+
+  /// No description provided for @authRecoverySubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get authRecoverySubmit;
+
+  /// No description provided for @authRecoveryRemembered.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered it?'**
+  String get authRecoveryRemembered;
+
+  /// No description provided for @authRecoveryBackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get authRecoveryBackToSignIn;
+
+  /// No description provided for @authRecoveryFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the request'**
+  String get authRecoveryFailedTitle;
+
+  /// No description provided for @authRecoverySentPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get authRecoverySentPill;
+
+  /// No description provided for @authRecoverySentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We have your request'**
+  String get authRecoverySentTitle;
+
+  /// Confirms a recovery request was received. Deliberately claims no mechanism: no code, no link, no inbox. Rewrite this one string when the backend settles how recovery works.
+  ///
+  /// In en, this message translates to:
+  /// **'We received a recovery request for the account registered to {phone}. We will contact you with the steps to change your password.'**
+  String authRecoverySentMessage(String phone);
+
+  /// No description provided for @authRecoverySentIllustration.
+  ///
+  /// In en, this message translates to:
+  /// **'An illustration showing a password recovery request was received'**
+  String get authRecoverySentIllustration;
 }
 
 class _AppLocalizationsDelegate

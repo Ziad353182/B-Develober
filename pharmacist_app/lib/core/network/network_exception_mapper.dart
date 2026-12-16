@@ -55,6 +55,25 @@ class NetworkExceptionMapper {
   /// 400 and 422 both mean the payload was rejected: a backend may use either
   /// for a failed field validation, and a screen that highlights the offending
   /// fields should not have to handle two cases to find out which one it got.
+  ///
+  /// A 409 that carries per-field messages joins them. The API contract's own
+  /// conflict example (section 8.1) is a duplicate email or phone number, and
+  /// it answers with the same `errors` map as a 400:
+  ///
+  /// ```json
+  /// { "status": 409, "message": "Email or phone number is already
+  ///   registered.", "errors": { "email": ["Email is already in use."] } }
+  /// ```
+  ///
+  /// Left as a `ServerException` those messages are unreachable — that type
+  /// has no `fieldErrors` — so a pharmacist registering with an address they
+  /// already used would be shown a generic server error instead of a line
+  /// under the field they have to change. For the screen's purposes a
+  /// conflict *is* a validation failure: mark the fields, offer no retry.
+  ///
+  /// A 409 with no `errors` map stays a `ServerException`, because then there
+  /// is nothing for a field to show and the conflict is about something the
+  /// form does not have an input for.
   AppException _mapResponse(DioException exception) {
     final response = exception.response;
     final statusCode = response?.statusCode;
@@ -72,6 +91,13 @@ class NetworkExceptionMapper {
       403 => ForbiddenException(
         debugMessage,
         errorCode: error?.errorCode,
+        serverMessage: message,
+        cause: exception,
+      ),
+      409 when (error?.errors?.isNotEmpty ?? false) => ValidationException(
+        debugMessage,
+        fieldErrors: error!.errors!,
+        errorCode: error.errorCode,
         serverMessage: message,
         cause: exception,
       ),

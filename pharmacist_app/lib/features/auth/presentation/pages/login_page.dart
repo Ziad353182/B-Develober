@@ -7,10 +7,9 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/presentation/state/submission_state.dart';
 import '../../../../core/presentation/widgets/widgets.dart';
 import '../../../../core/theme/tokens/tokens.dart';
-import '../../../../core/validation/input_formatters.dart';
 import '../../../../core/validation/validators.dart';
 import '../../data/datasources/login_fields.dart';
-import '../../domain/entities/login_outcome.dart';
+import '../../domain/entities/auth_session.dart';
 import '../cubit/login_cubit.dart';
 import '../cubit/login_state.dart';
 
@@ -30,7 +29,7 @@ class LoginPage extends StatelessWidget {
 
   /// Where a recognised account goes. Supplied by the router so the screen
   /// does not have to know which route an account status produces.
-  final void Function(LoginOutcome outcome) onSignedIn;
+  final void Function(AuthSession session) onSignedIn;
 
   /// Opens the registration form.
   final VoidCallback onRegisterRequested;
@@ -54,7 +53,7 @@ class _LoginView extends StatefulWidget {
     required this.onForgotPasswordRequested,
   });
 
-  final void Function(LoginOutcome outcome) onSignedIn;
+  final void Function(AuthSession session) onSignedIn;
   final VoidCallback onRegisterRequested;
   final VoidCallback onForgotPasswordRequested;
 
@@ -103,7 +102,7 @@ class _LoginViewState extends State<_LoginView> {
     // outlive this screen, and a pharmacist who was sent to a result screen
     // and came back must find what they typed.
     final state = context.read<LoginCubit>().state;
-    _phone = TextEditingController(text: state.phone);
+    _phone = TextEditingController(text: state.emailOrPhone);
     _password = TextEditingController(text: state.password);
   }
 
@@ -207,12 +206,19 @@ class _LoginViewState extends State<_LoginView> {
                       label: l10n.loginPhoneLabel,
                       hint: l10n.loginPhoneHint,
                       controller: _phone,
-                      onChanged: cubit.phoneChanged,
-                      validator: validators.phone,
-                      errorText: state.fieldErrors[LoginFields.phone],
-                      keyboardType: TextInputType.phone,
+                      onChanged: cubit.emailOrPhoneChanged,
+                      validator: validators.emailOrPhone,
+                      errorText: state.fieldErrors[LoginFields.emailOrPhone],
+                      // One field for two kinds of value, because that is
+                      // what `LoginRequestDto.EmailOrPhone` is. The email
+                      // keyboard rather than the phone pad: the phone pad
+                      // cannot type an address at all, while the email
+                      // keyboard types digits fine.
+                      keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
-                      inputFormatters: AppInputFormatters.phone,
+                      // No digits-only formatter for the same reason.
+                      autocorrect: false,
+                      enableSuggestions: false,
                       // Read left to right in Arabic too.
                       forceLtr: true,
                       enabled: !state.isSubmitting,
@@ -223,12 +229,11 @@ class _LoginViewState extends State<_LoginView> {
                       hint: l10n.loginPasswordHint,
                       controller: _password,
                       onChanged: cubit.passwordChanged,
-                      // Required and nothing more. The length rule the
-                      // registration form applies is about choosing a password;
-                      // applying it here would refuse to even send a password
-                      // that was set before the rule existed, and the backend is
-                      // the only thing that can say whether this one is right.
-                      validator: validators.required,
+                      // The contract's own rule, not a guess: section 11
+                      // gives `LoginRequestDto.Password` a
+                      // `MinimumLength = 8`, so a shorter one is a 400 the
+                      // app can save the pharmacist from waiting for.
+                      validator: validators.password,
                       errorText: state.fieldErrors[LoginFields.password],
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _submit(),

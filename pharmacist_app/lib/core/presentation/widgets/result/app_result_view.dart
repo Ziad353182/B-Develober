@@ -1,9 +1,9 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/presentation/widgets/widgets.dart';
-import '../../../../core/theme/tokens/tokens.dart';
+import '../../../extensions/context_extensions.dart';
+import '../../../theme/tokens/tokens.dart';
+import '../widgets.dart';
 
 /// The shared body of the two screens a submitted registration can land on.
 ///
@@ -11,8 +11,8 @@ import '../../../../core/theme/tokens/tokens.dart';
 /// over it, a status pill, a heading and a sentence — differing in artwork,
 /// palette, wording and what sits underneath. One widget so the two cannot
 /// drift apart.
-class RegistrationResultView extends StatelessWidget {
-  const RegistrationResultView({
+class AppResultView extends StatelessWidget {
+  const AppResultView({
     required this.illustration,
     required this.pillLabel,
     required this.status,
@@ -24,7 +24,7 @@ class RegistrationResultView extends StatelessWidget {
   });
 
   /// The artwork and the offset the design gives the shape behind it.
-  final RegistrationIllustration illustration;
+  final AppResultIllustration illustration;
 
   final String pillLabel;
   final AppStatus status;
@@ -62,7 +62,7 @@ class RegistrationResultView extends StatelessWidget {
       ],
     );
 
-    return RegistrationResultEntrance(
+    return AppResultEntrance(
       illustration: illustration,
       body: Column(
         mainAxisSize: MainAxisSize.min,
@@ -88,8 +88,8 @@ class RegistrationResultView extends StatelessWidget {
 
 /// An illustration and the mint shape the design places behind it.
 @immutable
-class RegistrationIllustration {
-  const RegistrationIllustration({
+class AppResultIllustration {
+  const AppResultIllustration({
     required this.assetPath,
     required this.semanticLabel,
     required this.width,
@@ -103,8 +103,8 @@ class RegistrationIllustration {
   /// The under-review artwork: the designer's own animated GIF, drawn at the
   /// size the design gives it. Flutter plays an animated GIF from
   /// `Image.asset` without anything else being wired up.
-  factory RegistrationIllustration.underReview(String semanticLabel) =>
-      RegistrationIllustration(
+  factory AppResultIllustration.underReview(String semanticLabel) =>
+      AppResultIllustration(
         assetPath: AppImages.registrationUnderReview,
         stillAssetPath: AppImages.registrationUnderReviewStill,
         semanticLabel: semanticLabel,
@@ -117,8 +117,8 @@ class RegistrationIllustration {
         // is noise, not emphasis.
       );
 
-  factory RegistrationIllustration.rejected(String semanticLabel) =>
-      RegistrationIllustration(
+  factory AppResultIllustration.rejected(String semanticLabel) =>
+      AppResultIllustration(
         assetPath: AppImages.registrationRejected,
         stillAssetPath: AppImages.registrationRejectedStill,
         semanticLabel: semanticLabel,
@@ -129,6 +129,22 @@ class RegistrationIllustration {
         gapBelow: AppSpacing.md,
         // Its own GIF now, on the same 1920 ms loop as the under-review
         // artwork, so the screen adds nothing after the entrance.
+      );
+
+  /// The signed-in artwork.
+  ///
+  /// The blob sits behind it the way it does on the other two result screens;
+  /// the offsets differ because this scene is squarer than either of them.
+  factory AppResultIllustration.signedIn(String semanticLabel) =>
+      AppResultIllustration(
+        assetPath: AppImages.loginSuccess,
+        stillAssetPath: AppImages.loginSuccessStill,
+        semanticLabel: semanticLabel,
+        width: 173,
+        height: 164,
+        blobStart: 0,
+        blobTop: -4,
+        gapBelow: AppSpacing.md,
       );
 
   final String assetPath;
@@ -159,7 +175,7 @@ class RegistrationIllustration {
   /// The gap the design leaves between the artwork and the pill below it.
   final double gapBelow;
 
-  /// The shape's own size, the same on both screens.
+  /// The shape's own size, the same on every result screen.
   static const double blobWidth = 183;
   static const double blobHeight = 175;
 }
@@ -167,9 +183,9 @@ class RegistrationIllustration {
 /// Brings a result on screen.
 ///
 /// The artwork settles in and the words follow it, which is the order they are
-/// read in. Nothing is added after that: both result illustrations are
-/// animated files that carry their own looping motion, and a second animation
-/// over one of them is noise rather than emphasis.
+/// read in. Nothing is added after that: the result illustrations are animated
+/// files that carry their own looping motion, and a second animation over one
+/// of them is noise rather than emphasis.
 ///
 /// The controller is created with the state and disposed with it, so arriving
 /// at the screen a second time replays the entrance and a rebuild in between
@@ -177,22 +193,21 @@ class RegistrationIllustration {
 ///
 /// Honours the platform's reduce-motion setting: the entrance jumps to its end
 /// and `_BlobbedIllustration` swaps each clip for its resting frame.
-class RegistrationResultEntrance extends StatefulWidget {
-  const RegistrationResultEntrance({
+class AppResultEntrance extends StatefulWidget {
+  const AppResultEntrance({
     required this.illustration,
     required this.body,
     super.key,
   });
 
-  final RegistrationIllustration illustration;
+  final AppResultIllustration illustration;
   final Widget body;
 
   @override
-  State<RegistrationResultEntrance> createState() =>
-      _RegistrationResultEntranceState();
+  State<AppResultEntrance> createState() => _AppResultEntranceState();
 }
 
-class _RegistrationResultEntranceState extends State<RegistrationResultEntrance>
+class _AppResultEntranceState extends State<AppResultEntrance>
     with SingleTickerProviderStateMixin {
   late final AnimationController _entrance = AnimationController(
     vsync: this,
@@ -266,7 +281,7 @@ class _RegistrationResultEntranceState extends State<RegistrationResultEntrance>
 class _BlobbedIllustration extends StatelessWidget {
   const _BlobbedIllustration({required this.illustration});
 
-  final RegistrationIllustration illustration;
+  final AppResultIllustration illustration;
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -281,8 +296,8 @@ class _BlobbedIllustration extends StatelessWidget {
           child: ExcludeSemantics(
             child: SvgPicture.asset(
               AppImages.resultBlob,
-              width: RegistrationIllustration.blobWidth,
-              height: RegistrationIllustration.blobHeight,
+              width: AppResultIllustration.blobWidth,
+              height: AppResultIllustration.blobHeight,
               fit: BoxFit.fill,
             ),
           ),

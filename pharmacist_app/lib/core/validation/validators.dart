@@ -56,6 +56,25 @@ class Validators {
     return null;
   }
 
+  /// A present value that is either an email address or a mobile number.
+  ///
+  /// This is the sign-in field. `LoginRequestDto.EmailOrPhone` is one field
+  /// that takes either, and the backend decides which it got by looking the
+  /// account up by email first and then by phone (API contract, section
+  /// 3.1.6). The app makes the same decision the same way round, so that the
+  /// message it shows names the thing the pharmacist was actually typing.
+  ///
+  /// An `@` is what tells them apart. Nothing else could: an address and a
+  /// number share no other marker, and guessing from length would reject a
+  /// short address.
+  String? emailOrPhone(String? value) {
+    final missing = required(value);
+    if (missing != null) {
+      return missing;
+    }
+    return value!.contains('@') ? emailAddress(value) : phone(value);
+  }
+
   /// A present, plausible email address.
   String? emailAddress(String? value) {
     final missing = required(value);

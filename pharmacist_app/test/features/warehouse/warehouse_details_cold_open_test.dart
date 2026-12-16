@@ -15,6 +15,8 @@ import 'package:pharmacist_app/features/auth/auth_module.dart';
 import 'package:pharmacist_app/features/warehouse/warehouse_module.dart';
 import 'package:pharmacist_app/l10n/generated/app_localizations.dart';
 
+import '../../support/test_harness.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -23,6 +25,7 @@ void main() {
   setUp(() async {
     await resetDependencies();
     serviceLocator.registerSingleton<FailureMapper>(const FailureMapper());
+    registerAuthModuleDependencies();
     registerAuthModule();
     registerWarehouseModule();
     router = AppRouter.create(logger: const ConsoleAppLogger(isVerbose: false));
