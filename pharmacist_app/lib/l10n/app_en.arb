@@ -427,7 +427,7 @@
   "notificationsStaleMessage": "Showing saved notifications. Check your connection and try again.",
   "@notificationsStaleMessage": {
     "description": "Shown above the inbox when the list comes from the saved cache because the connection failed"
-  }
+  },
   "registrationTitle": "Register a new pharmacy",
   "@registrationTitle": {
     "description": "Title of the pharmacy registration form"
