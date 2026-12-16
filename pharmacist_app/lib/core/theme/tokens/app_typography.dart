@@ -78,6 +78,18 @@ abstract final class AppTypography {
     color: AppColors.textPrimary,
   );
 
+  /// The heading a screen opens with, above its own explanatory line: the
+  /// register form's title, and the title of a result screen. Same size as
+  /// [bodyLargeSemiBold] and two points looser, which is what separates a
+  /// heading from a figure in the design.
+  static const TextStyle headingSmall = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: AppFontSize.bodyLarge,
+    height: 26 / AppFontSize.bodyLarge,
+    fontWeight: AppFontWeight.semiBold,
+    color: AppColors.textPrimary,
+  );
+
   /// The largest body size, used for a figure that must be read at a glance.
   static const TextStyle bodyLargeSemiBold = TextStyle(
     fontFamily: fontFamily,

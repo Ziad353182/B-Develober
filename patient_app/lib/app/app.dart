@@ -1,7 +1,3 @@
-// `material_ui` now ships its own `GlobalMaterialLocalizations`, so the one
-// in `flutter_localizations` is hidden to keep the reference unambiguous.
-import 'package:flutter_localizations/flutter_localizations.dart'
-    hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,10 +29,9 @@ class _PatientAppState extends State<PatientApp> {
     theme: AppTheme.light,
     darkTheme: AppTheme.dark,
     routerConfig: _router,
-    localizationsDelegates: const <LocalizationsDelegate<Object>>[
+    localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
       AppLocalizations.delegate,
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
+      ...GlobalMaterialLocalizations.delegates,
     ],
     supportedLocales: AppLocalizationConfig.supportedLocales,
     localeResolutionCallback: AppLocalizationConfig.resolve,

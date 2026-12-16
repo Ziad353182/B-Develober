@@ -1,5 +1,7 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/router/app_routes.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -36,6 +38,11 @@ class SplashPage extends StatelessWidget {
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
                 ],
+                const SizedBox(height: AppSpacing.md),
+                TextButton(
+                  onPressed: () => context.push(AppRoutes.notificationsPath),
+                  child: Text(localizations.notificationsTitle),
+                ),
               ],
             ),
           ),

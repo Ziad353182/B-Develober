@@ -47,6 +47,15 @@ dependencies:
   freezed_annotation: ^3.1.0
   json_annotation: ^4.12.0
 
+  # Local notification toolkit. Pinned to the kit master commit the app was
+  # integrated against; bump the ref deliberately, with the kit tests green.
+  flutter_notification_kit:
+    git:
+      url: https://github.com/mostafasayed118/flutter-notification-kit.git
+      ref: 415b33ec22083c13a6467c3a28594619f7a99b39
+  hive_ce: ^2.25.0
+  path_provider: ^2.1.6
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

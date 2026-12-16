@@ -27,6 +27,7 @@ class AppIconButton extends StatelessWidget {
     this.tileSize = AppDimensions.iconButtonSize,
     this.showBorder = false,
     this.circular = false,
+    this.canRequestFocus = true,
     super.key,
   });
 
@@ -57,6 +58,13 @@ class AppIconButton extends StatelessWidget {
   /// Rounds the tile into the circle the header back button is drawn as,
   /// instead of the small radius every other icon button keeps.
   final bool circular;
+  /// Whether tapping this button moves keyboard focus to it.
+  ///
+  /// Pass false for a button that lives **inside** a focused control — the
+  /// reveal toggle in a password field is the case that matters. Taking focus
+  /// there closes the keyboard and ends the edit, so the pharmacist reveals
+  /// the password and then has to tap back into the field to carry on typing.
+  final bool canRequestFocus;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +79,14 @@ class AppIconButton extends StatelessWidget {
     final tile = Container(
       height: tileSize,
       width: tileSize,
+      height: AppDimensions.iconButtonSize,
+      width: AppDimensions.iconButtonSize,
+      // Without an alignment a sized `Container` hands its child **tight**
+      // constraints, and a tight 44x44 overrides the glyph's own width and
+      // height: every icon button in the app drew its glyph at 44 whatever
+      // `iconSize` asked for. Aligning the child makes the constraints loose,
+      // so the glyph is the size it was told to be.
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: backgroundColor ?? AppColors.transparent,
         borderRadius: circular ? AppRadius.allFull : AppRadius.allSm,
@@ -94,6 +110,7 @@ class AppIconButton extends StatelessWidget {
         child: ExcludeSemantics(
           child: InkResponse(
             onTap: onPressed,
+            canRequestFocus: canRequestFocus,
             radius: AppDimensions.minTapTarget / 2,
             child: ConstrainedBox(
               constraints: const BoxConstraints(
@@ -102,6 +119,14 @@ class AppIconButton extends StatelessWidget {
               ),
               child: Center(
                 child: badgeCount == null || badgeCount! <= 0
+                // Sized to the tile, not to whatever room is going. An
+                // unconstrained `Center` takes the largest size its parent
+                // allows, which inside a text field's suffix slot is the
+                // whole field: the glyph then floats in the middle of the box
+                // instead of sitting at its trailing edge.
+                widthFactor: 1,
+                heightFactor: 1,
+                child: badgeCount == null || badgeCount == 0
                     ? tile
                     : Stack(
                         clipBehavior: Clip.none,

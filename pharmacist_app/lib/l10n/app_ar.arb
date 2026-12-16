@@ -227,4 +227,103 @@
   "notificationsPermissionMessage": "فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.",
   "notificationsPermissionAction": "تفعيل الإشعارات",
   "notificationsStaleMessage": "عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى."
+  "registrationTitle": "تسجيل صيدلية جديدة",
+  "registrationSubtitle": "أدخل بيانات الصيدلية. سيتم مراجعتها من الإدارة قبل تفعيل البحث والشراء.",
+  "registrationPharmacyNameLabel": "اسم الصيدلية",
+  "registrationPharmacyNameHint": "اسم الصيدلية كما في الترخيص",
+  "registrationPharmacistNameLabel": "اسم الصيدلي المسؤول",
+  "registrationPharmacistNameHint": "الاسم بالكامل",
+  "registrationPhoneLabel": "رقم الهاتف",
+  "registrationPhoneHint": "01XXXXXXXXX",
+  "registrationLicenceNumberLabel": "رقم الترخيص",
+  "registrationLicenceNumberHint": "رقم ترخيص مزاولة المهنة",
+  "registrationLicenceUploadTitle": "ارفع صورة الترخيص",
+  "registrationLicenceUploadFormats": "JPG أو PNG أو PDF",
+  "registrationLicenceUploadChange": "تغيير الملف",
+  "registrationLicenceUploadSelected": "تم إرفاق الترخيص",
+  "registrationLocationLabel": "موقع الصيدلية",
+  "registrationLocationTitle": "حدد موقع الصيدلية على الخريطة",
+  "registrationLocationSubtitle": "يُستخدم لتحديد المخازن التي تغطي منطقتك",
+  "registrationPasswordLabel": "كلمة المرور",
+  "registrationPasswordHint": "8 أحرف على الأقل",
+  "registrationTermsAgreement": "أوافق على الشروط والأحكام وسياسة الخصوصية",
+  "registrationSubmit": "إرسال للمراجعة",
+  "registrationHaveAccount": "لديك حساب؟",
+  "registrationSignIn": "تسجيل الدخول",
+  "registrationSubmitFailedTitle": "تعذّر إرسال الطلب",
+  "registrationUnderReviewPill": "قيد المراجعة",
+  "registrationUnderReviewTitle": "طلبك قيد المراجعة",
+  "registrationUnderReviewMessage": "تم استلام بياناتك بنجاح , تقوم الادارة بمراجعة حسابك وسيتم اشعارك بالموافقة",
+  "registrationUnderReviewIllustration": "مستند تتم مراجعته بعدسة مكبّرة",
+  "registrationRejectedPill": "يحتاج تعديل",
+  "registrationRejectedTitle": "لم تتم الموافقة على الطلب",
+  "registrationRejectedMessage": "راجع ملاحظات الإدارة أدناه، ثم عدّل البيانات وأعد الإرسال.",
+  "registrationRejectedIllustration": "مستند مرفوض",
+  "registrationAdminNotesTitle": "ملاحظات الإدارة",
+  "registrationEditDetails": "تعديل البيانات",
+  "demoMapScreenPending": "نسخة تجريبية: شاشة الخريطة لم تُنفَّذ بعد، فلن يُرفق أي موقع.",
+  "loginTitle": "أهلاً بعودتك يا دكتور",
+  "@loginTitle": {
+    "description": "The sign-in screen's heading"
+  },
+  "loginSubtitle": "سجل الدخول لحساب الصيدلية لمتابعة الطلبات والعروض",
+  "@loginSubtitle": {
+    "description": "The sentence under the sign-in heading"
+  },
+  "loginPhoneLabel": "رقم الهاتف",
+  "@loginPhoneLabel": {
+    "description": "Label of the sign-in phone field"
+  },
+  "loginPhoneHint": "01XXXXXXXXX",
+  "@loginPhoneHint": {
+    "description": "Placeholder of the sign-in phone field"
+  },
+  "loginPasswordLabel": "كلمة المرور",
+  "@loginPasswordLabel": {
+    "description": "Label of the sign-in password field"
+  },
+  "loginPasswordHint": "أدخل كلمة المرور",
+  "@loginPasswordHint": {
+    "description": "Placeholder of the sign-in password field"
+  },
+  "loginForgotPassword": "نسيت كلمة المرور؟",
+  "@loginForgotPassword": {
+    "description": "Link to password recovery"
+  },
+  "loginSubmit": "تسجيل الدخول",
+  "@loginSubmit": {
+    "description": "The sign-in button"
+  },
+  "loginNoAccount": "ليس لديك حساب؟",
+  "@loginNoAccount": {
+    "description": "Start of the line that leads to registration"
+  },
+  "loginRegisterPharmacy": "سجّل صيدليتك",
+  "@loginRegisterPharmacy": {
+    "description": "Link from sign-in to the registration form"
+  },
+  "loginFailedTitle": "تعذّر تسجيل الدخول",
+  "@loginFailedTitle": {
+    "description": "Title of the banner shown when signing in fails"
+  },
+  "loginSuccessPill": "تم تسجيل الدخول",
+  "@loginSuccessPill": {
+    "description": "Status pill on the sign-in success screen"
+  },
+  "loginSuccessTitle": "أهلاً بك",
+  "@loginSuccessTitle": {
+    "description": "Heading of the sign-in success screen"
+  },
+  "loginSuccessMessage": "تم تسجيل الدخول بنجاح. الشاشة الرئيسية لم تُنفَّذ بعد في هذه النسخة.",
+  "@loginSuccessMessage": {
+    "description": "Message of the sign-in success screen"
+  },
+  "loginSuccessIllustration": "علامة صح داخل دائرة",
+  "@loginSuccessIllustration": {
+    "description": "Describes the sign-in success icon for a screen reader"
+  },
+  "demoForgotPasswordPending": "نسخة تجريبية: شاشة استرجاع كلمة المرور غير موجودة في التصميم المعتمد ولم تُنفَّذ بعد.",
+  "@demoForgotPasswordPending": {
+    "description": "Shown when the forgot-password link is tapped"
+  }
 }

@@ -1,5 +1,3 @@
-import 'package:flutter_localizations/flutter_localizations.dart'
-    hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patient_app/core/localization/app_localization_config.dart';
@@ -11,10 +9,9 @@ import 'package:patient_app/l10n/generated/app_localizations.dart';
 Widget _harness(Widget child, {Locale locale = AppLocalizationConfig.arabic}) =>
     MaterialApp(
       locale: locale,
-      localizationsDelegates: const <LocalizationsDelegate<Object>>[
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
         AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocalizationConfig.supportedLocales,
       home: child,

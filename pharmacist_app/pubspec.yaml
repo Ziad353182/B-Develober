@@ -68,6 +68,15 @@ dependencies:
   # context, never at launch.
   permission_handler: ^13.1.1
 
+  # Local notification toolkit. Pinned to the kit master commit the app was
+  # integrated against; bump the ref deliberately, with the kit tests green.
+  flutter_notification_kit:
+    git:
+      url: https://github.com/mostafasayed118/flutter-notification-kit.git
+      ref: 415b33ec22083c13a6467c3a28594619f7a99b39
+  hive_ce: ^2.25.0
+  path_provider: ^2.1.6
+
   # Supplies the running version and build number to the client-info header and
   # to the force-update gate.
   package_info_plus: ^10.2.2
@@ -201,6 +210,17 @@ flutter:
     - assets/icons/wifi_slash.svg
     - assets/icons/x.svg
     - assets/icons/x_circle.svg
+
+    # The register flow's illustrations. `review_pending.gif` is the
+    # designer's own animated artwork for the "under review" state, exported
+    # from the design file rather than re-created; `result_blob.svg` is the
+    # mint shape that sits behind both result illustrations. Declared file by
+    # file for the same reason as the icons above.
+    - assets/images/registration/review_pending.gif
+    - assets/images/registration/review_pending_still.png
+    - assets/images/registration/registration_rejected.gif
+    - assets/images/registration/registration_rejected.png
+    - assets/images/registration/result_blob.svg
 
     # The branded loading animation, cut from the design's
     # illustration into the pieces that move. `source.svg` sits

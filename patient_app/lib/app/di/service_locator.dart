@@ -13,6 +13,7 @@ import '../../core/network/network_exception_mapper.dart';
 import '../../core/notifications/push_notification_service.dart';
 import '../../core/storage/key_value_storage_service.dart';
 import '../../core/storage/secure_storage_service.dart';
+import '../../features/notifications/notifications_module.dart';
 
 /// The single service locator instance of the application.
 final GetIt serviceLocator = GetIt.instance;
@@ -54,6 +55,7 @@ Future<void> configureDependencies() async {
     ..registerSingleton<FailureMessageResolver>(const FailureMessageResolver())
     ..registerSingleton<PushNotificationService>(pushNotifications);
 
+  await registerNotificationsModule();
   await pushNotifications.initialize();
 }
 
