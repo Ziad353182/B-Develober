@@ -17,6 +17,7 @@ final class _FakeNetworkStatus implements NetworkStatus {
     sync: true,
   );
   bool connected;
+  Completer<bool>? initialGate;
 
   void emit(bool value) {
     connected = value;
@@ -24,7 +25,13 @@ final class _FakeNetworkStatus implements NetworkStatus {
   }
 
   @override
-  Future<bool> get isConnected async => connected;
+  Future<bool> get isConnected {
+    final gate = initialGate;
+    if (gate != null) {
+      return gate.future;
+    }
+    return Future<bool>.value(connected);
+  }
 
   @override
   Stream<bool> get onStatusChange => _controller.stream;
@@ -89,6 +96,99 @@ void main() {
     expect(find.text('أنت غير متصل بالإنترنت'), findsOneWidget);
 
     fake.emit(true);
+    await tester.pumpAndSettle();
+    expect(find.text('أنت غير متصل بالإنترنت'), findsNothing);
+  });
+
+  testWidgets('a late initial answer does not override a newer online event', (
+    tester,
+  ) async {
+    final fake = _FakeNetworkStatus(connected: false)
+      ..initialGate = Completer<bool>();
+    addTearDown(fake.dispose);
+
+    await tester.pumpWidget(
+      testHarness(
+        OfflineToastListener(networkStatus: fake, child: const Text('page')),
+      ),
+    );
+    await tester.pump();
+    fake.emit(true);
+    await tester.pump();
+    fake.initialGate!.complete(false);
+    await tester.pumpAndSettle();
+
+    expect(find.text('أنت غير متصل بالإنترنت'), findsNothing);
+  });
+
+  testWidgets('recovery leaves an unrelated snack bar on screen', (
+    tester,
+  ) async {
+    final fake = _FakeNetworkStatus(connected: true);
+    addTearDown(fake.dispose);
+    late BuildContext pageContext;
+
+    await tester.pumpWidget(
+      testHarness(
+        OfflineToastListener(
+          networkStatus: fake,
+          child: Builder(
+            builder: (context) {
+              pageContext = context;
+              return const Text('page');
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    fake.emit(false);
+    await tester.pumpAndSettle();
+    expect(find.text('أنت غير متصل بالإنترنت'), findsOneWidget);
+
+    AppSnackBar.info(pageContext, 'رسالة أخرى');
+    await tester.pumpAndSettle();
+    expect(find.text('رسالة أخرى'), findsOneWidget);
+
+    fake.emit(true);
+    await tester.pumpAndSettle();
+    expect(find.text('رسالة أخرى'), findsOneWidget);
+    expect(find.text('أنت غير متصل بالإنترنت'), findsNothing);
+
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('a new network source replaces the old subscription', (
+    tester,
+  ) async {
+    final first = _FakeNetworkStatus(connected: true);
+    final second = _FakeNetworkStatus(connected: true);
+    addTearDown(first.dispose);
+    addTearDown(second.dispose);
+
+    await tester.pumpWidget(
+      testHarness(
+        OfflineToastListener(networkStatus: first, child: const Text('page')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      testHarness(
+        OfflineToastListener(networkStatus: second, child: const Text('page')),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    second.emit(false);
+    await tester.pumpAndSettle();
+    expect(find.text('أنت غير متصل بالإنترنت'), findsOneWidget);
+
+    first.emit(true);
+    await tester.pumpAndSettle();
+    expect(find.text('أنت غير متصل بالإنترنت'), findsOneWidget);
+
+    second.emit(true);
     await tester.pumpAndSettle();
     expect(find.text('أنت غير متصل بالإنترنت'), findsNothing);
   });

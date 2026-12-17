@@ -29,41 +29,45 @@ class OfflineToastListener extends StatefulWidget {
 
 class _OfflineToastListenerState extends State<OfflineToastListener> {
   StreamSubscription<bool>? _subscription;
-  ScaffoldMessengerState? _messenger;
-  bool _shown = false;
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _toast;
+
+  /// Bumped whenever a newer answer arrives, so a slow initial check cannot
+  /// overwrite a status event that came after it was started.
+  int _generation = 0;
 
   @override
   void initState() {
     super.initState();
+    _subscribe();
+  }
+
+  @override
+  void didUpdateWidget(covariant OfflineToastListener oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.networkStatus != widget.networkStatus) {
+      unawaited(_subscription?.cancel());
+      _subscribe();
+    }
+  }
+
+  void _subscribe() {
     _subscription = widget.networkStatus.onStatusChange.listen(_onStatus);
     unawaited(_checkInitial());
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _messenger = ScaffoldMessenger.of(context);
-  }
-
-  @override
   void dispose() {
     unawaited(_subscription?.cancel());
-    if (_shown) {
-      _messenger?.removeCurrentSnackBar();
-    }
+    final toast = _toast;
+    _toast = null;
+    toast?.close();
     super.dispose();
   }
 
   Future<void> _checkInitial() async {
+    final generation = ++_generation;
     final connected = await widget.networkStatus.isConnected;
-    if (!mounted || connected) {
-      return;
-    }
-    _showOffline();
-  }
-
-  void _onStatus(bool connected) {
-    if (!mounted) {
+    if (!mounted || generation != _generation) {
       return;
     }
     if (connected) {
@@ -73,21 +77,40 @@ class _OfflineToastListenerState extends State<OfflineToastListener> {
     }
   }
 
-  void _showOffline() {
-    // A repeated offline event must not stack a second toast.
-    if (_shown) {
+  void _onStatus(bool connected) {
+    if (!mounted) {
       return;
     }
-    _shown = true;
-    AppSnackBar.offline(context, context.l10n.stateOfflineTitle);
+    _generation++;
+    if (connected) {
+      _hideOffline();
+    } else {
+      _showOffline();
+    }
+  }
+
+  void _showOffline() {
+    // A repeated offline event must not stack a second toast.
+    if (_toast != null) {
+      return;
+    }
+    final controller = AppSnackBar.offline(
+      context,
+      context.l10n.stateOfflineTitle,
+    );
+    _toast = controller;
+    controller.closed.then((_) {
+      // Only forget our own toast: another snack bar may have replaced it.
+      if (identical(_toast, controller)) {
+        _toast = null;
+      }
+    });
   }
 
   void _hideOffline() {
-    if (!_shown) {
-      return;
-    }
-    _shown = false;
-    AppSnackBar.hide(context);
+    final toast = _toast;
+    _toast = null;
+    toast?.close();
   }
 
   @override
