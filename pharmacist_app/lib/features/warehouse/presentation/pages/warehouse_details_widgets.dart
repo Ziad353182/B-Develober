@@ -16,9 +16,8 @@ class _PromoCarousel extends StatefulWidget {
 
 class _PromoCarouselState extends State<_PromoCarousel>
     with WidgetsBindingObserver {
-  // No dimension token covers a banner height; the design draws it at
-  // roughly a 2.6:1 crop of the content width.
-  static const double _height = 140;
+  // No dimension token covers a banner height; measured 152dp in the export.
+  static const double _height = 152;
   static const Duration _autoAdvanceInterval = Duration(seconds: 4);
 
   final PageController _controller = PageController();
@@ -164,7 +163,7 @@ class _PromoCarouselState extends State<_PromoCarousel>
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: AppSpacing.xs),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
@@ -218,9 +217,9 @@ class _CreditCard extends StatelessWidget {
 
     final title = Text(
       l10n.creditCardTitle,
-      style: AppTypography.subtitleLarge.copyWith(color: colors.textPrimary),
+      style: AppTypography.subtitle.copyWith(color: colors.textPrimary),
     );
-    final pill = AppStatusPill(label: badgeLabel, status: badgeStatus);
+    final pill = AppStatusPill.chip(label: badgeLabel, status: badgeStatus);
 
     return AppCard(
       child: Column(
@@ -251,18 +250,20 @@ class _CreditCard extends StatelessWidget {
                 children: <Widget>[
                   Expanded(child: title),
                   const SizedBox(width: AppSpacing.sm),
-                  Flexible(child: pill),
+                  // Sized to its label: sharing the free space with the
+                  // title squeezed the English label into an ellipsis.
+                  pill,
                 ],
               );
             },
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.xs),
           Text(
             l10n.creditCardDescription,
             textAlign: TextAlign.center,
             style: AppTypography.bodyRegular.copyWith(color: colors.textGrey),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.xs),
           AppButton.filled(
             label: l10n.creditRequestActivationAction,
             onPressed: canRequest ? onRequestCredit : null,
@@ -307,7 +308,7 @@ class _ProductCard extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       product.name,
-                      style: AppTypography.subtitleLarge.copyWith(
+                      style: AppTypography.subtitle.copyWith(
                         color: colors.textPrimary,
                       ),
                     ),
@@ -341,7 +342,7 @@ class _ProductCard extends StatelessWidget {
               ],
             ],
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.xs),
           Row(
             children: <Widget>[
               // The price cluster wraps instead of ellipsizing: on a narrow
@@ -355,7 +356,7 @@ class _ProductCard extends StatelessWidget {
                     children: <Widget>[
                       Text(
                         '${formatters.amount(price)} ${l10n.currencyPoundShort}',
-                        style: AppTypography.bodyLargeSemiBold.copyWith(
+                        style: AppTypography.subtitleLarge.copyWith(
                           color: colors.textAccent,
                         ),
                       ),
@@ -374,7 +375,7 @@ class _ProductCard extends StatelessWidget {
               // disabled until the cart lands instead of swallowing taps.
               AppButton.filled(
                 label: l10n.addToCartAction,
-                size: AppButtonSize.small,
+                size: AppButtonSize.medium,
                 expand: false,
                 onPressed: null,
               ),

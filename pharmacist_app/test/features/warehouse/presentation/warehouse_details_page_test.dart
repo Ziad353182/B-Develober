@@ -6,6 +6,7 @@ import 'package:pharmacist_app/app/di/service_locator.dart';
 import 'package:pharmacist_app/core/error/failure.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/core/result/result.dart';
+import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
 import 'package:pharmacist_app/features/warehouse/data/mock_warehouse_repository.dart';
 import 'package:pharmacist_app/features/warehouse/domain/warehouse.dart';
 import 'package:pharmacist_app/features/warehouse/domain/warehouse_repository.dart';
@@ -350,6 +351,8 @@ final class _FailThenPendingWarehouseRepository implements WarehouseRepository {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUpAll(loadAppFonts);
+
   var creditTapCount = 0;
 
   Future<void> pumpWarehousePage(
@@ -540,6 +543,58 @@ void main() {
       badgeRect.top < titleRect.bottom && titleRect.top < badgeRect.bottom,
       isTrue,
     );
+  });
+
+  testWidgets('banner, dots and product list match the export metrics', (
+    tester,
+  ) async {
+    await pumpAt375(tester);
+
+    final pageView = tester.getRect(find.byType(PageView));
+    expect(pageView.height, 152);
+
+    final dot = tester.getRect(find.byKey(const ValueKey('promo-dot-0')));
+    expect(dot.top - pageView.bottom, AppSpacing.xs);
+
+    final creditCard = find
+        .ancestor(of: find.text('الشراء الآجل'), matching: find.byType(AppCard))
+        .first;
+    final creditRect = tester.getRect(creditCard);
+    expect(creditRect.top - dot.bottom, AppSpacing.xxl);
+    expect(
+      tester.widget<AppCard>(creditCard).padding,
+      const EdgeInsets.all(AppSpacing.md),
+    );
+
+    final headingRect = tester.getRect(find.text('منتجات المخزن'));
+    expect(headingRect.top - creditRect.bottom, AppSpacing.lg);
+
+    final firstProduct = find
+        .ancestor(
+          of: find.text('باراسيتامول 500 مجم'),
+          matching: find.byType(AppCard),
+        )
+        .first;
+    final secondProduct = find
+        .ancestor(
+          of: find.text('أوميبرازول 20 مجم'),
+          matching: find.byType(AppCard),
+        )
+        .first;
+    final firstRect = tester.getRect(firstProduct);
+    final secondRect = tester.getRect(secondProduct);
+    expect(firstRect.top - headingRect.bottom, AppSpacing.md);
+    expect(secondRect.top - firstRect.bottom, AppSpacing.md);
+    expect(
+      tester.widget<AppCard>(firstProduct).padding,
+      const EdgeInsets.all(AppSpacing.md),
+    );
+
+    final addButton = find.ancestor(
+      of: find.text('أضف للسلة').first,
+      matching: find.byType(AppButton),
+    );
+    expect(tester.widget<AppButton>(addButton).size, AppButtonSize.medium);
   });
 
   testWidgets('price amount comes before the per-pack suffix at 375', (

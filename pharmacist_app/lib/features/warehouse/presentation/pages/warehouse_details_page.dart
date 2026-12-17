@@ -139,7 +139,7 @@ class _WarehouseDetailsPageState extends State<WarehouseDetailsPage> {
                       WarehousePromo(id: 'promo-4'),
                     ],
                   ),
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: AppSpacing.xxl),
                   _CreditCard(
                     warehouse: const Warehouse(
                       id: 'wh-000',
@@ -228,7 +228,7 @@ class _WarehouseDetailsPageState extends State<WarehouseDetailsPage> {
                 ],
                 if (details.promotions.isNotEmpty) ...<Widget>[
                   _PromoCarousel(promotions: details.promotions),
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: AppSpacing.xxl),
                 ],
                 _CreditCard(
                   warehouse: details.warehouse,
