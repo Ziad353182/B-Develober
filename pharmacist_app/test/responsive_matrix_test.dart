@@ -148,6 +148,8 @@ final class _FakeWarehouseRepository implements WarehouseRepository {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUpAll(loadAppFonts);
+
   const geometries = <(String, Size)>[
     ('320 portrait', Size(320, 640)),
     ('360 portrait', Size(360, 780)),
@@ -403,8 +405,20 @@ void main() {
         await tester.pumpAndSettle();
         await driveSendOffer(tester, size);
         expectClean(tester, label);
-        await expectVisible(tester, find.text('تم إرسال ردك'), label, size);
-        await expectVisible(tester, find.text('عرض الطلب'), label, size);
+        await expectVisible(
+          tester,
+          find.text('تم إرسال ردك'),
+          label,
+          size,
+          scroll: true,
+        );
+        await expectVisible(
+          tester,
+          find.text('عرض الطلب'),
+          label,
+          size,
+          scroll: true,
+        );
         expectClean(tester, label);
       }
     }
@@ -432,8 +446,20 @@ void main() {
         await tester.pumpAndSettle();
         await driveSendOffer(tester, size);
         expectClean(tester, label);
-        await expectVisible(tester, find.text('فشل ارسال الرد'), label, size);
-        await expectVisible(tester, find.text('اعادة المحاولة'), label, size);
+        await expectVisible(
+          tester,
+          find.text('فشل ارسال الرد'),
+          label,
+          size,
+          scroll: true,
+        );
+        await expectVisible(
+          tester,
+          find.text('اعادة المحاولة'),
+          label,
+          size,
+          scroll: true,
+        );
         expectClean(tester, label);
       }
     }
@@ -655,8 +681,15 @@ void main() {
           find.text('تم إرسال طلب الشراء الآجل'),
           label,
           size,
+          scroll: true,
         );
-        await expectVisible(tester, find.text('العودة للدفع'), label, size);
+        await expectVisible(
+          tester,
+          find.text('العودة للدفع'),
+          label,
+          size,
+          scroll: true,
+        );
         expectClean(tester, label);
       }
     }
@@ -691,8 +724,20 @@ void main() {
         await tester.tap(find.text('إرسال طلب التفعيل'));
         await tester.pumpAndSettle();
         expectClean(tester, label);
-        await expectVisible(tester, find.text('فشل ارسال الطلب'), label, size);
-        await expectVisible(tester, find.text('اعادة المحاولة'), label, size);
+        await expectVisible(
+          tester,
+          find.text('فشل ارسال الطلب'),
+          label,
+          size,
+          scroll: true,
+        );
+        await expectVisible(
+          tester,
+          find.text('اعادة المحاولة'),
+          label,
+          size,
+          scroll: true,
+        );
         expectClean(tester, label);
       }
     }

@@ -6,6 +6,7 @@ import 'package:pharmacist_app/app/di/service_locator.dart';
 import 'package:pharmacist_app/core/error/failure.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/core/result/result.dart';
+import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
 import 'package:pharmacist_app/features/patient_request/data/mock_patient_request_repository.dart';
 import 'package:pharmacist_app/features/patient_request/domain/patient_request.dart';
 import 'package:pharmacist_app/features/patient_request/domain/patient_request_repository.dart';
@@ -143,13 +144,17 @@ final class _FailThenPendingRepository implements PatientRequestRepository {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(loadAppFonts);
 
   Future<void> pumpDetailsPage(
     WidgetTester tester, {
     ValueChanged<String>? onOpenChosenOrder,
+    VoidCallback? onBack,
+    double width = 390,
+    double height = 900,
   }) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(390, 900);
+    tester.view.physicalSize = Size(width, height);
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
@@ -158,6 +163,7 @@ void main() {
         PatientRequestDetailsPage(
           requestId: 'req-001',
           onOpenChosenOrder: onOpenChosenOrder ?? (_) {},
+          onBack: onBack,
         ),
       ),
     );
@@ -201,6 +207,53 @@ void main() {
     );
     final size = tester.getSize(chip);
     expect(size.height, greaterThanOrEqualTo(48), reason: 'chip: $size');
+  });
+
+  testWidgets('form metrics match the export at 375', (tester) async {
+    await pumpDetailsPage(tester, width: 375, height: 1200);
+
+    final card = find.byType(AppCard).first;
+    expect(
+      tester.widget<AppCard>(card).padding,
+      const EdgeInsets.all(AppSpacing.sm),
+    );
+    final cardRect = tester.getRect(card);
+    expect(tester.getSize(find.byType(AppNetworkImage).first).height, 252);
+
+    final notesBox = find.byWidgetPredicate(
+      (widget) =>
+          widget is Container &&
+          widget.decoration is BoxDecoration &&
+          (widget.decoration! as BoxDecoration).color ==
+              AppColors.surfaceAccent,
+    );
+    expect(notesBox, findsOneWidget);
+    final notesRect = tester.getRect(notesBox);
+    expect(notesRect.top - cardRect.bottom, AppSpacing.xxl);
+
+    final headingFinder = find.text('توفر السلع');
+    final headingRect = tester.getRect(headingFinder);
+    final heading = tester.widget<Text>(headingFinder);
+    expect(heading.style?.fontSize, AppTypography.subtitle.fontSize);
+    expect(heading.style?.fontWeight, AppTypography.subtitle.fontWeight);
+    expect(headingRect.top - notesRect.bottom, AppSpacing.xxl);
+
+    Finder choice(String label) =>
+        find.ancestor(of: find.text(label), matching: find.byType(InkWell));
+    final full = tester.getRect(choice('متوفر'));
+    final partial = tester.getRect(choice('جزئي'));
+    final unavailable = tester.getRect(choice('غير متوفر'));
+    expect(full.top - headingRect.bottom, AppSpacing.md);
+    expect(full.height, AppDimensions.minTapTarget);
+    expect(full.left - partial.right, AppSpacing.xs);
+    expect(partial.left - unavailable.right, AppSpacing.xs);
+
+    // The painted segmented pill keeps its 38dp floor inside the 48dp target.
+    final paintedFull = find.descendant(
+      of: choice('متوفر'),
+      matching: find.byType(Container),
+    );
+    expect(tester.getSize(paintedFull.last).height, 38);
   });
 
   testWidgets('price field appears only for full availability', (tester) async {
@@ -255,15 +308,60 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('تم إرسال ردك'), findsOneWidget);
-    expect(
-      find.text(
-        'في انتظار اختيار المريض. إذا اختار صيدليتك ستصلك بياناته وروشتته وعنوانه.',
-      ),
-      findsOneWidget,
+    final successMessage = find.text(
+      'في انتظار اختيار المريض. إذا اختار صيدليتك ستصلك بياناته وروشتته وعنوانه.',
     );
+    expect(successMessage, findsOneWidget);
+
+    // Screen 04 metrics: headingSmall title, 40dp message→primary gap,
+    // 16dp primary→text-link gap, both links at the 48dp large size.
+    final successTitle = tester.widget<Text>(find.text('تم إرسال ردك'));
+    expect(successTitle.style?.fontSize, AppTypography.headingSmall.fontSize);
+    expect(
+      successTitle.style?.fontWeight,
+      AppTypography.headingSmall.fontWeight,
+    );
+    final messageRect = tester.getRect(successMessage);
+    final viewRequest = find.ancestor(
+      of: find.text('عرض الطلب'),
+      matching: find.byType(AppButton),
+    );
+    final viewRect = tester.getRect(viewRequest);
+    final backToOffers = find.ancestor(
+      of: find.text('العودة للعروض'),
+      matching: find.byType(AppButton),
+    );
+    final backRect = tester.getRect(backToOffers);
+    expect(viewRect.top - messageRect.bottom, AppSpacing.xxxl);
+    expect(viewRect.height, AppDimensions.buttonHeightLarge);
+    expect(backRect.top - viewRect.bottom, AppSpacing.md);
+    expect(tester.widget<AppButton>(backToOffers).size, AppButtonSize.large);
 
     await tester.tap(find.text('عرض الطلب'));
     expect(chosenOrderId, 'req-001');
+  });
+
+  testWidgets('the success view back action uses the router back', (
+    tester,
+  ) async {
+    var backCalls = 0;
+    await pumpDetailsPage(tester, onBack: () => backCalls++);
+
+    await tester.tap(find.text('متوفر'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'السعر بالجنية المصري'),
+      '250',
+    );
+    await tester.ensureVisible(find.text('ارسال العرض'));
+    await tester.tap(find.text('ارسال العرض'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('تم إرسال ردك'), findsOneWidget);
+    await tester.tap(find.text('العودة للعروض'));
+    await tester.pumpAndSettle();
+
+    expect(backCalls, 1);
   });
 
   testWidgets('a failed send shows the error view and retry keeps the data', (
@@ -288,10 +386,31 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('فشل ارسال الرد'), findsOneWidget);
-    expect(
-      find.text('حصلت مشكلة واحنا بنبعت ردك. جرب تاني، وهتكمل من حيث وقفت.'),
-      findsOneWidget,
+    final errorMessage = find.text(
+      'حصلت مشكلة واحنا بنبعت ردك. جرب تاني، وهتكمل من حيث وقفت.',
     );
+    expect(errorMessage, findsOneWidget);
+
+    // Screen 05 metrics: headingSmall title, 40dp message→retry gap,
+    // 16dp retry→cancel gap, and a small (32dp) cancel text button.
+    final errorTitle = tester.widget<Text>(find.text('فشل ارسال الرد'));
+    expect(errorTitle.style?.fontSize, AppTypography.headingSmall.fontSize);
+    expect(errorTitle.style?.fontWeight, AppTypography.headingSmall.fontWeight);
+    final messageRect = tester.getRect(errorMessage);
+    final retry = find.ancestor(
+      of: find.text('اعادة المحاولة'),
+      matching: find.byType(AppButton),
+    );
+    final retryRect = tester.getRect(retry);
+    final cancel = find.ancestor(
+      of: find.text('إلغاء'),
+      matching: find.byType(AppButton),
+    );
+    final cancelRect = tester.getRect(cancel);
+    expect(retryRect.top - messageRect.bottom, AppSpacing.xxxl);
+    expect(retryRect.height, AppDimensions.buttonHeightLarge);
+    expect(cancelRect.top - retryRect.bottom, AppSpacing.md);
+    expect(tester.widget<AppButton>(cancel).size, AppButtonSize.small);
 
     // Retry resubmits with the entered price still in place; the fake
     // repository only fails the first attempt, so it now succeeds.

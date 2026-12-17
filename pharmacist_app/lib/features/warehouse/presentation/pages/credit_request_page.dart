@@ -117,6 +117,7 @@ class _CreditRequestPageState extends State<CreditRequestPage> {
             child: AppButton.text(
               label: l10n.backToPaymentAction,
               onPressed: widget.onBackToPayment,
+              size: AppButtonSize.large,
             ),
           ),
         ],
@@ -190,20 +191,30 @@ class _CreditRequestPageState extends State<CreditRequestPage> {
           enabled: !blocked && !isSubmitting,
           onChanged: _cubit.setNote,
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
         // The design draws this notice centered with no glyph, so it is
         // painted from the info palette instead of the banner widget.
         Container(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.xs,
+          ),
           decoration: BoxDecoration(
             color: info.background,
+            borderRadius: AppRadius.card,
+          ),
+          // Painted in the foreground so the 1dp outline sits inside the
+          // measured 70dp box instead of growing it by 2dp.
+          foregroundDecoration: BoxDecoration(
             borderRadius: AppRadius.card,
             border: Border.all(color: info.border),
           ),
           child: Text(
             l10n.creditInfoMessage,
             textAlign: TextAlign.center,
-            style: AppTypography.bodyRegular.copyWith(color: info.foreground),
+            style: AppTypography.captionRegular.copyWith(
+              color: info.foreground,
+            ),
           ),
         ),
         const SizedBox(height: AppSpacing.lg),

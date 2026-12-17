@@ -150,6 +150,8 @@ flutter:
     - assets/illustrations/credit_request_failure.png
     - assets/illustrations/credit_request_success.png
     - assets/illustrations/notifications_empty.svg
+    - assets/illustrations/send_offer_failure.svg
+    - assets/illustrations/send_offer_success.svg
     - assets/icons/arrow_left.svg
     - assets/icons/arrows_clockwise.svg
     - assets/icons/arrows_down_up.svg

@@ -1,4 +1,4 @@
-﻿part of 'credit_request_page.dart';
+part of 'credit_request_page.dart';
 
 /// The warehouse the request targets, with its current credit standing.
 class _WarehouseSummaryCard extends StatelessWidget {
@@ -28,16 +28,16 @@ class _WarehouseSummaryCard extends StatelessWidget {
     };
 
     final iconTile = Container(
-      width: AppDimensions.minTapTarget,
-      height: AppDimensions.minTapTarget,
-      decoration: BoxDecoration(
-        color: colors.surfaceAccent,
+      width: AppDimensions.iconButtonSize,
+      height: AppDimensions.iconButtonSize,
+      decoration: const BoxDecoration(
+        color: AppColors.actionPrimaryTint,
         borderRadius: AppRadius.card,
       ),
       child: Center(
         child: AppIcon(
           AppIcons.factory,
-          size: AppDimensions.iconMd,
+          size: AppDimensions.iconSm,
           color: colors.iconAccent,
         ),
       ),
@@ -48,9 +48,7 @@ class _WarehouseSummaryCard extends StatelessWidget {
         children: <Widget>[
           Text(
             warehouse.name,
-            style: AppTypography.subtitleLarge.copyWith(
-              color: colors.textPrimary,
-            ),
+            style: AppTypography.subtitle.copyWith(color: colors.textPrimary),
           ),
           const SizedBox(height: AppSpacing.xxs),
           Text(
@@ -62,7 +60,7 @@ class _WarehouseSummaryCard extends StatelessWidget {
         ],
       ),
     );
-    final pill = AppStatusPill(label: badgeLabel, status: badgeStatus);
+    final pill = AppStatusPill.chip(label: badgeLabel, status: badgeStatus);
 
     // The badge sits beside the name, as drawn, whenever the card is
     // wide enough for all three (375 phones included); below that it
@@ -78,7 +76,7 @@ class _WarehouseSummaryCard extends StatelessWidget {
                 Row(
                   children: <Widget>[
                     iconTile,
-                    const SizedBox(width: AppSpacing.md),
+                    const SizedBox(width: AppSpacing.sm),
                     texts,
                   ],
                 ),
@@ -90,78 +88,15 @@ class _WarehouseSummaryCard extends StatelessWidget {
           return Row(
             children: <Widget>[
               iconTile,
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppSpacing.sm),
               texts,
               const SizedBox(width: AppSpacing.sm),
-              Flexible(child: pill),
+              // Sized to its label: sharing the free space with the texts
+              // squeezed the English label into an ellipsis.
+              pill,
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-/// The outcome illustration over the success and error titles. It fades
-/// in while rising a short step, and under reduced motion it is simply
-/// there: motion the pharmacist asked the device to remove stays removed.
-class _CreditIllustration extends StatefulWidget {
-  const _CreditIllustration({
-    required this.asset,
-    required this.semanticLabel,
-    super.key,
-  });
-
-  final String asset;
-  final String semanticLabel;
-
-  @override
-  State<_CreditIllustration> createState() => _CreditIllustrationState();
-}
-
-class _CreditIllustrationState extends State<_CreditIllustration>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: AppDurations.slow,
-  );
-  bool _started = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_started) {
-      return;
-    }
-    _started = true;
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _controller.value = 1;
-    } else {
-      _controller.forward();
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      child: Image.asset(
-        widget.asset,
-        width: 200,
-        semanticLabel: widget.semanticLabel,
-      ),
-      builder: (context, child) => Opacity(
-        opacity: _controller.value,
-        child: Transform.translate(
-          offset: Offset(0, AppSpacing.md * (1 - _controller.value)),
-          child: child,
-        ),
       ),
     );
   }
@@ -186,16 +121,20 @@ class _CreditSuccessView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            _CreditIllustration(
-              key: const ValueKey('creditIllustrationSuccess'),
-              asset: 'assets/illustrations/credit_request_success.png',
-              semanticLabel: l10n.creditRequestSuccessTitle,
+            Center(
+              child: ExcludeSemantics(
+                child: Image.asset(
+                  AppImages.creditRequestSuccess,
+                  width: 200,
+                  height: 158,
+                ),
+              ),
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.md),
             Text(
               l10n.creditRequestSuccessTitle,
               textAlign: TextAlign.center,
-              style: AppTypography.pageTitle.copyWith(
+              style: AppTypography.headingSmall.copyWith(
                 color: colors.textPrimary,
               ),
             ),
@@ -205,7 +144,7 @@ class _CreditSuccessView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTypography.bodyRegular.copyWith(color: colors.textGrey),
             ),
-            const SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.xxxxxl),
             AppButton.filled(
               label: l10n.creditBackToPaymentAction,
               onPressed: onBackToPayment,
@@ -237,16 +176,20 @@ class _CreditErrorView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            _CreditIllustration(
-              key: const ValueKey('creditIllustrationFailure'),
-              asset: 'assets/illustrations/credit_request_failure.png',
-              semanticLabel: l10n.creditRequestErrorTitle,
+            Center(
+              child: ExcludeSemantics(
+                child: Image.asset(
+                  AppImages.creditRequestFailure,
+                  width: 200,
+                  height: 158,
+                ),
+              ),
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.md),
             Text(
               l10n.creditRequestErrorTitle,
               textAlign: TextAlign.center,
-              style: AppTypography.pageTitle.copyWith(
+              style: AppTypography.headingSmall.copyWith(
                 color: colors.textPrimary,
               ),
             ),
@@ -256,13 +199,19 @@ class _CreditErrorView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTypography.bodyRegular.copyWith(color: colors.textGrey),
             ),
-            const SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.xxxxxl),
             AppButton.filled(label: l10n.retrySendAction, onPressed: onRetry),
-            const SizedBox(height: AppSpacing.sm),
+            // The gap stays at the measured 32dp. The small button keeps
+            // its visual size; only its box grows to a 48dp tap target.
+            const SizedBox(height: AppSpacing.xxl),
             Center(
-              child: AppButton.text(
-                label: l10n.actionCancel,
-                onPressed: onCancel,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: AppSpacing.xxxxl),
+                child: AppButton.text(
+                  label: l10n.actionCancel,
+                  onPressed: onCancel,
+                  size: AppButtonSize.small,
+                ),
               ),
             ),
           ],
@@ -272,8 +221,8 @@ class _CreditErrorView extends StatelessWidget {
   }
 }
 
-/// Keeps the success and failure cards at the design's lower-centre
-/// alignment while letting them scroll on short screens or large text.
+/// Keeps the success and failure cards centred while letting them scroll
+/// on short screens or large text.
 class _CenteredScrollBody extends StatelessWidget {
   const _CenteredScrollBody({required this.child});
 
@@ -285,7 +234,7 @@ class _CenteredScrollBody extends StatelessWidget {
       builder: (context, constraints) => SingleChildScrollView(
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: Align(alignment: const Alignment(0, 0.55), child: child),
+          child: Align(child: child),
         ),
       ),
     );

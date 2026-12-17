@@ -1,5 +1,6 @@
 ﻿import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../app/di/service_locator.dart';
@@ -84,6 +85,7 @@ class _PatientRequestDetailsPageState extends State<PatientRequestDetailsPage> {
           if (state is SendOfferSuccess) {
             return _SendSuccessView(
               onViewRequest: () => widget.onOpenChosenOrder(widget.requestId),
+              onBack: widget.onBack,
             );
           }
           if (_isSendFailureView(state)) {

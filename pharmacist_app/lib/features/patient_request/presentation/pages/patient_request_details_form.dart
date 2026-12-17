@@ -100,6 +100,7 @@ class _DetailsForm extends StatelessWidget {
       padding: const EdgeInsets.only(top: AppSpacing.md),
       children: <Widget>[
         AppCard(
+          padding: const EdgeInsets.all(AppSpacing.sm),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
@@ -109,14 +110,14 @@ class _DetailsForm extends StatelessWidget {
                   color: colors.textPrimary,
                 ),
               ),
-              const SizedBox(height: AppSpacing.xxs),
+              const SizedBox(height: AppSpacing.xs),
               Text(
                 l10n.attachedPrescriptionHint,
                 style: AppTypography.captionRegular.copyWith(
                   color: colors.textGrey,
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.md),
               Row(
                 children: <Widget>[
                   AppIcon(
@@ -156,65 +157,62 @@ class _DetailsForm extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.md),
               AppNetworkImage(
                 url: request.prescriptionImageUrl,
-                height: 216,
+                height: 252,
                 semanticLabel: l10n.attachedPrescriptionTitle,
               ),
             ],
           ),
         ),
         if (request.patientNotes.isNotEmpty) ...<Widget>[
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.xxl),
           Container(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(AppSpacing.xxs),
             decoration: BoxDecoration(
               color: colors.surfaceAccent,
               borderRadius: AppRadius.card,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    AppIcon(
-                      AppIcons.notes,
-                      size: AppDimensions.iconSm,
-                      color: colors.iconAccent,
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    // Flexible so the title wraps under the icon at a
-                    // large text scale instead of overflowing the card.
-                    Flexible(
-                      child: Text(
+                AppIcon(
+                  AppIcons.notes,
+                  size: AppDimensions.iconXs,
+                  color: colors.iconAccent,
+                ),
+                const SizedBox(width: AppSpacing.xxs),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
                         l10n.patientNotesTitle,
-                        style: AppTypography.subtitle.copyWith(
+                        style: AppTypography.captionSemiBold.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        request.patientNotes,
+                        style: AppTypography.bodyRegular.copyWith(
                           color: colors.textPrimary,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  request.patientNotes,
-                  style: AppTypography.bodyRegular.copyWith(
-                    color: colors.textPrimary,
+                    ],
                   ),
                 ),
               ],
             ),
           ),
         ],
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.xxl),
         Text(
           l10n.availabilityTitle,
-          style: AppTypography.sectionHeading.copyWith(
-            color: colors.textPrimary,
-          ),
+          style: AppTypography.subtitle.copyWith(color: colors.textPrimary),
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: AppSpacing.md),
         Row(
           children: <Widget>[
             Expanded(
@@ -226,7 +224,7 @@ class _DetailsForm extends StatelessWidget {
                     : () => onSelectAvailability(Availability.full),
               ),
             ),
-            const SizedBox(width: AppSpacing.sm),
+            const SizedBox(width: AppSpacing.xs),
             Expanded(
               child: _AvailabilityChip(
                 label: l10n.availabilityPartial,
@@ -236,7 +234,7 @@ class _DetailsForm extends StatelessWidget {
                     : () => onSelectAvailability(Availability.partial),
               ),
             ),
-            const SizedBox(width: AppSpacing.sm),
+            const SizedBox(width: AppSpacing.xs),
             Expanded(
               child: _AvailabilityChip(
                 label: l10n.availabilityUnavailable,
@@ -270,7 +268,7 @@ class _DetailsForm extends StatelessWidget {
           ),
         ],
         if (priceRequired) ...<Widget>[
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.xxl),
           AppTextField(
             label: l10n.prescriptionPriceLabel,
             hint: l10n.prescriptionPriceHint,
@@ -285,7 +283,7 @@ class _DetailsForm extends StatelessWidget {
             onChanged: onPriceChanged,
           ),
         ],
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.xxl),
         AppTextField(
           label: l10n.pharmacistNotesLabel,
           hint: l10n.pharmacistNotesHint,
@@ -335,9 +333,7 @@ class _AvailabilityChip extends StatelessWidget {
             // A floor, not a fixed height: at a large text scale the label
             // wraps to two lines and the pill grows with it, instead of
             // clipping the second line.
-            constraints: const BoxConstraints(
-              minHeight: AppDimensions.buttonHeightMedium,
-            ),
+            constraints: const BoxConstraints(minHeight: 38),
             width: double.infinity,
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.xs,
@@ -354,7 +350,7 @@ class _AvailabilityChip extends StatelessWidget {
             child: ExcludeSemantics(
               child: Text(
                 label,
-                style: AppTypography.bodySemiBold.copyWith(
+                style: AppTypography.labelSemiBold.copyWith(
                   color: selected ? colors.textAccent : colors.textGrey,
                 ),
               ),
