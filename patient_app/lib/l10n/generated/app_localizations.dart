@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -194,6 +191,54 @@ abstract class AppLocalizations {
   /// **'Updates about your orders will appear here.'**
   String get notificationsEmptyMessage;
 
+  /// Filter chip label that shows every notification in the inbox
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get notificationsFilterAll;
+
+  /// Filter chip label that shows only unread notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsFilterUnread;
+
+  /// Filter chip label that shows only read notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get notificationsFilterRead;
+
+  /// Accessibility label for the row of inbox filter chips
+  ///
+  /// In en, this message translates to:
+  /// **'Filter notifications'**
+  String get notificationsFilterLabel;
+
+  /// Empty state title when the Unread filter has no notifications
+  ///
+  /// In en, this message translates to:
+  /// **'No unread notifications'**
+  String get notificationsEmptyUnreadTitle;
+
+  /// Empty state message when the Unread filter has no notifications
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up. New updates will appear here.'**
+  String get notificationsEmptyUnreadMessage;
+
+  /// Empty state title when the Read filter has no notifications
+  ///
+  /// In en, this message translates to:
+  /// **'No read notifications'**
+  String get notificationsEmptyReadTitle;
+
+  /// Empty state message when the Read filter has no notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications you open will appear here.'**
+  String get notificationsEmptyReadMessage;
+
   /// No description provided for @notificationsToday.
   ///
   /// In en, this message translates to:
@@ -236,12 +281,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
   String notificationsDaysAgo(int count);
 
-  /// No description provided for @notificationsUnreadLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'You have {count} unread notifications'**
-  String notificationsUnreadLabel(String count);
-
   /// No description provided for @notificationsPermissionTitle.
   ///
   /// In en, this message translates to:
@@ -271,6 +310,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Showing saved notifications. Check your connection and try again.'**
   String get notificationsStaleMessage;
+
+  /// Shown in the inbox error state when loading notifications fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load notifications.'**
+  String get notificationsLoadErrorMessage;
+
+  /// Shown above the inbox when marking a notification as read fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not mark the notification as read.'**
+  String get notificationsMarkReadErrorMessage;
+
+  /// Placeholder notification body shown while the inbox loads
+  ///
+  /// In en, this message translates to:
+  /// **'A new message just arrived. Open it to read the full details and reply while you can.'**
+  String get notificationsSkeletonBody;
+
+  /// Name of the Android notification channel for orders
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get notificationsChannelOrdersName;
+
+  /// Description of the Android notification channel for orders
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy replies and updates to your order status'**
+  String get notificationsChannelOrdersDescription;
+
+  /// Name of the Android notification channel for system alerts
+  ///
+  /// In en, this message translates to:
+  /// **'System alerts'**
+  String get notificationsChannelAlertsName;
+
+  /// Description of the Android notification channel for system alerts
+  ///
+  /// In en, this message translates to:
+  /// **'Important platform alerts for your account and orders'**
+  String get notificationsChannelAlertsDescription;
 }
 
 class _AppLocalizationsDelegate

@@ -16,6 +16,14 @@
   "notificationsTitle": "الإشعارات",
   "notificationsEmptyTitle": "لا توجد إشعارات بعد",
   "notificationsEmptyMessage": "أول ما يوصلك تحديث عن طلباتك، هتلاقيه هنا.",
+  "notificationsFilterAll": "الكل",
+  "notificationsFilterUnread": "غير المقروء",
+  "notificationsFilterRead": "المقروء",
+  "notificationsFilterLabel": "فلترة الإشعارات",
+  "notificationsEmptyUnreadTitle": "لا توجد إشعارات غير مقروءة",
+  "notificationsEmptyUnreadMessage": "قرأت كل الإشعارات. أي تحديث جديد هيظهر هنا.",
+  "notificationsEmptyReadTitle": "لا توجد إشعارات مقروءة",
+  "notificationsEmptyReadMessage": "الإشعارات اللي تفتحها هتظهر هنا.",
   "notificationsToday": "اليوم",
   "notificationsYesterday": "أمس",
   "notificationsJustNow": "الآن",
@@ -44,17 +52,16 @@
       }
     }
   },
-  "notificationsUnreadLabel": "لديك {count} إشعارات غير مقروءة",
-  "@notificationsUnreadLabel": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
   "notificationsPermissionTitle": "إشعارات التطبيق",
   "notificationsPermissionMessage": "فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.",
   "notificationsPermissionAction": "تفعيل الإشعارات",
   "permissionOpenSettings": "فتح الإعدادات",
-  "notificationsStaleMessage": "عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى."
+  "notificationsStaleMessage": "عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى.",
+  "notificationsLoadErrorMessage": "تعذّر تحميل الإشعارات. تحقق من اتصالك وحاول مرة أخرى.",
+  "notificationsMarkReadErrorMessage": "تعذّر تحديد الإشعار كمقروء. حاول مرة أخرى.",
+  "notificationsSkeletonBody": "وصلتك رسالة جديدة الآن. افتحها لقراءة التفاصيل كاملة والرد عليها في الوقت المتاح.",
+  "notificationsChannelOrdersName": "الطلبات",
+  "notificationsChannelOrdersDescription": "ردود الصيدليات وتحديثات حالة طلباتك",
+  "notificationsChannelAlertsName": "تنبيهات النظام",
+  "notificationsChannelAlertsDescription": "تنبيهات المنصة المهمة لحسابك وطلباتك"
 }

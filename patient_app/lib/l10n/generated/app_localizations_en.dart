@@ -63,6 +63,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Updates about your orders will appear here.';
 
   @override
+  String get notificationsFilterAll => 'All';
+
+  @override
+  String get notificationsFilterUnread => 'Unread';
+
+  @override
+  String get notificationsFilterRead => 'Read';
+
+  @override
+  String get notificationsFilterLabel => 'Filter notifications';
+
+  @override
+  String get notificationsEmptyUnreadTitle => 'No unread notifications';
+
+  @override
+  String get notificationsEmptyUnreadMessage =>
+      'You\'re all caught up. New updates will appear here.';
+
+  @override
+  String get notificationsEmptyReadTitle => 'No read notifications';
+
+  @override
+  String get notificationsEmptyReadMessage =>
+      'Notifications you open will appear here.';
+
+  @override
   String get notificationsToday => 'Today';
 
   @override
@@ -108,11 +134,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String notificationsUnreadLabel(String count) {
-    return 'You have $count unread notifications';
-  }
-
-  @override
   String get notificationsPermissionTitle => 'App notifications';
 
   @override
@@ -128,4 +149,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationsStaleMessage =>
       'Showing saved notifications. Check your connection and try again.';
+
+  @override
+  String get notificationsLoadErrorMessage => 'Could not load notifications.';
+
+  @override
+  String get notificationsMarkReadErrorMessage =>
+      'Could not mark the notification as read.';
+
+  @override
+  String get notificationsSkeletonBody =>
+      'A new message just arrived. Open it to read the full details and reply while you can.';
+
+  @override
+  String get notificationsChannelOrdersName => 'Orders';
+
+  @override
+  String get notificationsChannelOrdersDescription =>
+      'Pharmacy replies and updates to your order status';
+
+  @override
+  String get notificationsChannelAlertsName => 'System alerts';
+
+  @override
+  String get notificationsChannelAlertsDescription =>
+      'Important platform alerts for your account and orders';
 }
