@@ -24,6 +24,7 @@ class ChosenOrderPatientCard extends StatelessWidget {
     final colors = context.appColors;
 
     return AppCard(
+      padding: const EdgeInsets.all(AppSpacing.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -31,7 +32,7 @@ class ChosenOrderPatientCard extends StatelessWidget {
             icon: AppIcons.profile,
             title: l10n.patientInfoTitle,
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.sm),
           if (!canRevealContact)
             Text(
               l10n.contactHiddenMessage,

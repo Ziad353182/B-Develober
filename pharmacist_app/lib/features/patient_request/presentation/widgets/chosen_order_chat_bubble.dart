@@ -19,7 +19,7 @@ class ChosenOrderChatBubble extends StatelessWidget {
     final isPharmacist = message.sender == ChatSender.pharmacist;
 
     final bubble = Container(
-      constraints: const BoxConstraints(maxWidth: 260),
+      constraints: const BoxConstraints(maxWidth: 290),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.sm,
@@ -55,8 +55,8 @@ class ChosenOrderChatBubble extends StatelessWidget {
     );
 
     final avatar = Container(
-      width: AppDimensions.iconButtonSize,
-      height: AppDimensions.iconButtonSize,
+      width: AppDimensions.buttonHeightMedium,
+      height: AppDimensions.buttonHeightMedium,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isPharmacist ? colors.surfaceAccent : colors.surfaceWhite,

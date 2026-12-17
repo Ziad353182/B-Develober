@@ -17,6 +17,9 @@ class ChosenOrderCardHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
 
+  // The heading tile is 32 in the design; no dimension token covers it.
+  static const double _tileSize = 32;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
@@ -24,10 +27,10 @@ class ChosenOrderCardHeader extends StatelessWidget {
     return Row(
       children: <Widget>[
         Container(
-          width: AppDimensions.iconButtonSize,
-          height: AppDimensions.iconButtonSize,
-          decoration: BoxDecoration(
-            color: colors.surfaceAccent,
+          width: _tileSize,
+          height: _tileSize,
+          decoration: const BoxDecoration(
+            color: AppColors.primary200,
             borderRadius: AppRadius.allSm,
           ),
           child: Center(
@@ -45,14 +48,14 @@ class ChosenOrderCardHeader extends StatelessWidget {
             children: <Widget>[
               Text(
                 title,
-                style: AppTypography.subtitleLarge.copyWith(
+                style: AppTypography.subtitle.copyWith(
                   color: colors.textPrimary,
                 ),
               ),
               if (subtitle case final subtitle?)
                 Text(
                   subtitle,
-                  style: AppTypography.captionRegular.copyWith(
+                  style: AppTypography.captionSmall.copyWith(
                     color: colors.textGrey,
                   ),
                 ),

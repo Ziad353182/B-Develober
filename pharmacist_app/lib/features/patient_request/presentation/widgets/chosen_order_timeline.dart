@@ -14,11 +14,17 @@ class ChosenOrderTimeline extends StatelessWidget {
 
   final ChosenOrder order;
 
+  // The design draws a 32 step circle with a 30 connector under every row,
+  // trailing spacer included; no dimension token covers either.
+  static const double _stepSize = 32;
+  static const double _connectorHeight = 30;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.appColors;
     final formatters = AppFormatters(Localizations.localeOf(context));
+    final now = DateTime.now();
     const steps = OrderProgressionRule.progression;
 
     final children = <Widget>[];
@@ -32,29 +38,36 @@ class ChosenOrderTimeline extends StatelessWidget {
             Column(
               children: <Widget>[
                 Container(
-                  width: AppDimensions.iconButtonSize,
-                  height: AppDimensions.iconButtonSize,
+                  width: _stepSize,
+                  height: _stepSize,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: isDone ? colors.surfaceAccent : colors.surfaceGrey,
-                    border: Border.all(
-                      color: isDone ? colors.borderBrand : colors.borderDefault,
-                    ),
+                    color: isDone
+                        ? AppColors.actionPrimaryTint
+                        : colors.surfaceGrey,
+                    border: isDone
+                        ? Border.all(
+                            color: colors.borderBrand,
+                            width: AppDimensions.emphasisBorderWidth,
+                          )
+                        : null,
                   ),
                   child: Center(
                     child: AppIcon(
                       isDone ? AppIcons.sealCheck : AppIcons.clock,
                       size: AppDimensions.iconXs,
-                      color: isDone ? colors.iconAccent : colors.textLightGrey,
+                      color: isDone ? colors.iconAccent : colors.iconGrey,
                     ),
                   ),
                 ),
                 if (i < steps.length - 1)
                   Container(
                     width: 2,
-                    height: AppSpacing.md,
-                    color: isDone ? colors.borderBrand : colors.borderDefault,
-                  ),
+                    height: _connectorHeight,
+                    color: colors.borderDefault,
+                  )
+                else
+                  const SizedBox(height: _connectorHeight),
               ],
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -75,7 +88,9 @@ class ChosenOrderTimeline extends StatelessWidget {
                   ),
                   if (entry != null)
                     Text(
-                      l10n.orderTodayAt(formatters.time(entry.at)),
+                      _isSameLocalDay(entry.at, now)
+                          ? l10n.orderTodayAt(formatters.time(entry.at))
+                          : formatters.dateTime(entry.at),
                       style: AppTypography.captionRegular.copyWith(
                         color: colors.textGrey,
                       ),
@@ -89,6 +104,15 @@ class ChosenOrderTimeline extends StatelessWidget {
     }
 
     return Column(children: children);
+  }
+
+  /// An older step carries its own date; only a step stamped today says so.
+  bool _isSameLocalDay(DateTime value, DateTime now) {
+    final local = value.toLocal();
+    final today = now.toLocal();
+    return local.year == today.year &&
+        local.month == today.month &&
+        local.day == today.day;
   }
 
   OrderTimelineEntry? _entryFor(RequestStatus status) {

@@ -11,7 +11,11 @@ import 'package:pharmacist_app/features/patient_request/data/mock_patient_reques
 import 'package:pharmacist_app/features/patient_request/domain/patient_request.dart';
 import 'package:pharmacist_app/features/patient_request/domain/patient_request_repository.dart';
 import 'package:pharmacist_app/features/patient_request/patient_request_module.dart';
+import 'package:pharmacist_app/features/patient_request/presentation/cubits/chosen_order/chosen_order_cubit.dart';
 import 'package:pharmacist_app/features/patient_request/presentation/pages/chosen_order_page.dart';
+import 'package:pharmacist_app/features/patient_request/presentation/widgets/chosen_order_card_header.dart';
+import 'package:pharmacist_app/features/patient_request/presentation/widgets/chosen_order_chat_bubble.dart';
+import 'package:pharmacist_app/features/patient_request/presentation/widgets/chosen_order_summary_card.dart';
 
 import '../../../support/test_harness.dart';
 
@@ -391,6 +395,274 @@ void main() {
       expect(skeletonHeight, closeTo(loadedHeight, 2));
     });
   }
+
+  test('a repeated identical chat failure is emitted again', () async {
+    final cubit = ChosenOrderCubit(_FailingChatRepository());
+    addTearDown(cubit.close);
+    await cubit.load('req-001');
+
+    final failures = <Object>[];
+    final subscription = cubit.stream.listen((state) {
+      if (state is ChosenOrderLoaded && state.actionFailure != null) {
+        failures.add(state.actionFailure!);
+      }
+    });
+    addTearDown(subscription.cancel);
+
+    await cubit.sendMessage('one');
+    await cubit.sendMessage('two');
+    await Future<void>.delayed(Duration.zero);
+
+    expect(failures, hasLength(2));
+  });
+
+  test('a repeated identical advance failure is emitted again', () async {
+    final cubit = ChosenOrderCubit(_FailingChatRepository());
+    addTearDown(cubit.close);
+    await cubit.load('req-001');
+
+    final failures = <Object>[];
+    final subscription = cubit.stream.listen((state) {
+      if (state is ChosenOrderLoaded && state.actionFailure != null) {
+        failures.add(state.actionFailure!);
+      }
+    });
+    addTearDown(subscription.cancel);
+
+    await cubit.advanceStatus();
+    await cubit.advanceStatus();
+    await Future<void>.delayed(Duration.zero);
+
+    expect(failures, hasLength(2));
+  });
+
+  group('matches the Figma export measurements', () {
+    void expectStyle(Text widget, TextStyle expected) {
+      expect(widget.style?.fontSize, expected.fontSize);
+      expect(widget.style?.fontWeight, expected.fontWeight);
+      expect(widget.style?.height, expected.height);
+    }
+
+    testWidgets('cards use 12 padding, 32 top gap and 24 between cards', (
+      tester,
+    ) async {
+      await pumpChosenPage(tester);
+
+      final list = tester.widget<ListView>(find.byType(ListView).first);
+      expect(list.padding, const EdgeInsets.only(top: AppSpacing.xxl));
+
+      final cards = find.byType(AppCard);
+      expect(cards, findsNWidgets(3));
+      for (var i = 0; i < 3; i++) {
+        expect(
+          tester.widget<AppCard>(cards.at(i)).padding,
+          const EdgeInsets.all(AppSpacing.sm),
+        );
+      }
+      final first = tester.getRect(cards.at(0));
+      final summary = tester.getRect(cards.at(1));
+      final patient = tester.getRect(cards.at(2));
+      expect(summary.top - first.bottom, AppSpacing.xl);
+      expect(patient.top - summary.bottom, AppSpacing.xl);
+
+      final statusHeader = tester.getRect(
+        find.byType(ChosenOrderCardHeader).first,
+      );
+      final timelineBox = find.descendant(
+        of: cards.at(0),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Container &&
+              w.padding == const EdgeInsets.all(AppSpacing.md) &&
+              w.decoration is BoxDecoration &&
+              (w.decoration! as BoxDecoration).border != null,
+        ),
+      );
+      expect(
+        tester.getRect(timelineBox).top - statusHeader.bottom,
+        AppSpacing.sm,
+      );
+      expect(
+        tester.widget<Container>(timelineBox).padding,
+        const EdgeInsets.all(AppSpacing.md),
+      );
+    });
+
+    testWidgets('card headers draw the 32 tint tile with 14/11 type', (
+      tester,
+    ) async {
+      await pumpChosenPage(tester);
+
+      final headers = find.byType(ChosenOrderCardHeader);
+      expect(headers, findsNWidgets(3));
+      for (var i = 0; i < 3; i++) {
+        final tile = find.descendant(
+          of: headers.at(i),
+          matching: find.byWidgetPredicate(
+            (w) =>
+                w is Container &&
+                w.decoration is BoxDecoration &&
+                (w.decoration! as BoxDecoration).color == AppColors.primary200,
+          ),
+        );
+        expect(tester.getSize(tile), const Size(32, 32));
+      }
+      expectStyle(
+        tester.widget<Text>(find.text('حالة الطلب')),
+        AppTypography.subtitle,
+      );
+      expectStyle(
+        tester.widget<Text>(find.text('ملخص الطلب')),
+        AppTypography.subtitle,
+      );
+      expectStyle(
+        tester.widget<Text>(find.text('بيانات المريض')),
+        AppTypography.subtitle,
+      );
+
+      final summaryHeader = find.descendant(
+        of: find.byType(ChosenOrderSummaryCard),
+        matching: find.byType(ChosenOrderCardHeader),
+      );
+      final headerTexts = find.descendant(
+        of: summaryHeader,
+        matching: find.byType(Text),
+      );
+      expectStyle(
+        tester.widget<Text>(headerTexts.at(1)),
+        AppTypography.captionSmall,
+      );
+    });
+
+    testWidgets('summary card matches 108x78 image and compact type', (
+      tester,
+    ) async {
+      await pumpChosenPage(tester);
+
+      final summary = find.byType(ChosenOrderSummaryCard);
+      final image = find.descendant(
+        of: summary,
+        matching: find.byType(AppNetworkImage),
+      );
+      expect(tester.getSize(image), const Size(108, 78));
+
+      expectStyle(
+        tester.widget<Text>(find.text('الروشتة المرفقة')),
+        AppTypography.captionSemiBold,
+      );
+      expectStyle(
+        tester.widget<Text>(find.text('صورة واحدة')),
+        AppTypography.captionSmall,
+      );
+      expectStyle(
+        tester.widget<Text>(find.text('عرض الروشتة')),
+        AppTypography.captionSemiBold,
+      );
+
+      final notesBox = find.descendant(
+        of: summary,
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Container &&
+              w.decoration is BoxDecoration &&
+              (w.decoration! as BoxDecoration).color == AppColors.surfaceAccent,
+        ),
+      );
+      expect(
+        tester.widget<Container>(notesBox).padding,
+        const EdgeInsets.all(AppSpacing.sm),
+      );
+      expectStyle(
+        tester.widget<Text>(find.text('ملاحظات')),
+        AppTypography.labelSmall,
+      );
+      final notesBody = find.descendant(
+        of: notesBox,
+        matching: find.byType(Text),
+      );
+      expect(notesBody, findsNWidgets(2));
+      final bodyText = tester.widget<Text>(notesBody.at(1));
+      expectStyle(bodyText, AppTypography.bodyRegular);
+      expect(bodyText.style?.color, AppColors.textSecondary);
+      final notesIcon = find.descendant(
+        of: notesBox,
+        matching: findAppIcon(AppIcons.notes),
+      );
+      expect(tester.widget<AppIcon>(notesIcon).size, AppDimensions.iconXs);
+    });
+
+    testWidgets('chat sheet matches 40 send tile, 42 field and 290 bubbles', (
+      tester,
+    ) async {
+      await pumpChosenPage(tester);
+      await tester.tap(find.byKey(const Key('chosenOpenChat')));
+      await tester.pumpAndSettle();
+
+      final today = find.text('اليوم');
+      expectStyle(tester.widget<Text>(today), AppTypography.captionSmall);
+      final bubbles = find.byType(ChosenOrderChatBubble);
+      expect(bubbles, findsWidgets);
+      expect(
+        tester.getRect(bubbles.first).top - tester.getRect(today).bottom,
+        AppSpacing.xl,
+      );
+
+      final bubbleCount = tester.widgetList(bubbles).length;
+      final bubbleBoxes = find.descendant(
+        of: bubbles,
+        matching: find.byWidgetPredicate(
+          (w) => w is Container && w.constraints?.maxWidth == 290,
+        ),
+      );
+      expect(bubbleBoxes, findsNWidgets(bubbleCount));
+
+      final avatars = find.descendant(
+        of: bubbles,
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Container &&
+              w.decoration is BoxDecoration &&
+              (w.decoration! as BoxDecoration).shape == BoxShape.circle,
+        ),
+      );
+      expect(avatars, findsNWidgets(bubbleCount));
+      for (var i = 0; i < bubbleCount; i++) {
+        expect(tester.getSize(avatars.at(i)), const Size(40, 40));
+      }
+
+      final field = find.byType(TextField);
+      expect(
+        tester.getSize(field).height,
+        closeTo(AppDimensions.fieldHeight, 0.5),
+      );
+      final decoration = tester.widget<TextField>(field).decoration!;
+      expect(decoration.fillColor, AppColors.surfaceApp);
+      expect(
+        decoration.contentPadding,
+        const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 9),
+      );
+
+      final send = find.byKey(const Key('chatSendButton'));
+      expect(
+        tester.widget<AppIconButton>(send).tileSize,
+        AppDimensions.buttonHeightMedium,
+      );
+      final painted = find.descendant(
+        of: send,
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Container &&
+              w.constraints ==
+                  const BoxConstraints.tightFor(width: 40, height: 40),
+        ),
+      );
+      expect(tester.getSize(painted), const Size(40, 40));
+      expect(
+        tester.getRect(field).left - tester.getRect(send).right,
+        AppSpacing.xs,
+      );
+    });
+  });
 }
 
 /// An order whose timeline has no chosen entry yet, so the contact rule
@@ -501,7 +773,9 @@ final class _FailingChatRepository implements PatientRequestRepository {
   Future<Result<ChosenOrder>> advanceOrderStatus(
     String requestId,
     RequestStatus nextStatus,
-  ) => throw UnimplementedError();
+  ) async => const FailureResult<ChosenOrder>(
+    Failure.server(serverMessage: 'تعذر تحديث حالة الطلب'),
+  );
 }
 
 /// A thread longer than the sheet, so only its tail fits on screen.

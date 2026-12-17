@@ -148,9 +148,10 @@ class _ChosenOrderPageState extends State<ChosenOrderPage> {
     final colors = context.appColors;
 
     return ListView(
-      padding: const EdgeInsets.only(top: AppSpacing.md),
+      padding: const EdgeInsets.only(top: AppSpacing.xxl),
       children: <Widget>[
         AppCard(
+          padding: const EdgeInsets.all(AppSpacing.sm),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
@@ -158,7 +159,7 @@ class _ChosenOrderPageState extends State<ChosenOrderPage> {
                 icon: AppIcons.prescription,
                 title: l10n.orderStatusTitle,
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.sm),
               Container(
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
@@ -170,12 +171,12 @@ class _ChosenOrderPageState extends State<ChosenOrderPage> {
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.xl),
         ChosenOrderSummaryCard(
           order: order,
           onViewPrescription: onViewPrescription,
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.xl),
         ChosenOrderPatientCard(
           order: order,
           canRevealContact: canRevealContact,
