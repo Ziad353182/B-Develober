@@ -201,6 +201,56 @@ final class _ManyRequestsRepository implements PatientRequestRepository {
       throw UnimplementedError();
 }
 
+/// Requests whose arrival is minutes, hours and days old, pinning each
+/// relative label the card can show.
+final class _AgedRepository implements PatientRequestRepository {
+  @override
+  Future<Result<List<PatientRequest>>> fetchRequests({
+    RequestStatus? status,
+  }) async {
+    final now = MockPatientRequestRepository.seededNow;
+    PatientRequest request(String id, Duration age) => PatientRequest(
+      id: id,
+      createdAt: now.subtract(age),
+      responseDeadline: now.add(const Duration(minutes: 42)),
+      area: 'مدينة نصر',
+      distanceKm: 1.8,
+      status: RequestStatus.delivered,
+    );
+    return Success(<PatientRequest>[
+      request('req-min', const Duration(minutes: 40)),
+      request('req-hours', const Duration(hours: 5)),
+      request('req-days', const Duration(days: 3)),
+    ]);
+  }
+
+  @override
+  Future<Result<PatientRequest>> fetchRequestDetails(String requestId) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<PharmacistOffer>> sendOffer(PharmacistOffer offer) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<ChosenOrder>> fetchChosenOrder(String requestId) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<ChosenOrder>> advanceOrderStatus(
+    String requestId,
+    RequestStatus nextStatus,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<Result<List<ChatMessage>>> fetchChatMessages(String requestId) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<ChatMessage>> sendChatMessage(String requestId, String body) =>
+      throw UnimplementedError();
+}
+
 /// Never answers until the test completes [gate], so loading stays.
 final class _PendingRepository implements PatientRequestRepository {
   final Completer<Result<List<PatientRequest>>> gate =
@@ -289,9 +339,11 @@ void main() {
   Future<void> pumpListPage(
     WidgetTester tester, {
     ValueChanged<String>? onReviewRequest,
+    double width = 390,
+    double height = 900,
   }) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(390, 900);
+    tester.view.physicalSize = Size(width, height);
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
@@ -351,6 +403,43 @@ void main() {
     expect(size.width, greaterThanOrEqualTo(48), reason: 'chip: $size');
   });
 
+  testWidgets('page metrics match the export at 375', (tester) async {
+    await pumpListPage(tester, width: 375);
+
+    // The router shell owns the 16dp page margin; a second one here doubled it.
+    final scaffold = tester.widget<AppScaffold>(find.byType(AppScaffold));
+    expect(scaffold.applyHorizontalPadding, isFalse);
+
+    Finder chip(String label) =>
+        find.ancestor(of: find.text(label), matching: find.byType(InkWell));
+
+    final all = tester.getRect(chip('الكل'));
+    final newlyAdded = tester.getRect(chip('جديدة'));
+    expect(all.height, AppDimensions.minTapTarget);
+    expect(all.left - newlyAdded.right, AppSpacing.sm);
+
+    // The 32dp painted pill sits inside the 48dp tap target.
+    final paintedPill = find.descendant(
+      of: chip('الكل'),
+      matching: find.byType(Container),
+    );
+    expect(tester.getSize(paintedPill.last).height, 32);
+
+    final cards = find.byType(AppCard);
+    final first = tester.getRect(cards.at(0));
+    final second = tester.getRect(cards.at(1));
+    expect(second.top - first.bottom, AppSpacing.md);
+
+    final review = find.ancestor(
+      of: find.text('راجع الروشتة').first,
+      matching: find.byType(AppButton),
+    );
+    expect(tester.widget<AppButton>(review).size, AppButtonSize.medium);
+
+    final thumbnail = tester.getRect(find.byType(AppNetworkImage).first);
+    expect(thumbnail.size, const Size(48, 52));
+  });
+
   testWidgets('loaded cards show number, area, distance, since and countdown', (
     tester,
   ) async {
@@ -380,11 +469,15 @@ void main() {
     expect(find.text('مصر الجديدة · يبعد 5.1 كم'), findsOneWidget);
     expect(find.text('انتهى وقت الرد'), findsNothing);
 
+    await tester.ensureVisible(find.text('ملغي'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('ملغي'));
     await tester.pumpAndSettle();
     expect(find.text('راجع الروشتة'), findsOneWidget);
     expect(find.text('شبرا · يبعد 2.7 كم'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('الكل'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('الكل'));
     await tester.pumpAndSettle();
     expect(find.text('راجع الروشتة'), findsNWidgets(4));
@@ -439,6 +532,18 @@ void main() {
       // One deadline already past, one expiring exactly now: both are expired.
       expect(find.text('انتهى وقت الرد'), findsNWidgets(2));
       expect(find.textContaining('متبقي'), findsNothing);
+
+      // The 26dp pill hugs its label inside the header Wrap instead of
+      // stretching across the whole card as an empty banner.
+      final badge = find
+          .ancestor(
+            of: find.text('انتهى وقت الرد').first,
+            matching: find.byType(Container),
+          )
+          .first;
+      final badgeSize = tester.getSize(badge);
+      expect(badgeSize.height, 26);
+      expect(badgeSize.width, lessThan(200));
     },
   );
 
@@ -463,6 +568,29 @@ void main() {
     expect(find.textContaining('NaN'), findsNothing);
     expect(find.textContaining('∞'), findsNothing);
     expect(find.textContaining('Infinity'), findsNothing);
+  });
+
+  testWidgets('arrival labels switch from minutes to hours and days', (
+    tester,
+  ) async {
+    await resetDependencies();
+    serviceLocator
+      ..registerSingleton<PatientRequestRepository>(_AgedRepository())
+      ..registerFactory<PatientRequestListCubit>(
+        () => PatientRequestListCubit(
+          serviceLocator<PatientRequestRepository>(),
+          clock: () => MockPatientRequestRepository.seededNow,
+          tickInterval: const Duration(hours: 1),
+        ),
+      );
+
+    await pumpListPage(tester);
+
+    expect(find.text('منذ 40 دقيقة'), findsOneWidget);
+    expect(find.text('منذ 5 ساعات'), findsOneWidget);
+    expect(find.text('منذ 3 أيام'), findsOneWidget);
+    expect(find.textContaining('4320'), findsNothing);
+    expect(find.textContaining('300 دقيقة'), findsNothing);
   });
 
   testWidgets('a long request list builds only the visible cards', (

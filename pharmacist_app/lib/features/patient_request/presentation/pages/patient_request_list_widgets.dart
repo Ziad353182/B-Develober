@@ -24,7 +24,7 @@ class _FilterChipsRow extends StatelessWidget {
       child: Row(
         children: <Widget>[
           for (var i = 0; i < options.length; i++) ...<Widget>[
-            if (i > 0) const SizedBox(width: AppSpacing.xs),
+            if (i > 0) const SizedBox(width: AppSpacing.sm),
             _FilterChip(
               label: options[i].$2,
               selected: options[i].$1 == selected,
@@ -48,6 +48,10 @@ class _FilterChip extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  // Measured from the filter pills in the export; no token sits at 32 or 18.
+  static const double _pillHeight = 32;
+  static const double _pillHorizontalPadding = 18;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
@@ -68,14 +72,17 @@ class _FilterChip extends StatelessWidget {
           ),
           alignment: Alignment.center,
           child: Container(
+            height: _pillHeight,
+            alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.xs,
-              vertical: AppSpacing.xs,
+              horizontal: _pillHorizontalPadding,
             ),
             decoration: BoxDecoration(
               color: selected ? colors.actionPrimary : colors.surfaceWhite,
               borderRadius: AppRadius.pill,
-              border: selected ? null : Border.all(color: colors.borderDefault),
+              border: Border.all(
+                color: selected ? Colors.transparent : colors.borderDefault,
+              ),
             ),
             child: ExcludeSemantics(
               child: Text(
@@ -110,12 +117,27 @@ class _PatientRequestCard extends StatelessWidget {
   final VoidCallback onReview;
 
   // Measured from the card in the design; no size token carries this height.
-  static const double _thumbnailHeight = 56;
+  static const double _thumbnailHeight = 52;
 
   String _countdownText(Duration value) {
     final minutes = value.inMinutes;
     final seconds = value.inSeconds.remainder(60);
     return '$minutes:${seconds.toString().padLeft(2, '0')}';
+  }
+
+  /// Minutes for the first hour, then hours, then days.
+  String _arrivalLabel(BuildContext context, Duration since) {
+    final l10n = context.l10n;
+    if (since.isNegative) {
+      return l10n.requestMinutesAgo(0);
+    }
+    if (since.inMinutes < 60) {
+      return l10n.requestMinutesAgo(since.inMinutes);
+    }
+    if (since.inHours < 24) {
+      return l10n.requestHoursAgo(since.inHours);
+    }
+    return l10n.requestDaysAgo(since.inDays);
   }
 
   @override
@@ -130,6 +152,12 @@ class _PatientRequestCard extends StatelessWidget {
     );
 
     return AppCard(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.sm,
+        AppSpacing.sm,
+        AppSpacing.sm,
+        AppSpacing.xs,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -142,9 +170,7 @@ class _PatientRequestCard extends StatelessWidget {
             runSpacing: AppSpacing.xxs,
             children: <Widget>[
               Text(
-                l10n.requestMinutesAgo(
-                  since.inMinutes < 0 ? 0 : since.inMinutes,
-                ),
+                _arrivalLabel(context, since),
                 style: AppTypography.captionSmall.copyWith(
                   color: colors.textGrey,
                 ),
@@ -182,7 +208,7 @@ class _PatientRequestCard extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       l10n.requestNumberLabel(request.id),
-                      style: AppTypography.subtitleLarge.copyWith(
+                      style: AppTypography.subtitle.copyWith(
                         color: colors.textPrimary,
                       ),
                     ),
@@ -202,6 +228,7 @@ class _PatientRequestCard extends StatelessWidget {
           AppButton.filled(
             label: l10n.requestReviewPrescription,
             onPressed: onReview,
+            size: AppButtonSize.medium,
           ),
         ],
       ),
@@ -223,17 +250,21 @@ class _Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xxs,
-      ),
+      constraints: const BoxConstraints(minHeight: 26),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
       decoration: BoxDecoration(
         color: background,
         borderRadius: AppRadius.pill,
       ),
-      child: Text(
-        label,
-        style: AppTypography.captionSmallSemiBold.copyWith(color: foreground),
+      // widthFactor/heightFactor keep the pill compact inside the header Wrap;
+      // a plain Center/alignment would expand it to the Wrap's full width.
+      child: Center(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: Text(
+          label,
+          style: AppTypography.captionSmallSemiBold.copyWith(color: foreground),
+        ),
       ),
     );
   }

@@ -49,6 +49,9 @@ class _PatientRequestListPageState extends State<PatientRequestListPage> {
 
     return AppScaffold(
       title: l10n.requestsTitle,
+      // The shell's AppScaffold supplies the 16dp page margin; a second
+      // padding here pushed the list to 32dp.
+      applyHorizontalPadding: false,
       body: BlocBuilder<PatientRequestListCubit, PatientRequestListState>(
         bloc: _cubit,
         builder: (context, state) {
@@ -97,7 +100,7 @@ class _PatientRequestListPageState extends State<PatientRequestListPage> {
           itemCount: 3,
           physics: const NeverScrollableScrollPhysics(),
           separatorBuilder: (context, index) =>
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.md),
           itemBuilder: (context, index) {
             final request = _skeletonRequest();
             return _PatientRequestCard(
@@ -114,7 +117,7 @@ class _PatientRequestListPageState extends State<PatientRequestListPage> {
         padding: const EdgeInsets.only(top: AppSpacing.md),
         itemCount: requests.length,
         separatorBuilder: (context, index) =>
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
         itemBuilder: (context, index) => _PatientRequestCard(
           request: requests[index],
           since: _cubit.sinceCreated(requests[index]),
