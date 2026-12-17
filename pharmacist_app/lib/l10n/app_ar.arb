@@ -107,6 +107,22 @@
       }
     }
   },
+  "requestHoursAgo": "{count, plural, =1{منذ ساعة} =2{منذ ساعتين} few{منذ {count} ساعات} many{منذ {count} ساعة} other{منذ {count} ساعة}}",
+  "@requestHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestDaysAgo": "{count, plural, =1{منذ يوم} =2{منذ يومين} few{منذ {count} أيام} many{منذ {count} يوم} other{منذ {count} يوم}}",
+  "@requestDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "requestCountdownBadge": "متبقي {remaining} د",
   "@requestCountdownBadge": {
     "placeholders": {
@@ -215,18 +231,21 @@
   "notificationsTitle": "الإشعارات",
   "notificationsEmptyTitle": "لا توجد إشعارات بعد",
   "notificationsEmptyMessage": "أول ما يوصلك تحديث عن طلباتك أو حسابك، هتلاقيه هنا.",
-  "notificationsUnreadLabel": "لديك {count} إشعارات غير مقروءة",
-  "@notificationsUnreadLabel": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
+  "notificationsFilterAll": "الكل",
+  "notificationsFilterUnread": "غير المقروء",
+  "notificationsFilterRead": "المقروء",
+  "notificationsFilterLabel": "فلترة الإشعارات",
+  "notificationsEmptyUnreadTitle": "لا توجد إشعارات غير مقروءة",
+  "notificationsEmptyUnreadMessage": "قرأت كل الإشعارات. أي تحديث جديد هيظهر هنا.",
+  "notificationsEmptyReadTitle": "لا توجد إشعارات مقروءة",
+  "notificationsEmptyReadMessage": "الإشعارات اللي تفتحها هتظهر هنا.",
   "notificationsPermissionTitle": "إشعارات التطبيق",
   "notificationsPermissionMessage": "فعّل إشعارات التطبيق لتصلك تحديثات الطلبات والرسائل المهمة في وقتها.",
   "notificationsPermissionAction": "تفعيل الإشعارات",
   "notificationsStaleMessage": "عرض الإشعارات المحفوظة. تحقق من اتصالك وحاول مرة أخرى.",
+  "notificationsLoadErrorMessage": "تعذّر تحميل الإشعارات. تحقق من اتصالك وحاول مرة أخرى.",
+  "notificationsMarkReadErrorMessage": "تعذّر تحديد الإشعار كمقروء. حاول مرة أخرى.",
+  "notificationsSkeletonBody": "وصلتك رسالة جديدة الآن. افتحها لقراءة التفاصيل كاملة والرد عليها في الوقت المتاح.",
   "registrationTitle": "تسجيل صيدلية جديدة",
   "registrationSubtitle": "أدخل بيانات الصيدلية. سيتم مراجعتها من الإدارة قبل تفعيل البحث والشراء.",
   "registrationPharmacyNameLabel": "اسم الصيدلية",
@@ -367,5 +386,11 @@
       }
     }
   },
-  "authRecoverySentIllustration": "رسمة توضح استلام طلب استعادة كلمة المرور"
+  "authRecoverySentIllustration": "رسمة توضح استلام طلب استعادة كلمة المرور",
+  "notificationsChannelOrdersName": "الطلبات",
+  "notificationsChannelOrdersDescription": "تحديثات طلبات الروشتات والردود",
+  "notificationsChannelOffersName": "العروض والأسعار",
+  "notificationsChannelOffersDescription": "تغيرات الأسعار والمنتجات المتاحة والعروض",
+  "notificationsChannelAlertsName": "تنبيهات الحساب",
+  "notificationsChannelAlertsDescription": "حالة الحساب وتنبيهات النظام"
 }

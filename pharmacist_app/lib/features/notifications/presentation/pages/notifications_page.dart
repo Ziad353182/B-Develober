@@ -24,6 +24,9 @@ class NotificationDayGroup {
   final List<AppNotification> items;
 }
 
+/// Which slice of the inbox the filter chips show.
+enum _NotificationFilter { all, unread, read }
+
 /// The pharmacist inbox: every notification for the signed-in account.
 ///
 /// The kit cubit owns loading, the list and the unread count; this page
@@ -57,14 +60,17 @@ class NotificationsPage extends StatefulWidget {
   State<NotificationsPage> createState() => _NotificationsPageState();
 }
 
-class _NotificationsPageState extends State<NotificationsPage> {
+class _NotificationsPageState extends State<NotificationsPage>
+    with WidgetsBindingObserver {
   late final NotificationsCubit _cubit;
   late final LocalNotificationService _notificationService;
   NotificationPermissionStatus? _permission;
+  _NotificationFilter _filter = _NotificationFilter.all;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _cubit = widget.cubit ?? serviceLocator<NotificationsCubit>()
       ..load();
     _notificationService =
@@ -75,10 +81,20 @@ class _NotificationsPageState extends State<NotificationsPage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     if (widget.cubit == null) {
       _cubit.close();
     }
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // The user may have granted the permission in system settings; re-read
+    // the status when they return so the banner cannot stay stale.
+    if (state == AppLifecycleState.resumed) {
+      _checkPermission();
+    }
   }
 
   Future<void> _checkPermission() async {
@@ -90,25 +106,44 @@ class _NotificationsPageState extends State<NotificationsPage> {
     } on Object catch (error, stackTrace) {
       // A passive check failure leaves the banner hidden instead of
       // surfacing as an unhandled error from initState.
-      if (serviceLocator.isRegistered<AppLogger>()) {
-        serviceLocator<AppLogger>().warning(
-          'Notification permission check failed',
-          error: error,
-          stackTrace: stackTrace,
-        );
-      }
+      _logWarning(
+        'Notification permission check failed',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  void _logWarning(String message, {Object? error, StackTrace? stackTrace}) {
+    if (serviceLocator.isRegistered<AppLogger>()) {
+      serviceLocator<AppLogger>().warning(
+        message,
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
   Future<void> _onPermissionAction() async {
-    if (_permission == NotificationPermissionStatus.permanentlyDenied) {
-      await _notificationService.openNotificationSettings();
-      return;
-    }
+    try {
+      if (_permission == NotificationPermissionStatus.permanentlyDenied) {
+        final opened = await _notificationService.openNotificationSettings();
+        if (!opened) {
+          _logWarning('Opening notification settings failed');
+        }
+        return;
+      }
 
-    final result = await _notificationService.requestPermission();
-    if (mounted) {
-      setState(() => _permission = result);
+      final result = await _notificationService.requestPermission();
+      if (mounted) {
+        setState(() => _permission = result);
+      }
+    } on Object catch (error, stackTrace) {
+      _logWarning(
+        'Notification permission action failed',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -125,6 +160,23 @@ class _NotificationsPageState extends State<NotificationsPage> {
     }
   }
 
+  void _selectFilter(_NotificationFilter filter) {
+    setState(() => _filter = filter);
+  }
+
+  /// Inbox totals for the filter chips, or null while the counts are unknown.
+  ({int all, int unread, int read})? _filterCounts(NotificationsState state) {
+    return switch (state) {
+      NotificationsLoaded(:final notifications, :final unreadCount) => (
+        all: notifications.length,
+        unread: unreadCount,
+        read: notifications.length - unreadCount,
+      ),
+      NotificationsEmpty() => (all: 0, unread: 0, read: 0),
+      _ => null,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
@@ -134,6 +186,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
         builder: (context, state) {
           final l10n = context.l10n;
           final now = (widget.now ?? DateTime.now)();
+          final counts = _filterCounts(state);
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -142,19 +195,6 @@ class _NotificationsPageState extends State<NotificationsPage> {
                   _permission != NotificationPermissionStatus.granted) ...[
                 const SizedBox(height: AppSpacing.sm),
                 _permissionBanner(context),
-              ],
-              if (state case NotificationsLoaded(:final unreadCount)
-                  when unreadCount > 0) ...[
-                const SizedBox(height: AppSpacing.md),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: _UnreadBadge(
-                    label: l10n.notificationsUnreadLabel(
-                      unreadCount.toString(),
-                    ),
-                    count: unreadCount,
-                  ),
-                ),
               ],
               if (state case NotificationsLoaded(:final isStale)
                   when isStale) ...[
@@ -167,10 +207,16 @@ class _NotificationsPageState extends State<NotificationsPage> {
               if (state is NotificationsMarkAsReadFailed) ...[
                 const SizedBox(height: AppSpacing.sm),
                 AppStatusBanner(
-                  message: state.message,
+                  message: l10n.notificationsMarkReadErrorMessage,
                   status: AppStatus.error,
                 ),
               ],
+              if (counts != null)
+                _FilterChipsRow(
+                  selected: _filter,
+                  counts: counts,
+                  onSelected: _selectFilter,
+                ),
               Expanded(child: _stateBody(context, state, now)),
             ],
           );
@@ -205,22 +251,62 @@ class _NotificationsPageState extends State<NotificationsPage> {
     return switch (state) {
       NotificationsInitial() ||
       NotificationsLoading() => _loadingSkeleton(context),
-      NotificationsEmpty() => _EmptyInbox(
-        title: l10n.notificationsEmptyTitle,
-        message: l10n.notificationsEmptyMessage,
-      ),
-      NotificationsError(:final message) => AppMessageState.error(
+      NotificationsEmpty() => _emptyInbox(context, _filter),
+      NotificationsError() => AppMessageState.error(
         title: l10n.stateErrorTitle,
-        message: message,
+        message: l10n.notificationsLoadErrorMessage,
         actionLabel: l10n.actionRetry,
         onActionPressed: _cubit.load,
       ),
-      NotificationsLoaded(:final notifications) => _loadedList(
+      NotificationsLoaded(:final notifications) => _loadedSection(
         context,
         notifications,
         now,
       ),
     };
+  }
+
+  Widget _loadedSection(
+    BuildContext context,
+    List<AppNotification> notifications,
+    DateTime now,
+  ) {
+    final visible = switch (_filter) {
+      _NotificationFilter.all => notifications,
+      _NotificationFilter.unread =>
+        notifications
+            .where((notification) => !notification.isRead)
+            .toList(growable: false),
+      _NotificationFilter.read =>
+        notifications
+            .where((notification) => notification.isRead)
+            .toList(growable: false),
+    };
+
+    if (visible.isEmpty) {
+      return _emptyInbox(context, _filter);
+    }
+    return _loadedList(context, visible, now);
+  }
+
+  Widget _emptyInbox(BuildContext context, _NotificationFilter filter) {
+    final l10n = context.l10n;
+    final (title, message) = switch (filter) {
+      _NotificationFilter.all => (
+        l10n.notificationsEmptyTitle,
+        l10n.notificationsEmptyMessage,
+      ),
+      _NotificationFilter.unread => (
+        l10n.notificationsEmptyUnreadTitle,
+        l10n.notificationsEmptyUnreadMessage,
+      ),
+      _NotificationFilter.read => (
+        l10n.notificationsEmptyReadTitle,
+        l10n.notificationsEmptyReadMessage,
+      ),
+    };
+
+    return _EmptyInbox(title: title, message: message);
   }
 
   Widget _loadingSkeleton(BuildContext context) {
@@ -238,9 +324,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
             const SizedBox(height: AppSpacing.xs),
         itemBuilder: (context, index) => NotificationTile(
           title: l10n.notificationsTitle,
-          body:
-              'وصلتك رسالة جديدة الآن. افتحها لقراءة التفاصيل كاملة والرد '
-              'عليها في الوقت المتاح.',
+          body: l10n.notificationsSkeletonBody,
           relativeTime: l10n.notificationsJustNow,
           icon: AppIcons.notification,
           iconBackground: AppColors.surfaceGrey,
@@ -448,6 +532,10 @@ DateTime _localDay(DateTime value) {
 class _EmptyInbox extends StatelessWidget {
   const _EmptyInbox({required this.title, required this.message});
 
+  // Measured from the mockup: the explanatory line is capped at 315dp so it
+  // keeps a readable measure on wide screens.
+  static const double _messageMaxWidth = 315;
+
   final String title;
   final String message;
 
@@ -482,10 +570,15 @@ class _EmptyInbox extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: AppTypography.bodyRegular.copyWith(color: colors.textGrey),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _messageMaxWidth),
+              child: Text(
+                message,
+                textAlign: TextAlign.center,
+                style: AppTypography.bodyRegular.copyWith(
+                  color: colors.textGrey,
+                ),
+              ),
             ),
           ],
         ),
@@ -494,29 +587,164 @@ class _EmptyInbox extends StatelessWidget {
   }
 }
 
-/// The unread count, drawn from cubit state and labelled for screen readers.
-class _UnreadBadge extends StatelessWidget {
-  const _UnreadBadge({required this.label, required this.count});
+/// The inbox filter chips: All, Unread and Read with their inbox totals.
+///
+/// Section-local: the row exists only on this screen, so it does not earn a
+/// shared component yet.
+class _FilterChipsRow extends StatelessWidget {
+  const _FilterChipsRow({
+    required this.selected,
+    required this.counts,
+    required this.onSelected,
+  });
 
-  final String label;
-  final int count;
+  final _NotificationFilter selected;
+  final ({int all, int unread, int read}) counts;
+  final ValueChanged<_NotificationFilter> onSelected;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final options = <(_NotificationFilter, String, int)>[
+      (_NotificationFilter.all, l10n.notificationsFilterAll, counts.all),
+      (
+        _NotificationFilter.unread,
+        l10n.notificationsFilterUnread,
+        counts.unread,
+      ),
+      (_NotificationFilter.read, l10n.notificationsFilterRead, counts.read),
+    ];
+
     return Semantics(
-      label: label,
-      child: Container(
-        constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
-        decoration: const BoxDecoration(
-          color: AppColors.actionSecondary,
-          borderRadius: AppRadius.allFull,
+      label: l10n.notificationsFilterLabel,
+      container: true,
+      explicitChildNodes: true,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.only(top: AppSpacing.md),
+        child: Row(
+          children: <Widget>[
+            for (var i = 0; i < options.length; i++) ...<Widget>[
+              if (i > 0) const SizedBox(width: AppSpacing.xs),
+              _FilterChip(
+                label: options[i].$2,
+                count: options[i].$3,
+                selected: options[i].$1 == selected,
+                onTap: () => onSelected(options[i].$1),
+              ),
+            ],
+          ],
         ),
-        child: Text(
-          count > 99 ? '99+' : '$count',
-          textAlign: TextAlign.center,
-          style: AppTypography.captionSmallSemiBold.copyWith(
-            color: AppColors.textOnDark,
+      ),
+    );
+  }
+}
+
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({
+    required this.label,
+    required this.count,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final int count;
+  final bool selected;
+  final VoidCallback onTap;
+
+  // Measured from the chip design; no size token carries these values.
+  static const double _pillMinHeight = 36;
+  static const double _gap = 6;
+  static const double _countSize = 24;
+
+  // A darkening wash and a faint ring on the selected count capsule.
+  static const Color _selectedCountFill = Color(0x380F2B29);
+  static const Color _selectedCountRing = Color(0x1AFFFFFF);
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final countText = count > 99 ? '99+' : '$count';
+
+    return Semantics(
+      container: true,
+      button: true,
+      selected: selected,
+      label: '$label $countText',
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: AppRadius.pill,
+          // The painted pill keeps its 36dp design height; the 48dp floor is
+          // the finger target around it.
+          child: Container(
+            constraints: const BoxConstraints(
+              minWidth: AppDimensions.minTapTarget,
+              minHeight: AppDimensions.minTapTarget,
+            ),
+            alignment: Alignment.center,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: _pillMinHeight),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.sm,
+                _gap,
+                _gap,
+                _gap,
+              ),
+              decoration: BoxDecoration(
+                color: selected ? colors.actionPrimary : colors.surfaceWhite,
+                borderRadius: AppRadius.pill,
+                border: Border.all(
+                  color: selected ? colors.actionPrimary : colors.borderDefault,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    label,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: AppTypography.bodySemiBold.copyWith(
+                      color: selected ? colors.textOnDark : colors.textAccent,
+                    ),
+                  ),
+                  const SizedBox(width: _gap),
+                  Container(
+                    constraints: const BoxConstraints(
+                      minWidth: _countSize,
+                      minHeight: _countSize,
+                    ),
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: _gap),
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? _selectedCountFill
+                          : colors.surfaceAccent,
+                      borderRadius: AppRadius.pill,
+                      border: Border.all(
+                        color: selected
+                            ? _selectedCountRing
+                            : AppColors.primary200,
+                      ),
+                    ),
+                    child: Text(
+                      countText,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: AppTypography.captionSemiBold.copyWith(
+                        color: selected ? colors.textOnDark : colors.textAccent,
+                        fontFeatures: const <FontFeature>[
+                          FontFeature.tabularFigures(),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

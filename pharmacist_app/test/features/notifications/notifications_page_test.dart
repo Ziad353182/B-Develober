@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' show SemanticsAction, Tristate;
 
 import 'package:flutter_notification_kit/flutter_notification_kit.dart';
 import 'package:flutter_notification_kit/src/data/notification_repository_impl.dart';
@@ -140,6 +141,9 @@ final class _FakeNotificationService implements LocalNotificationService {
   NotificationPermissionStatus requestResult =
       NotificationPermissionStatus.granted;
   bool permissionStatusThrows = false;
+  bool requestThrows = false;
+  bool settingsThrows = false;
+  bool settingsResult = true;
 
   @override
   Future<NotificationPermissionStatus> permissionStatus() async {
@@ -152,6 +156,9 @@ final class _FakeNotificationService implements LocalNotificationService {
   @override
   Future<NotificationPermissionStatus> requestPermission() async {
     requestCalls++;
+    if (requestThrows) {
+      throw StateError('permission request unavailable');
+    }
     status = requestResult;
     return status;
   }
@@ -159,7 +166,10 @@ final class _FakeNotificationService implements LocalNotificationService {
   @override
   Future<bool> openNotificationSettings() async {
     settingsCalls++;
-    return true;
+    if (settingsThrows) {
+      throw StateError('settings unavailable');
+    }
+    return settingsResult;
   }
 
   @override
@@ -238,9 +248,86 @@ NotificationsCubit _cubitFor(
   );
 }
 
+Finder _chip(String label) =>
+    find.ancestor(of: find.text(label), matching: find.byType(InkWell));
+
+Finder _chipCount(String label, String count) =>
+    find.descendant(of: _chip(label), matching: find.text(count));
+
+Color? _textColor(WidgetTester tester, String text) =>
+    tester.widget<Text>(find.text(text)).style?.color;
+
+Color? _chipCountColor(WidgetTester tester, String label, String count) =>
+    tester.widget<Text>(_chipCount(label, count)).style?.color;
+
+/// Matches the old orange unread badge fill, not the circular unread dot on a
+/// tile.
+bool _isLegacyUnreadBadgeFill(Widget widget) {
+  if (widget is! Container) {
+    return false;
+  }
+  final decoration = widget.decoration;
+  return decoration is BoxDecoration &&
+      decoration.color == AppColors.actionSecondary &&
+      decoration.shape != BoxShape.circle;
+}
+
+/// The two decorated containers inside a chip: the painted pill first, then
+/// the count capsule.
+List<Container> _chipLayers(WidgetTester tester, String label) => tester
+    .widgetList<Container>(
+      find.descendant(
+        of: _chip(label),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Container &&
+              widget.decoration is BoxDecoration &&
+              (widget.decoration! as BoxDecoration).borderRadius ==
+                  AppRadius.pill,
+        ),
+      ),
+    )
+    .toList();
+
+/// Four items across today and yesterday, half unread and half read.
+List<AppNotification> _mixedReadItems(DateTime now) => <AppNotification>[
+  AppNotification(
+    id: 'unread-today',
+    title: 'Unread today',
+    body: 'Unread item from today.',
+    type: 'system_alert',
+    createdAt: now.subtract(const Duration(hours: 1)),
+  ),
+  AppNotification(
+    id: 'read-today',
+    title: 'Read today',
+    body: 'Read item from today.',
+    type: 'system_alert',
+    createdAt: now.subtract(const Duration(hours: 2)),
+    isRead: true,
+  ),
+  AppNotification(
+    id: 'unread-yesterday',
+    title: 'Unread yesterday',
+    body: 'Unread item from yesterday.',
+    type: 'system_alert',
+    createdAt: now.subtract(const Duration(days: 1)),
+  ),
+  AppNotification(
+    id: 'read-yesterday',
+    title: 'Read yesterday',
+    body: 'Read item from yesterday.',
+    type: 'system_alert',
+    createdAt: now.subtract(const Duration(days: 1, hours: 2)),
+    isRead: true,
+  ),
+];
+
 void main() {
   group('NotificationsPage', () {
-    testWidgets('shows the seeded list with the unread badge', (tester) async {
+    testWidgets('shows the seeded list with filter chips and inbox totals', (
+      tester,
+    ) async {
       final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
       final service = _FakeNotificationService(
         NotificationPermissionStatus.granted,
@@ -261,8 +348,38 @@ void main() {
       final l10n = await loadLocalizations(const Locale('ar'));
       expect(find.byType(NotificationTile), findsWidgets);
       expect(find.text(l10n.notificationsTitle), findsOneWidget);
-      // Three seeded unread items, drawn as the badge count.
-      expect(find.text('3'), findsOneWidget);
+
+      // Six seeded items: three unread and three read.
+      expect(_chipCount(l10n.notificationsFilterAll, '6'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterUnread, '3'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterRead, '3'), findsOneWidget);
+      expect(
+        _textColor(tester, l10n.notificationsFilterAll),
+        AppColors.textOnDark,
+      );
+      expect(
+        _textColor(tester, l10n.notificationsFilterUnread),
+        AppColors.textAccent,
+      );
+      expect(
+        _textColor(tester, l10n.notificationsFilterRead),
+        AppColors.textAccent,
+      );
+      expect(
+        _chipCountColor(tester, l10n.notificationsFilterAll, '6'),
+        AppColors.textOnDark,
+      );
+      expect(
+        _chipCountColor(tester, l10n.notificationsFilterUnread, '3'),
+        AppColors.textAccent,
+      );
+      expect(
+        _chipCountColor(tester, l10n.notificationsFilterRead, '3'),
+        AppColors.textAccent,
+      );
+      // The unread count lives in the Unread chip, not in the removed orange
+      // badge beside the list.
+      expect(find.byWidgetPredicate(_isLegacyUnreadBadgeFill), findsNothing);
     });
 
     testWidgets('tapping a notification marks it read and opens its route', (
@@ -289,8 +406,11 @@ void main() {
       await tester.tap(find.text('طلب روشتة جديد'));
       await tester.pumpAndSettle();
 
+      final l10n = await loadLocalizations(const Locale('ar'));
       expect(opened, <String>['/requests/req-001']);
-      expect(find.text('2'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterAll, '6'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterUnread, '2'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterRead, '4'), findsOneWidget);
     });
 
     testWidgets('an unknown type never navigates', (tester) async {
@@ -365,6 +485,10 @@ void main() {
 
       final l10n = await loadLocalizations(const Locale('ar'));
       expect(find.text(l10n.actionRetry), findsOneWidget);
+      expect(find.text(l10n.notificationsLoadErrorMessage), findsOneWidget);
+      expect(find.text('Could not load notifications.'), findsNothing);
+      // Counts are unknown on error, so the chips stay hidden.
+      expect(find.text(l10n.notificationsFilterAll), findsNothing);
 
       await tester.tap(find.text(l10n.actionRetry));
       await tester.pumpAndSettle();
@@ -398,11 +522,24 @@ void main() {
       expect(find.text(l10n.notificationsPermissionMessage), findsOneWidget);
       expect(service.requestCalls, 0);
 
+      // The permission banner stays above the fixed chip row, which sits
+      // directly above the list.
+      final bannerTop = tester
+          .getTopLeft(find.text(l10n.notificationsPermissionMessage))
+          .dy;
+      final chipsTop = tester
+          .getTopLeft(find.text(l10n.notificationsFilterAll))
+          .dy;
+      final listTop = tester.getTopLeft(find.byType(NotificationTile).first).dy;
+      expect(bannerTop, lessThan(chipsTop));
+      expect(chipsTop, lessThan(listTop));
+
       await tester.tap(find.text(l10n.notificationsPermissionAction));
       await tester.pumpAndSettle();
 
       expect(service.requestCalls, 1);
       expect(find.text(l10n.notificationsPermissionMessage), findsNothing);
+      expect(find.text(l10n.notificationsFilterAll), findsOneWidget);
     });
 
     testWidgets('a permanently denied result opens settings on the next tap', (
@@ -473,6 +610,14 @@ void main() {
       final l10n = await loadLocalizations(const Locale('ar'));
       expect(find.text(l10n.notificationsStaleMessage), findsOneWidget);
       expect(find.text('رسالة محفوظة'), findsOneWidget);
+      // The stale banner sits above the fixed chip row.
+      expect(
+        tester.getTopLeft(find.text(l10n.notificationsStaleMessage)).dy,
+        lessThan(tester.getTopLeft(find.text(l10n.notificationsFilterAll)).dy),
+      );
+      expect(_chipCount(l10n.notificationsFilterAll, '1'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterUnread, '1'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterRead, '0'), findsOneWidget);
     });
 
     testWidgets('a fresh list shows no stale indicator', (tester) async {
@@ -567,14 +712,14 @@ void main() {
       await tester.pumpAndSettle();
 
       // The failure surfaces on the inbox instead of being swallowed.
-      expect(
-        find.text('Could not mark the notification as read.'),
-        findsOneWidget,
-      );
-      expect(find.text('3'), findsOneWidget);
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.text(l10n.notificationsMarkReadErrorMessage), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterAll, '6'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterUnread, '3'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterRead, '3'), findsOneWidget);
     });
 
-    testWidgets('the unread badge caps at 99+ above ninety nine', (
+    testWidgets('the filter counts cap at 99+ above ninety nine', (
       tester,
     ) async {
       final cubit = _cubitFor(_BulkRemote(100));
@@ -594,10 +739,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('99+'), findsOneWidget);
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(_chipCount(l10n.notificationsFilterAll, '99+'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterUnread, '99+'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterRead, '0'), findsOneWidget);
+      expect(find.text('99+'), findsNWidgets(2));
     });
 
-    testWidgets('the unread badge shows the exact count at ninety nine', (
+    testWidgets('the filter counts show the exact count at ninety nine', (
       tester,
     ) async {
       final cubit = _cubitFor(_BulkRemote(99));
@@ -617,7 +766,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('99'), findsOneWidget);
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(_chipCount(l10n.notificationsFilterAll, '99'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterUnread, '99'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterRead, '0'), findsOneWidget);
+      expect(find.text('99'), findsNWidgets(2));
       expect(find.text('99+'), findsNothing);
     });
 
@@ -645,12 +798,21 @@ void main() {
       await tester.tap(find.text('طلب روشتة جديد'));
       await tester.pumpAndSettle();
 
+      // Still unread: the chip counts did not move, and the banner stays
+      // above the chips.
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.text(l10n.notificationsMarkReadErrorMessage), findsOneWidget);
       expect(
         find.text('Could not mark the notification as read.'),
-        findsOneWidget,
+        findsNothing,
       );
-      // Still unread: the badge count did not move.
-      expect(find.text('3'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text(l10n.notificationsMarkReadErrorMessage)).dy,
+        lessThan(tester.getTopLeft(find.text(l10n.notificationsFilterAll)).dy),
+      );
+      expect(_chipCount(l10n.notificationsFilterAll, '6'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterUnread, '3'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterRead, '3'), findsOneWidget);
     });
 
     testWidgets('a passive permanent denial offers settings only', (
@@ -684,6 +846,160 @@ void main() {
       expect(service.requestCalls, 0);
     });
 
+    testWidgets('returning to the app re-checks the permission', (
+      tester,
+    ) async {
+      final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.denied,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(find.text(l10n.notificationsPermissionMessage), findsOneWidget);
+
+      service.status = NotificationPermissionStatus.granted;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.notificationsPermissionMessage), findsNothing);
+      expect(find.text(l10n.notificationsPermissionAction), findsNothing);
+    });
+
+    testWidgets('a failing permission request is logged and keeps the banner', (
+      tester,
+    ) async {
+      final logger = _FakeAppLogger();
+      serviceLocator.registerSingleton<AppLogger>(logger);
+      addTearDown(() => serviceLocator.unregister<AppLogger>());
+
+      final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.denied,
+      )..requestThrows = true;
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      await tester.tap(find.text(l10n.notificationsPermissionAction));
+      await tester.pumpAndSettle();
+
+      expect(logger.warnings, isNotEmpty);
+      expect(find.text(l10n.notificationsPermissionMessage), findsOneWidget);
+    });
+
+    testWidgets('opening settings returning false is logged', (tester) async {
+      final logger = _FakeAppLogger();
+      serviceLocator.registerSingleton<AppLogger>(logger);
+      addTearDown(() => serviceLocator.unregister<AppLogger>());
+
+      final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.permanentlyDenied,
+      )..settingsResult = false;
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      await tester.tap(find.text(l10n.permissionOpenSettings));
+      await tester.pumpAndSettle();
+
+      expect(logger.warnings, isNotEmpty);
+      expect(find.text(l10n.permissionOpenSettings), findsOneWidget);
+    });
+
+    testWidgets('the loading skeleton body is localized', (tester) async {
+      final remote = _PendingRemote();
+      final cubit = _cubitFor(remote);
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+          locale: AppLocalizationConfig.english,
+        ),
+      );
+      await tester.pump();
+
+      final l10n = await loadLocalizations(AppLocalizationConfig.english);
+      expect(find.text(l10n.notificationsSkeletonBody), findsWidgets);
+      expect(
+        find.text(
+          'وصلتك رسالة جديدة الآن. افتحها لقراءة التفاصيل كاملة والرد '
+          'عليها في الوقت المتاح.',
+        ),
+        findsNothing,
+      );
+      remote.gate.complete(const <AppNotification>[]);
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('the empty state message is capped at the design width', (
+      tester,
+    ) async {
+      final cubit = _cubitFor(_EmptyRemote());
+      final service = _FakeNotificationService(
+        NotificationPermissionStatus.granted,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        testHarness(
+          NotificationsPage(
+            cubit: cubit,
+            notificationService: service,
+            onOpenRoute: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final l10n = await loadLocalizations(const Locale('ar'));
+      expect(
+        tester.getSize(find.text(l10n.notificationsEmptyMessage)).width,
+        lessThanOrEqualTo(315),
+      );
+    });
+
     testWidgets('loading shows the skeleton, the empty state shows none', (
       tester,
     ) async {
@@ -706,13 +1022,18 @@ void main() {
       await tester.pump();
 
       expect(find.byType(AppSkeleton), findsOneWidget);
+      final l10n = await loadLocalizations(const Locale('ar'));
+      // Counts are unknown while loading, so the chips stay hidden.
+      expect(find.text(l10n.notificationsFilterAll), findsNothing);
 
       remote.gate.complete(const <AppNotification>[]);
       await tester.pumpAndSettle();
 
-      final l10n = await loadLocalizations(const Locale('ar'));
       expect(find.byType(AppSkeleton), findsNothing);
       expect(find.text(l10n.notificationsEmptyTitle), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterAll, '0'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterUnread, '0'), findsOneWidget);
+      expect(_chipCount(l10n.notificationsFilterRead, '0'), findsOneWidget);
     });
 
     testWidgets('error shows no skeleton and retry returns to it', (
@@ -993,6 +1314,527 @@ void main() {
       expect(find.text(l10n.notificationsEmptyMessage), findsOneWidget);
     });
 
+    group('filter chips', () {
+      testWidgets(
+        'filter by unread, read and all while counts stay inbox totals',
+        (tester) async {
+          final now = DateTime(2026, 12, 16, 10);
+          final cubit = _cubitFor(_FixedRemote(_mixedReadItems(now)));
+          final service = _FakeNotificationService(
+            NotificationPermissionStatus.granted,
+          );
+          addTearDown(cubit.close);
+
+          await tester.pumpWidget(
+            testHarness(
+              NotificationsPage(
+                cubit: cubit,
+                notificationService: service,
+                onOpenRoute: (_) {},
+                now: () => now,
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          final l10n = await loadLocalizations(const Locale('ar'));
+          final all = l10n.notificationsFilterAll;
+          final unread = l10n.notificationsFilterUnread;
+          final read = l10n.notificationsFilterRead;
+
+          expect(find.byType(NotificationTile), findsNWidgets(4));
+          expect(find.text(l10n.notificationsToday), findsOneWidget);
+          expect(find.text(l10n.notificationsYesterday), findsOneWidget);
+          expect(_chipCount(all, '4'), findsOneWidget);
+          expect(_chipCount(unread, '2'), findsOneWidget);
+          expect(_chipCount(read, '2'), findsOneWidget);
+
+          await tester.tap(find.text(unread));
+          await tester.pumpAndSettle();
+
+          expect(find.text('Unread today'), findsOneWidget);
+          expect(find.text('Unread yesterday'), findsOneWidget);
+          expect(find.text('Read today'), findsNothing);
+          expect(find.text('Read yesterday'), findsNothing);
+          expect(find.text(l10n.notificationsToday), findsOneWidget);
+          expect(find.text(l10n.notificationsYesterday), findsOneWidget);
+          // Totals still describe the whole inbox, not the filtered list.
+          expect(_chipCount(all, '4'), findsOneWidget);
+          expect(_chipCount(unread, '2'), findsOneWidget);
+          expect(_chipCount(read, '2'), findsOneWidget);
+          expect(_textColor(tester, unread), AppColors.textOnDark);
+          expect(_textColor(tester, all), AppColors.textAccent);
+          expect(_chipCountColor(tester, unread, '2'), AppColors.textOnDark);
+
+          await tester.tap(find.text(read));
+          await tester.pumpAndSettle();
+
+          expect(find.text('Read today'), findsOneWidget);
+          expect(find.text('Read yesterday'), findsOneWidget);
+          expect(find.text('Unread today'), findsNothing);
+          expect(find.text('Unread yesterday'), findsNothing);
+          expect(find.text(l10n.notificationsToday), findsOneWidget);
+          expect(find.text(l10n.notificationsYesterday), findsOneWidget);
+          expect(_chipCount(all, '4'), findsOneWidget);
+          expect(_chipCount(unread, '2'), findsOneWidget);
+          expect(_chipCount(read, '2'), findsOneWidget);
+          expect(_textColor(tester, read), AppColors.textOnDark);
+          expect(_textColor(tester, unread), AppColors.textAccent);
+
+          await tester.tap(find.text(all));
+          await tester.pumpAndSettle();
+
+          expect(find.byType(NotificationTile), findsNWidgets(4));
+          expect(_textColor(tester, all), AppColors.textOnDark);
+          expect(_textColor(tester, read), AppColors.textAccent);
+        },
+      );
+
+      testWidgets(
+        'reading the last unread item in the unread filter empties it',
+        (tester) async {
+          final now = DateTime(2026, 12, 16, 10);
+          final cubit = _cubitFor(
+            _FixedRemote(<AppNotification>[
+              AppNotification(
+                id: 'unread-today',
+                title: 'Unread today',
+                body: 'Unread item from today.',
+                type: 'system_alert',
+                createdAt: now.subtract(const Duration(minutes: 30)),
+              ),
+              AppNotification(
+                id: 'read-today',
+                title: 'Read today',
+                body: 'Read item from today.',
+                type: 'system_alert',
+                createdAt: now.subtract(const Duration(hours: 2)),
+                isRead: true,
+              ),
+            ]),
+          );
+          final service = _FakeNotificationService(
+            NotificationPermissionStatus.granted,
+          );
+          addTearDown(cubit.close);
+
+          await tester.pumpWidget(
+            testHarness(
+              NotificationsPage(
+                cubit: cubit,
+                notificationService: service,
+                onOpenRoute: (_) {},
+                now: () => now,
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          final l10n = await loadLocalizations(const Locale('ar'));
+          final unread = l10n.notificationsFilterUnread;
+
+          await tester.tap(find.text(unread));
+          await tester.pumpAndSettle();
+
+          expect(find.byType(NotificationTile), findsOneWidget);
+          expect(find.text('Unread today'), findsOneWidget);
+          expect(_chipCount(l10n.notificationsFilterAll, '2'), findsOneWidget);
+          expect(_chipCount(unread, '1'), findsOneWidget);
+          expect(_chipCount(l10n.notificationsFilterRead, '1'), findsOneWidget);
+
+          await tester.tap(find.text('Unread today'));
+          await tester.pumpAndSettle();
+
+          expect(find.byType(NotificationTile), findsNothing);
+          expect(find.byKey(notificationsEmptyIllustrationKey), findsOneWidget);
+          expect(find.text(l10n.notificationsEmptyUnreadTitle), findsOneWidget);
+          expect(
+            find.text(l10n.notificationsEmptyUnreadMessage),
+            findsOneWidget,
+          );
+          // The Unread chip stays selected on its new zero count.
+          expect(_textColor(tester, unread), AppColors.textOnDark);
+          expect(_chipCountColor(tester, unread, '0'), AppColors.textOnDark);
+          expect(_chipCount(l10n.notificationsFilterAll, '2'), findsOneWidget);
+          expect(_chipCount(unread, '0'), findsOneWidget);
+          expect(_chipCount(l10n.notificationsFilterRead, '2'), findsOneWidget);
+
+          await tester.tap(find.text(l10n.notificationsFilterRead));
+          await tester.pumpAndSettle();
+
+          expect(find.byType(NotificationTile), findsNWidgets(2));
+          expect(find.text('Unread today'), findsOneWidget);
+          expect(find.text('Read today'), findsOneWidget);
+        },
+      );
+
+      testWidgets('shows the unread empty state when every item is read', (
+        tester,
+      ) async {
+        final now = DateTime(2026, 12, 16, 10);
+        final cubit = _cubitFor(
+          _FixedRemote(<AppNotification>[
+            AppNotification(
+              id: 'read-1',
+              title: 'Read one',
+              body: 'First read item.',
+              type: 'system_alert',
+              createdAt: now.subtract(const Duration(hours: 1)),
+              isRead: true,
+            ),
+            AppNotification(
+              id: 'read-2',
+              title: 'Read two',
+              body: 'Second read item.',
+              type: 'system_alert',
+              createdAt: now.subtract(const Duration(hours: 3)),
+              isRead: true,
+            ),
+          ]),
+        );
+        final service = _FakeNotificationService(
+          NotificationPermissionStatus.granted,
+        );
+        addTearDown(cubit.close);
+
+        await tester.pumpWidget(
+          testHarness(
+            NotificationsPage(
+              cubit: cubit,
+              notificationService: service,
+              onOpenRoute: (_) {},
+              now: () => now,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final l10n = await loadLocalizations(const Locale('ar'));
+        expect(_chipCount(l10n.notificationsFilterAll, '2'), findsOneWidget);
+        expect(_chipCount(l10n.notificationsFilterUnread, '0'), findsOneWidget);
+        expect(_chipCount(l10n.notificationsFilterRead, '2'), findsOneWidget);
+
+        await tester.tap(find.text(l10n.notificationsFilterUnread));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(NotificationTile), findsNothing);
+        expect(find.byKey(notificationsEmptyIllustrationKey), findsOneWidget);
+        expect(find.text(l10n.notificationsEmptyUnreadTitle), findsOneWidget);
+        expect(find.text(l10n.notificationsEmptyUnreadMessage), findsOneWidget);
+        expect(
+          _textColor(tester, l10n.notificationsFilterUnread),
+          AppColors.textOnDark,
+        );
+        expect(
+          _chipCountColor(tester, l10n.notificationsFilterUnread, '0'),
+          AppColors.textOnDark,
+        );
+
+        await tester.tap(find.text(l10n.notificationsFilterRead));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(NotificationTile), findsNWidgets(2));
+        expect(find.text(l10n.notificationsEmptyUnreadTitle), findsNothing);
+        expect(
+          _textColor(tester, l10n.notificationsFilterRead),
+          AppColors.textOnDark,
+        );
+      });
+
+      testWidgets('empty inbox chips show approved Arabic copy per filter', (
+        tester,
+      ) async {
+        final cubit = _cubitFor(_EmptyRemote());
+        final service = _FakeNotificationService(
+          NotificationPermissionStatus.granted,
+        );
+        addTearDown(cubit.close);
+
+        await tester.pumpWidget(
+          testHarness(
+            NotificationsPage(
+              cubit: cubit,
+              notificationService: service,
+              onOpenRoute: (_) {},
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('الكل'), findsOneWidget);
+        expect(find.text('غير المقروء'), findsOneWidget);
+        expect(find.text('المقروء'), findsOneWidget);
+        expect(find.text('0'), findsNWidgets(3));
+        expect(find.text('لا توجد إشعارات بعد'), findsOneWidget);
+        expect(
+          find.text('أول ما يوصلك تحديث عن طلباتك أو حسابك، هتلاقيه هنا.'),
+          findsOneWidget,
+        );
+        expect(_textColor(tester, 'الكل'), AppColors.textOnDark);
+
+        await tester.tap(find.text('غير المقروء'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('لا توجد إشعارات غير مقروءة'), findsOneWidget);
+        expect(
+          find.text('قرأت كل الإشعارات. أي تحديث جديد هيظهر هنا.'),
+          findsOneWidget,
+        );
+        expect(find.text('لا توجد إشعارات بعد'), findsNothing);
+        expect(find.byKey(notificationsEmptyIllustrationKey), findsOneWidget);
+        expect(_textColor(tester, 'غير المقروء'), AppColors.textOnDark);
+        expect(_textColor(tester, 'الكل'), AppColors.textAccent);
+
+        await tester.tap(find.text('المقروء'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('لا توجد إشعارات مقروءة'), findsOneWidget);
+        expect(find.text('الإشعارات اللي تفتحها هتظهر هنا.'), findsOneWidget);
+        expect(find.text('لا توجد إشعارات غير مقروءة'), findsNothing);
+        expect(_textColor(tester, 'المقروء'), AppColors.textOnDark);
+        expect(_textColor(tester, 'غير المقروء'), AppColors.textAccent);
+        expect(find.text('0'), findsNWidgets(3));
+
+        await tester.tap(find.text('الكل'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('لا توجد إشعارات بعد'), findsOneWidget);
+        expect(find.byKey(notificationsEmptyIllustrationKey), findsOneWidget);
+        expect(_textColor(tester, 'الكل'), AppColors.textOnDark);
+      });
+
+      testWidgets('empty inbox chips show approved English copy per filter', (
+        tester,
+      ) async {
+        final cubit = _cubitFor(_EmptyRemote());
+        final service = _FakeNotificationService(
+          NotificationPermissionStatus.granted,
+        );
+        addTearDown(cubit.close);
+
+        await tester.pumpWidget(
+          testHarness(
+            NotificationsPage(
+              cubit: cubit,
+              notificationService: service,
+              onOpenRoute: (_) {},
+            ),
+            locale: AppLocalizationConfig.english,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('All'), findsOneWidget);
+        expect(find.text('Unread'), findsOneWidget);
+        expect(find.text('Read'), findsOneWidget);
+        expect(find.text('0'), findsNWidgets(3));
+        expect(find.text('No notifications yet'), findsOneWidget);
+        expect(
+          find.text('Updates about your orders or account will appear here.'),
+          findsOneWidget,
+        );
+        expect(_textColor(tester, 'All'), AppColors.textOnDark);
+
+        await tester.tap(find.text('Unread'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('No unread notifications'), findsOneWidget);
+        expect(
+          find.text("You're all caught up. New updates will appear here."),
+          findsOneWidget,
+        );
+        expect(find.text('No notifications yet'), findsNothing);
+        expect(find.byKey(notificationsEmptyIllustrationKey), findsOneWidget);
+        expect(_textColor(tester, 'Unread'), AppColors.textOnDark);
+        expect(_textColor(tester, 'All'), AppColors.textAccent);
+
+        await tester.tap(find.text('Read'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('No read notifications'), findsOneWidget);
+        expect(
+          find.text('Notifications you open will appear here.'),
+          findsOneWidget,
+        );
+        expect(find.text('No unread notifications'), findsNothing);
+        expect(_textColor(tester, 'Read'), AppColors.textOnDark);
+        expect(_textColor(tester, 'Unread'), AppColors.textAccent);
+
+        await tester.tap(find.text('All'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('No notifications yet'), findsOneWidget);
+      });
+
+      testWidgets('chips keep a full 48dp tap target and approved tokens', (
+        tester,
+      ) async {
+        final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+        final service = _FakeNotificationService(
+          NotificationPermissionStatus.granted,
+        );
+        addTearDown(cubit.close);
+
+        await tester.pumpWidget(
+          testHarness(
+            NotificationsPage(
+              cubit: cubit,
+              notificationService: service,
+              onOpenRoute: (_) {},
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final l10n = await loadLocalizations(const Locale('ar'));
+        final all = l10n.notificationsFilterAll;
+        final unread = l10n.notificationsFilterUnread;
+        final read = l10n.notificationsFilterRead;
+
+        for (final label in <String>[all, unread, read]) {
+          final size = tester.getSize(_chip(label));
+          expect(size.height, greaterThanOrEqualTo(48), reason: label);
+          expect(size.width, greaterThanOrEqualTo(48), reason: label);
+        }
+
+        final selectedLayers = _chipLayers(tester, all);
+        expect(selectedLayers, hasLength(2));
+        final selectedPill = selectedLayers.first;
+        final selectedCapsule = selectedLayers.last;
+        final selectedPillDecoration =
+            selectedPill.decoration! as BoxDecoration;
+        expect(selectedPillDecoration.color, AppColors.actionPrimary);
+        expect(selectedPillDecoration.borderRadius, AppRadius.pill);
+        expect(
+          (selectedPillDecoration.border! as Border).top.color,
+          AppColors.actionPrimary,
+        );
+        expect(selectedPill.constraints, const BoxConstraints(minHeight: 36));
+        expect(
+          selectedPill.padding,
+          const EdgeInsetsDirectional.fromSTEB(12, 6, 6, 6),
+        );
+        final selectedCapsuleDecoration =
+            selectedCapsule.decoration! as BoxDecoration;
+        expect(selectedCapsuleDecoration.color, const Color(0x380F2B29));
+        expect(selectedCapsuleDecoration.borderRadius, AppRadius.pill);
+        expect(
+          (selectedCapsuleDecoration.border! as Border).top.color,
+          const Color(0x1AFFFFFF),
+        );
+        expect(
+          selectedCapsule.constraints,
+          const BoxConstraints(minWidth: 24, minHeight: 24),
+        );
+        expect(
+          selectedCapsule.padding,
+          const EdgeInsets.symmetric(horizontal: 6),
+        );
+
+        final unselectedLayers = _chipLayers(tester, unread);
+        expect(unselectedLayers, hasLength(2));
+        final unselectedPillDecoration =
+            unselectedLayers.first.decoration! as BoxDecoration;
+        expect(unselectedPillDecoration.color, AppColors.surfaceWhite);
+        expect(
+          (unselectedPillDecoration.border! as Border).top.color,
+          AppColors.borderDefault,
+        );
+        final unselectedCapsuleDecoration =
+            unselectedLayers.last.decoration! as BoxDecoration;
+        expect(unselectedCapsuleDecoration.color, AppColors.surfaceAccent);
+        expect(
+          (unselectedCapsuleDecoration.border! as Border).top.color,
+          AppColors.primary200,
+        );
+
+        final labelStyle = tester.widget<Text>(find.text(all)).style!;
+        expect(labelStyle.fontSize, 13);
+        expect(labelStyle.fontWeight, FontWeight.w600);
+        final countStyle = tester.widget<Text>(_chipCount(all, '6')).style!;
+        expect(countStyle.fontSize, 12);
+        expect(countStyle.fontWeight, FontWeight.w600);
+      });
+
+      testWidgets('chips expose grouped semantics with counts and selection', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        final cubit = _cubitFor(MockPharmacistNotificationRemoteDataSource());
+        final service = _FakeNotificationService(
+          NotificationPermissionStatus.granted,
+        );
+        addTearDown(cubit.close);
+
+        await tester.pumpWidget(
+          testHarness(
+            NotificationsPage(
+              cubit: cubit,
+              notificationService: service,
+              onOpenRoute: (_) {},
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final l10n = await loadLocalizations(const Locale('ar'));
+        final all = l10n.notificationsFilterAll;
+        final unread = l10n.notificationsFilterUnread;
+        final read = l10n.notificationsFilterRead;
+
+        expect(
+          find.bySemanticsLabel(l10n.notificationsFilterLabel),
+          findsOneWidget,
+        );
+        expect(find.bySemanticsLabel('$all 6'), findsOneWidget);
+        expect(find.bySemanticsLabel('$unread 3'), findsOneWidget);
+        expect(find.bySemanticsLabel('$read 3'), findsOneWidget);
+
+        final allNode = tester.getSemantics(find.bySemanticsLabel('$all 6'));
+        expect(allNode.flagsCollection.isButton, isTrue);
+        expect(allNode.flagsCollection.isSelected, Tristate.isTrue);
+        expect(
+          allNode.getSemanticsData().hasAction(SemanticsAction.tap),
+          isTrue,
+        );
+        final unreadNode = tester.getSemantics(
+          find.bySemanticsLabel('$unread 3'),
+        );
+        expect(unreadNode.flagsCollection.isButton, isTrue);
+        expect(unreadNode.flagsCollection.isSelected, Tristate.isFalse);
+
+        await tester.tap(find.text(unread));
+        await tester.pumpAndSettle();
+
+        expect(
+          tester
+              .getSemantics(find.bySemanticsLabel('$unread 3'))
+              .flagsCollection
+              .isSelected,
+          Tristate.isTrue,
+        );
+        expect(
+          tester
+              .getSemantics(find.bySemanticsLabel('$all 6'))
+              .flagsCollection
+              .isSelected,
+          Tristate.isFalse,
+        );
+
+        await tester.tap(find.text(all));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('طلب روشتة جديد'));
+        await tester.pumpAndSettle();
+
+        expect(find.bySemanticsLabel('$all 6'), findsOneWidget);
+        expect(find.bySemanticsLabel('$unread 2'), findsOneWidget);
+        expect(find.bySemanticsLabel('$read 4'), findsOneWidget);
+        expect(find.bySemanticsLabel('$unread 3'), findsNothing);
+
+        semantics.dispose();
+      });
+    });
+
     testWidgets('walks loaded, empty and loading states at 320 to tablet', (
       tester,
     ) async {
@@ -1041,6 +1883,21 @@ void main() {
           expect(tester.takeException(), isNull, reason: '$label loaded');
           expect(find.byType(NotificationTile), findsWidgets, reason: label);
           expect(find.text(l10n.notificationsToday), findsOneWidget);
+          expect(
+            _chipCount(l10n.notificationsFilterAll, '6'),
+            findsOneWidget,
+            reason: label,
+          );
+          expect(
+            _chipCount(l10n.notificationsFilterUnread, '3'),
+            findsOneWidget,
+            reason: label,
+          );
+          expect(
+            _chipCount(l10n.notificationsFilterRead, '3'),
+            findsOneWidget,
+            reason: label,
+          );
 
           final emptyCubit = _cubitFor(_EmptyRemote());
           addTearDown(emptyCubit.close);
@@ -1063,6 +1920,21 @@ void main() {
           expect(tester.takeException(), isNull, reason: '$label empty');
           expect(find.text(l10n.notificationsEmptyTitle), findsOneWidget);
           expect(find.byKey(notificationsEmptyIllustrationKey), findsOneWidget);
+          expect(
+            _chipCount(l10n.notificationsFilterAll, '0'),
+            findsOneWidget,
+            reason: label,
+          );
+          expect(
+            _chipCount(l10n.notificationsFilterUnread, '0'),
+            findsOneWidget,
+            reason: label,
+          );
+          expect(
+            _chipCount(l10n.notificationsFilterRead, '0'),
+            findsOneWidget,
+            reason: label,
+          );
 
           final pending = _PendingRemote();
           final loadingCubit = _cubitFor(pending);
@@ -1085,6 +1957,11 @@ void main() {
           await tester.pump();
           expect(tester.takeException(), isNull, reason: '$label loading');
           expect(find.byType(AppSkeleton), findsOneWidget);
+          expect(
+            find.text(l10n.notificationsFilterAll),
+            findsNothing,
+            reason: '$label loading chips',
+          );
           pending.gate.complete(const <AppNotification>[]);
           await tester.pumpAndSettle();
         }

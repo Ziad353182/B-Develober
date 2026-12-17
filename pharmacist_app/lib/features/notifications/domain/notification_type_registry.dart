@@ -1,4 +1,9 @@
+import 'dart:ui';
+
 import 'package:flutter_notification_kit/flutter_notification_kit.dart';
+
+import '../../../core/localization/app_localization_config.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 /// The pharmacist app's notification types, channels and provisional routes.
 ///
@@ -38,23 +43,27 @@ abstract final class NotificationTypeRegistry {
     'system_alert': alertsChannelId,
   };
 
-  static const List<NotificationChannelConfig> channels =
+  /// The channels with their visible text in [locale].
+  ///
+  /// Android shows these names and descriptions in the system notification
+  /// settings, so they follow the app language like the rest of the interface.
+  static List<NotificationChannelConfig> channelsFor(AppLocalizations l10n) =>
       <NotificationChannelConfig>[
         NotificationChannelConfig(
           id: ordersChannelId,
-          name: 'الطلبات',
-          description: 'تحديثات طلبات الروشتات والردود',
+          name: l10n.notificationsChannelOrdersName,
+          description: l10n.notificationsChannelOrdersDescription,
           importance: NotificationImportance.high,
         ),
         NotificationChannelConfig(
           id: offersChannelId,
-          name: 'العروض والأسعار',
-          description: 'تغيرات الأسعار والمنتجات المتاحة والعروض',
+          name: l10n.notificationsChannelOffersName,
+          description: l10n.notificationsChannelOffersDescription,
         ),
         NotificationChannelConfig(
           id: alertsChannelId,
-          name: 'تنبيهات الحساب',
-          description: 'حالة الحساب وتنبيهات النظام',
+          name: l10n.notificationsChannelAlertsName,
+          description: l10n.notificationsChannelAlertsDescription,
           importance: NotificationImportance.high,
         ),
       ];
@@ -62,12 +71,14 @@ abstract final class NotificationTypeRegistry {
   /// Builds the kit configuration for this app.
   ///
   /// Scheduling stays disabled (the backend owns timing), retention defaults
-  /// to 30 days and stays configurable through [retention].
+  /// to 30 days and stays configurable through [retention]. Channels are
+  /// created with the text of [locale], which defaults to Arabic.
   static NotificationKitConfig kitConfig({
     Duration retention = NotificationKitConfig.defaultCacheMaxAge,
+    Locale locale = AppLocalizationConfig.fallbackLocale,
   }) => NotificationKitConfig(
     androidIcon: 'ic_launcher',
-    channels: channels,
+    channels: channelsFor(lookupAppLocalizations(locale)),
     defaultChannelId: ordersChannelId,
     schedulingEnabled: false,
     channelByType: channelByType,
