@@ -103,9 +103,11 @@ class AppIconButton extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: Semantics(
+        container: true,
         button: true,
         enabled: isEnabled,
         label: tooltip,
+        onTap: isEnabled ? onPressed : null,
         child: ExcludeSemantics(
           child: InkResponse(
             onTap: onPressed,
