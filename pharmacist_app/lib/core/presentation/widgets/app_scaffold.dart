@@ -24,6 +24,7 @@ class AppScaffold extends StatelessWidget {
     this.bottomBar,
     this.bottomBarFullBleed = false,
     this.showBackButton = true,
+    this.backIcon = AppIcons.backArrow,
     this.onBack,
     this.backgroundColor,
     this.applyHorizontalPadding = true,
@@ -54,6 +55,10 @@ class AppScaffold extends StatelessWidget {
   final bool bottomBarFullBleed;
 
   final bool showBackButton;
+
+  /// Glyph of the default back button. The shared header uses the stem arrow;
+  /// a screen whose design draws a chevron overrides it.
+  final AppIconData backIcon;
 
   /// Overrides what the back button does — for a form that must confirm before
   /// discarding what the pharmacist typed.
@@ -165,8 +170,7 @@ class AppScaffold extends StatelessWidget {
                   AppIconButton(
                     // The glyph is marked directional, so it flips in Arabic.
                     // The drawn back control is a bordered circle on white.
-                    icon: AppIcons.back,
-                    iconSize: AppDimensions.headerBackIconSize,
+                    icon: backIcon,
                     tileSize: AppDimensions.headerBackTileSize,
                     tooltip: MaterialLocalizations.of(context)
                         .backButtonTooltip,

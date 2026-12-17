@@ -92,11 +92,9 @@ class ChosenOrderChatSheetState extends State<ChosenOrderChatSheet> {
           Text(
             l10n.chatToday,
             textAlign: TextAlign.center,
-            style: AppTypography.captionRegular.copyWith(
-              color: colors.textGrey,
-            ),
+            style: AppTypography.captionSmall.copyWith(color: colors.textGrey),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.xl),
           Expanded(
             child: BlocBuilder<ChosenOrderCubit, ChosenOrderState>(
               builder: (context, state) {
@@ -163,7 +161,12 @@ class ChosenOrderChatSheetState extends State<ChosenOrderChatSheet> {
                   decoration: InputDecoration(
                     hintText: l10n.chatInputHint,
                     filled: true,
-                    fillColor: colors.surfaceWhite,
+                    fillColor: colors.surfaceApp,
+                    // 24 pt line + 2×9 padding = the design's 42 field.
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: 9,
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: AppRadius.pill,
                       borderSide: BorderSide(color: colors.borderDefault),
@@ -179,11 +182,12 @@ class ChosenOrderChatSheetState extends State<ChosenOrderChatSheet> {
                   ),
                 ),
               ),
-              const SizedBox(width: AppSpacing.sm),
+              const SizedBox(width: AppSpacing.xs),
               AppIconButton(
                 key: const Key('chatSendButton'),
                 icon: AppIcons.send,
                 tooltip: l10n.chatSendTooltip,
+                tileSize: AppDimensions.buttonHeightMedium,
                 backgroundColor: colors.actionPrimary,
                 iconColor: colors.textOnDark,
                 onPressed: _canSend && !_sending ? _send : null,

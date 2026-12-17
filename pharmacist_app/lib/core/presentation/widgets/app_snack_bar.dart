@@ -19,31 +19,32 @@ import 'media/app_animated_status_icon.dart';
 /// must respond to belongs in `AppStatusBanner` or a dialog — a message that
 /// disappears after four seconds is a message that can be missed.
 abstract final class AppSnackBar {
-  static void success(BuildContext context, String message) =>
-      _show(context, message: message, status: AppStatus.success);
+  static void success(BuildContext context, String message) {
+    _show(context, message: message, status: AppStatus.success);
+  }
 
-  static void info(BuildContext context, String message) =>
-      _show(context, message: message, status: AppStatus.info);
+  static void info(BuildContext context, String message) {
+    _show(context, message: message, status: AppStatus.info);
+  }
 
-  static void error(BuildContext context, String message) =>
-      _show(context, message: message, status: AppStatus.error);
+  static void error(BuildContext context, String message) {
+    _show(context, message: message, status: AppStatus.error);
+  }
 
   /// The offline toast: unlike the four-second confirmations above it stays
-  /// until [hide] clears it, because it reports a state, not an event.
-  static void offline(BuildContext context, String message) => _show(
+  /// until its controller closes it, because it reports a state, not an event.
+  static ScaffoldFeatureController<SnackBar, SnackBarClosedReason> offline(
+    BuildContext context,
+    String message,
+  ) => _show(
     context,
     message: message,
     status: AppStatus.warning,
     icon: AppIcons.offline,
     // No indefinite duration exists; ten years outlives any session, and
-    // recovery hides the toast explicitly.
+    // recovery closes the toast explicitly.
     duration: const Duration(days: 3650),
   );
-
-  /// Clears whatever is on screen, the counterpart [offline] is hidden with
-  /// when the connection comes back.
-  static void hide(BuildContext context) =>
-      ScaffoldMessenger.of(context).removeCurrentSnackBar();
 
   /// Reports a [Failure], preferring the backend's own message.
   ///
@@ -69,7 +70,7 @@ abstract final class AppSnackBar {
     );
   }
 
-  static void _show(
+  static ScaffoldFeatureController<SnackBar, SnackBarClosedReason> _show(
     BuildContext context, {
     required String message,
     required AppStatus status,
@@ -78,42 +79,42 @@ abstract final class AppSnackBar {
     AppIconData? icon,
     Duration? duration,
   }) {
-    ScaffoldMessenger.of(context)
+    final messenger = ScaffoldMessenger.of(context)
       // See the class comment: replace rather than queue.
-      ..removeCurrentSnackBar()
-      // The four seconds `AppDurations.snackBar` records, unless the caller
-      // asked for a state instead of an event (the offline toast).
-      ..showSnackBar(
-        SnackBar(
-          duration: duration ?? AppDurations.snackBar,
-          content: Row(
-            children: <Widget>[
-              // Animated for the same reason the banner's glyph is: a snack
-              // bar arrives while the pharmacist is looking somewhere else,
-              // and the motion is what brings the eye to it.
-              AppAnimatedStatusIcon(status: status, icon: icon),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: Text(
-                  message,
-                  style: AppTypography.bodyRegular.copyWith(
-                    color: context.appColors.textOnDark,
-                  ),
+      ..removeCurrentSnackBar();
+    // The four seconds `AppDurations.snackBar` records, unless the caller
+    // asked for a state instead of an event (the offline toast).
+    return messenger.showSnackBar(
+      SnackBar(
+        duration: duration ?? AppDurations.snackBar,
+        content: Row(
+          children: <Widget>[
+            // Animated for the same reason the banner's glyph is: a snack
+            // bar arrives while the pharmacist is looking somewhere else,
+            // and the motion is what brings the eye to it.
+            AppAnimatedStatusIcon(status: status, icon: icon),
+            const SizedBox(width: AppSpacing.xs),
+            Expanded(
+              child: Text(
+                message,
+                style: AppTypography.bodyRegular.copyWith(
+                  color: context.appColors.textOnDark,
                 ),
               ),
-            ],
-          ),
-          action: actionLabel == null || onActionPressed == null
-              ? null
-              : SnackBarAction(
-                  label: actionLabel,
-                  // A primitive the design references directly here: the
-                  // action sits on Material's dark snack bar ground, where no
-                  // semantic token applies.
-                  textColor: AppColors.primary200,
-                  onPressed: onActionPressed,
-                ),
+            ),
+          ],
         ),
-      );
+        action: actionLabel == null || onActionPressed == null
+            ? null
+            : SnackBarAction(
+                label: actionLabel,
+                // A primitive the design references directly here: the
+                // action sits on Material's dark snack bar ground, where no
+                // semantic token applies.
+                textColor: AppColors.primary200,
+                onPressed: onActionPressed,
+              ),
+      ),
+    );
   }
 }

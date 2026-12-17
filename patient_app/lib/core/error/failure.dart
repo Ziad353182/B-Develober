@@ -40,3 +40,20 @@ sealed class Failure with _$Failure {
   /// Fallback for errors that could not be classified.
   const factory Failure.unexpected({String? debugMessage}) = UnexpectedFailure;
 }
+
+/// The fields that only some cases carry, read without a `switch`.
+extension FailureDetails on Failure {
+  /// Whether offering the user a retry makes sense.
+  ///
+  /// A connection problem or a 5xx may succeed on a second attempt. A rejected
+  /// payload or an expired session will not.
+  bool get isRetryable => switch (this) {
+    NetworkFailure() || TimeoutFailure() => true,
+    ServerFailure(:final statusCode) => statusCode == null || statusCode >= 500,
+    UnauthorizedFailure() ||
+    ForbiddenFailure() ||
+    ValidationFailure() ||
+    CacheFailure() => false,
+    UnexpectedFailure() => true,
+  };
+}

@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pharmacist_app/app/di/service_locator.dart';
 import 'package:pharmacist_app/core/error/failure.dart';
+import 'package:pharmacist_app/core/localization/app_localization_config.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
 import 'package:pharmacist_app/core/result/result.dart';
+import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
 import 'package:pharmacist_app/features/warehouse/data/mock_warehouse_repository.dart';
 import 'package:pharmacist_app/features/warehouse/domain/warehouse.dart';
 import 'package:pharmacist_app/features/warehouse/domain/warehouse_repository.dart';
@@ -144,6 +147,8 @@ void main() {
     registerWarehouseModule();
   }
 
+  setUpAll(loadAppFonts);
+
   setUp(() async {
     backToPaymentTapCount = 0;
     await resetDependencies();
@@ -172,11 +177,34 @@ void main() {
     await tester.pumpAndSettle();
 
     final nameRect = tester.getRect(find.text('مخزن النور الطبي'));
-    final badgeRect = tester.getRect(find.text('الآجل غير مفعّل'));
+    final badgeRect = tester.getRect(find.byType(AppStatusPill));
     expect(
       badgeRect.top < nameRect.bottom && nameRect.top < badgeRect.bottom,
       isTrue,
     );
+  });
+
+  testWidgets('english summary badge is not truncated at 375', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(375, 812);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      testHarness(
+        CreditRequestPage(
+          warehouseId: MockWarehouseRepository.primaryWarehouseId,
+          onBackToPayment: () {},
+        ),
+        locale: AppLocalizationConfig.english,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final l10n = await loadLocalizations(AppLocalizationConfig.english);
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.text(l10n.creditBadgeNotActivatedSummary),
+    );
+    expect(paragraph.didExceedMaxLines, isFalse);
   });
 
   testWidgets('shows the warehouse summary, notes field and info box', (
@@ -202,6 +230,15 @@ void main() {
 
     expect(find.text('إرسال طلب التفعيل'), findsOneWidget);
     expect(find.text('رجوع للدفع'), findsOneWidget);
+  });
+
+  testWidgets('keeps the chevron back glyph from its own header', (
+    tester,
+  ) async {
+    await pumpCreditPage(tester);
+
+    expect(findAppIcon(AppIcons.back), findsOneWidget);
+    expect(findAppIcon(AppIcons.backArrow), findsNothing);
   });
 
   testWidgets('sending shows the success view and reports back to payment', (
@@ -318,39 +355,48 @@ void main() {
     ]);
   });
 
-  testWidgets('success view shows its illustration fading and rising', (
+  testWidgets('success view matches the export: illustration, 64 gap', (
     tester,
   ) async {
     await pumpCreditPage(tester);
 
     await tester.enterText(find.byType(TextField).first, 'أحتاج آجل 30 يوم');
     await tester.tap(find.text('إرسال طلب التفعيل'));
-    await tester.pump();
-
-    final illustration = find.byKey(
-      const ValueKey('creditIllustrationSuccess'),
-    );
-    expect(illustration, findsOneWidget);
-    final image = tester.widget<Image>(
-      find.descendant(of: illustration, matching: find.byType(Image)),
-    );
-    expect(
-      (image.image as AssetImage).assetName,
-      'assets/illustrations/credit_request_success.png',
-    );
-    expect(image.semanticLabel, isNotNull);
-
-    final opacityFinder = find.descendant(
-      of: illustration,
-      matching: find.byType(Opacity),
-    );
-    expect(tester.widget<Opacity>(opacityFinder).opacity, lessThan(1));
-
     await tester.pumpAndSettle();
-    expect(tester.widget<Opacity>(opacityFinder).opacity, 1);
+
+    final illustration = find.byType(Image);
+    expect(illustration, findsOneWidget);
+    expect(tester.getSize(illustration), const Size(200, 158));
+    expect(
+      tester.getRect(find.text('تم إرسال طلب الشراء الآجل')).top -
+          tester.getRect(illustration).bottom,
+      AppSpacing.md,
+    );
+    expect(find.text('إلغاء'), findsNothing);
+
+    final title = tester.widget<Text>(find.text('تم إرسال طلب الشراء الآجل'));
+    expect(title.style?.fontSize, AppTypography.headingSmall.fontSize);
+    expect(title.style?.fontWeight, AppTypography.headingSmall.fontWeight);
+    expect(title.style?.height, AppTypography.headingSmall.height);
+
+    final message = tester.getRect(
+      find.text(
+        'هنبلغك أول ما المخزن يرد على طلبك، لحد وقتها تقدر تكمل الطلب نقدًا.',
+      ),
+    );
+    final button = tester.getRect(
+      find.ancestor(
+        of: find.text('العودة للدفع'),
+        matching: find.byType(AppButton),
+      ),
+    );
+    expect(button.top - message.bottom, AppSpacing.xxxxxl);
+    expect(button.height, AppDimensions.buttonHeightLarge);
   });
 
-  testWidgets('error view shows the failure illustration', (tester) async {
+  testWidgets('error view matches the export: illustration, small cancel', (
+    tester,
+  ) async {
     final fake = _FakeWarehouseRepository(
       warehouse: const Warehouse(
         id: 'wh-fail',
@@ -370,55 +416,70 @@ void main() {
     await tester.tap(find.text('إرسال طلب التفعيل'));
     await tester.pumpAndSettle();
 
-    final illustration = find.byKey(
-      const ValueKey('creditIllustrationFailure'),
-    );
+    final illustration = find.byType(Image);
     expect(illustration, findsOneWidget);
-    final image = tester.widget<Image>(
-      find.descendant(of: illustration, matching: find.byType(Image)),
-    );
+    expect(tester.getSize(illustration), const Size(200, 158));
     expect(
-      (image.image as AssetImage).assetName,
-      'assets/illustrations/credit_request_failure.png',
+      tester.getRect(find.text('فشل ارسال الطلب')).top -
+          tester.getRect(illustration).bottom,
+      AppSpacing.md,
     );
-    expect(image.semanticLabel, isNotNull);
+
+    final title = tester.widget<Text>(find.text('فشل ارسال الطلب'));
+    expect(title.style?.fontSize, AppTypography.headingSmall.fontSize);
+    expect(title.style?.fontWeight, AppTypography.headingSmall.fontWeight);
+    expect(title.style?.height, AppTypography.headingSmall.height);
+
+    final message = tester.getRect(
+      find.text('حصلت مشكلة أثناء إرسال طلبك للمخزن. جرّب تاني.'),
+    );
+    final retry = tester.getRect(
+      find.ancestor(
+        of: find.text('اعادة المحاولة'),
+        matching: find.byType(AppButton),
+      ),
+    );
+    expect(retry.top - message.bottom, AppSpacing.xxxxxl);
+
+    final cancelFinder = find.ancestor(
+      of: find.text('إلغاء'),
+      matching: find.byType(AppButton),
+    );
+    expect(tester.widget<AppButton>(cancelFinder).size, AppButtonSize.small);
+    expect(
+      tester.getRect(cancelFinder).height,
+      greaterThanOrEqualTo(AppSpacing.xxxxl),
+    );
+    expect(tester.getRect(cancelFinder).top - retry.bottom, AppSpacing.xxl);
   });
 
-  testWidgets('reduced motion shows the illustration without animating', (
+  testWidgets('form info notice keeps the measured 70dp box at 375', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(390, 1100);
+    tester.view.physicalSize = const Size(375, 1100);
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
     await tester.pumpWidget(
       testHarness(
-        Builder(
-          builder: (context) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(disableAnimations: true),
-            child: CreditRequestPage(
-              warehouseId: MockWarehouseRepository.primaryWarehouseId,
-              onBackToPayment: () {},
-            ),
-          ),
+        CreditRequestPage(
+          warehouseId: MockWarehouseRepository.primaryWarehouseId,
+          onBackToPayment: () {},
         ),
       ),
     );
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextField).first, 'أحتاج آجل 30 يوم');
-    await tester.tap(find.text('إرسال طلب التفعيل'));
-    await tester.pump();
-
-    final illustration = find.byKey(
-      const ValueKey('creditIllustrationSuccess'),
-    );
-    final opacityFinder = find.descendant(
-      of: illustration,
-      matching: find.byType(Opacity),
-    );
-    expect(tester.widget<Opacity>(opacityFinder).opacity, 1);
+    final notice = find
+        .ancestor(
+          of: find.textContaining('هيتبعت طلبك'),
+          matching: find.byType(Container),
+        )
+        .first;
+    final noticeRect = tester.getRect(notice);
+    expect(noticeRect.width, 343);
+    expect(noticeRect.height, 70);
   });
 
   testWidgets('cancel after a failure returns to the form with the note', (

@@ -88,7 +88,7 @@ class AppStatusPill extends StatelessWidget {
         : AppTypography.captionMedium;
 
     return Container(
-      height: height,
+      constraints: BoxConstraints(minHeight: height),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
       decoration: BoxDecoration(
         color: palette.background,

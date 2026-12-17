@@ -78,8 +78,8 @@ final class WarehouseProduct extends Equatable {
 ///
 /// The seam real promo data will arrive through: the repository supplies
 /// these with the details, and the carousel renders whatever it is given.
-/// A null [imageUrl] renders the design-system placeholder, which is how
-/// placeholder promos look until real artwork lands.
+/// [imageUrl] is a backend URL or a bundled `asset://` test asset; a null
+/// value renders the design-system placeholder.
 final class WarehousePromo extends Equatable {
   const WarehousePromo({required this.id, this.imageUrl, this.semanticLabel});
 

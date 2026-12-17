@@ -3,6 +3,7 @@ import '../../../../core/result/result.dart';
 import '../domain/warehouse.dart';
 import '../domain/warehouse_repository.dart';
 import '../domain/warehouse_rules.dart';
+import 'warehouse_test_images.dart';
 
 /// Deterministic in-memory repository with realistic Arabic sample data.
 /// No randomness and no network.
@@ -143,17 +144,17 @@ final class MockWarehouseRepository implements WarehouseRepository {
     };
   }
 
-  /// Placeholder promos for the primary warehouse: four banners with no
-  /// artwork yet, behind the same seam real promo data will use.
-  static const Map<String, List<WarehousePromo>> _promotions =
-      <String, List<WarehousePromo>>{
-        primaryWarehouseId: <WarehousePromo>[
-          WarehousePromo(id: 'promo-001'),
-          WarehousePromo(id: 'promo-002'),
-          WarehousePromo(id: 'promo-003'),
-          WarehousePromo(id: 'promo-004'),
-        ],
-      };
+  /// Promos for the primary warehouse: generated test banners behind the same
+  /// seam real promo data will use.
+  static const Map<String, List<WarehousePromo>>
+  _promotions = <String, List<WarehousePromo>>{
+    primaryWarehouseId: <WarehousePromo>[
+      WarehousePromo(id: 'promo-001', imageUrl: WarehouseTestImages.promo01),
+      WarehousePromo(id: 'promo-002', imageUrl: WarehouseTestImages.promo02),
+      WarehousePromo(id: 'promo-003', imageUrl: WarehouseTestImages.promo03),
+      WarehousePromo(id: 'promo-004', imageUrl: WarehouseTestImages.promo04),
+    ],
+  };
 
   Map<String, List<WarehouseProduct>> _seedProducts() {
     return <String, List<WarehouseProduct>>{
@@ -165,7 +166,7 @@ final class MockWarehouseRepository implements WarehouseRepository {
           pricePerPack: 45,
           discountPercent: 0,
           stockPacks: 120,
-          imageUrl: 'https://example.invalid/products/prod-001.jpg',
+          imageUrl: WarehouseTestImages.product01,
         ),
         const WarehouseProduct(
           id: 'prod-002',
@@ -182,7 +183,7 @@ final class MockWarehouseRepository implements WarehouseRepository {
           pricePerPack: 120,
           discountPercent: 12.5,
           stockPacks: 45,
-          imageUrl: 'https://example.invalid/products/prod-003.jpg',
+          imageUrl: WarehouseTestImages.product02,
         ),
         const WarehouseProduct(
           id: 'prod-004',
@@ -230,7 +231,7 @@ final class MockWarehouseRepository implements WarehouseRepository {
           pricePerPack: 210,
           discountPercent: 25,
           stockPacks: 18,
-          imageUrl: 'https://example.invalid/products/prod-009.jpg',
+          imageUrl: WarehouseTestImages.product03,
         ),
       ],
       activeWarehouseId: <WarehouseProduct>[

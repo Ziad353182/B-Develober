@@ -4,6 +4,8 @@
 // Hive cache and the repository implementation stay behind `src/` imports,
 // the same way the kit's own example wires them.
 
+import 'dart:ui';
+
 import 'package:flutter_notification_kit/flutter_notification_kit.dart';
 import 'package:flutter_notification_kit/src/core/local_notification_service.dart';
 import 'package:flutter_notification_kit/src/data/datasources/notification_local_data_source.dart';
@@ -12,6 +14,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../app/di/service_locator.dart';
+import '../../core/localization/app_localization_config.dart';
 import '../../core/logging/app_logger.dart';
 import 'data/in_memory_notification_local_data_source.dart';
 import 'data/mock_notification_remote_data_source.dart';
@@ -54,7 +57,13 @@ Future<void> registerNotificationsModule({
     return;
   }
 
-  final config = NotificationTypeRegistry.kitConfig();
+  // The patient app has no in-app language switch: the device language, run
+  // through the same resolution the app uses, decides the channel text.
+  final locale = AppLocalizationConfig.resolve(
+    PlatformDispatcher.instance.locale,
+    AppLocalizationConfig.supportedLocales,
+  );
+  final config = NotificationTypeRegistry.kitConfig(locale: locale);
   final NotificationLogger logger = serviceLocator.isRegistered<AppLogger>()
       ? AppLoggerNotificationLogger(serviceLocator<AppLogger>())
       : const NoopNotificationLogger();

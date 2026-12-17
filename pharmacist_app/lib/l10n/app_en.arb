@@ -258,6 +258,24 @@
       }
     }
   },
+  "requestHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@requestHoursAgo": {
+    "description": "How long ago a request arrived, on its card, once over an hour has passed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@requestDaysAgo": {
+    "description": "How long ago a request arrived, on its card, once over a day has passed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "requestCountdownBadge": "{remaining} min left",
   "@requestCountdownBadge": {
     "description": "Countdown badge on a new request card, remaining response time as minutes:seconds",
@@ -413,13 +431,37 @@
   "notificationsTitle": "Notifications",
   "notificationsEmptyTitle": "No notifications yet",
   "notificationsEmptyMessage": "Updates about your orders or account will appear here.",
-  "notificationsUnreadLabel": "You have {count} unread notifications",
-  "@notificationsUnreadLabel": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
+  "notificationsFilterAll": "All",
+  "@notificationsFilterAll": {
+    "description": "Filter chip label that shows every notification in the inbox"
+  },
+  "notificationsFilterUnread": "Unread",
+  "@notificationsFilterUnread": {
+    "description": "Filter chip label that shows only unread notifications"
+  },
+  "notificationsFilterRead": "Read",
+  "@notificationsFilterRead": {
+    "description": "Filter chip label that shows only read notifications"
+  },
+  "notificationsFilterLabel": "Filter notifications",
+  "@notificationsFilterLabel": {
+    "description": "Accessibility label for the row of inbox filter chips"
+  },
+  "notificationsEmptyUnreadTitle": "No unread notifications",
+  "@notificationsEmptyUnreadTitle": {
+    "description": "Empty state title when the Unread filter has no notifications"
+  },
+  "notificationsEmptyUnreadMessage": "You're all caught up. New updates will appear here.",
+  "@notificationsEmptyUnreadMessage": {
+    "description": "Empty state message when the Unread filter has no notifications"
+  },
+  "notificationsEmptyReadTitle": "No read notifications",
+  "@notificationsEmptyReadTitle": {
+    "description": "Empty state title when the Read filter has no notifications"
+  },
+  "notificationsEmptyReadMessage": "Notifications you open will appear here.",
+  "@notificationsEmptyReadMessage": {
+    "description": "Empty state message when the Read filter has no notifications"
   },
   "notificationsPermissionTitle": "App notifications",
   "notificationsPermissionMessage": "Turn on app notifications so order updates and important messages reach you in time.",
@@ -427,6 +469,46 @@
   "notificationsStaleMessage": "Showing saved notifications. Check your connection and try again.",
   "@notificationsStaleMessage": {
     "description": "Shown above the inbox when the list comes from the saved cache because the connection failed"
+  },
+  "notificationsLoadErrorMessage": "Could not load notifications.",
+  "@notificationsLoadErrorMessage": {
+    "description": "Shown in the inbox error state when loading notifications fails"
+  },
+  "notificationsMarkReadErrorMessage": "Could not mark the notification as read.",
+  "@notificationsMarkReadErrorMessage": {
+    "description": "Shown above the inbox when marking a notification as read fails"
+  },
+  "notificationsSkeletonBody": "A new message just arrived. Open it to read the full details and reply while you can.",
+  "@notificationsSkeletonBody": {
+    "description": "Placeholder notification body shown while the inbox loads"
+  },
+  "notificationsToday": "Today",
+  "notificationsYesterday": "Yesterday",
+  "notificationsJustNow": "Just now",
+  "notificationsUnreadMarker": "Unread",
+  "notificationsMinutesAgo": "{count, plural, =1{1 min ago} other{{count} min ago}}",
+  "@notificationsMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@notificationsHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@notificationsDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "registrationTitle": "Register a new pharmacy",
   "@registrationTitle": {
@@ -600,5 +682,29 @@
       }
     }
   },
-  "authRecoverySentIllustration": "An illustration showing a password recovery request was received"
+  "authRecoverySentIllustration": "An illustration showing a password recovery request was received",
+  "notificationsChannelOrdersName": "Orders",
+  "@notificationsChannelOrdersName": {
+    "description": "Name of the Android notification channel for prescription orders"
+  },
+  "notificationsChannelOrdersDescription": "Prescription request updates and replies",
+  "@notificationsChannelOrdersDescription": {
+    "description": "Description of the Android notification channel for prescription orders"
+  },
+  "notificationsChannelOffersName": "Offers & prices",
+  "@notificationsChannelOffersName": {
+    "description": "Name of the Android notification channel for offers and prices"
+  },
+  "notificationsChannelOffersDescription": "Price changes, available products and offers",
+  "@notificationsChannelOffersDescription": {
+    "description": "Description of the Android notification channel for offers and prices"
+  },
+  "notificationsChannelAlertsName": "Account alerts",
+  "@notificationsChannelAlertsName": {
+    "description": "Name of the Android notification channel for account and system alerts"
+  },
+  "notificationsChannelAlertsDescription": "Account status and system alerts",
+  "@notificationsChannelAlertsDescription": {
+    "description": "Description of the Android notification channel for account and system alerts"
+  }
 }

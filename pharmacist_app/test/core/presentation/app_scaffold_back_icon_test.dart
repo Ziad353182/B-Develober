@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pharmacist_app/core/localization/app_localization_config.dart';
 import 'package:pharmacist_app/core/presentation/widgets/widgets.dart';
+import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
 
 import '../../support/test_harness.dart';
 
@@ -13,6 +14,7 @@ void main() {
     double width, {
     required Locale locale,
     required String title,
+    AppIconData? backIcon,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = Size(width, 700);
@@ -26,7 +28,13 @@ void main() {
           onGenerateInitialRoutes: (state, name) => <Route<dynamic>>[
             MaterialPageRoute<void>(builder: (_) => const Text('root')),
             MaterialPageRoute<void>(
-              builder: (_) => AppScaffold(title: title, body: const Text('b')),
+              builder: (_) => backIcon == null
+                  ? AppScaffold(title: title, body: const Text('b'))
+                  : AppScaffold(
+                      title: title,
+                      backIcon: backIcon,
+                      body: const Text('b'),
+                    ),
             ),
           ],
         ),
@@ -46,14 +54,15 @@ void main() {
       (AppLocalizationConfig.arabic, 'عنوان', true),
       (const Locale('en'), 'Title', false),
     ]) {
-      testWidgets('back caret is 22 in the 38 tile at width $width '
+      testWidgets('back arrow is 24 in the 38 tile at width $width '
           '(${rtl ? 'RTL' : 'LTR'})', (tester) async {
         await pumpHeader(tester, width, locale: locale, title: title);
 
-        // The reference caret glyph is 15 tall; its extent is 176 of the
-        // 256 box, so the box is 22 and the glyph stays 8x15. The tile is
+        expect(findAppIcon(AppIcons.backArrow), findsOneWidget);
+        // The exported stem arrow is 18 wide and 15 tall in its 24 box, so
+        // the box is 24 and the glyph stays at the design size. The tile is
         // 38 by owner visual choice; the reference measured 44.
-        expect(tester.getSize(find.byType(AppIcon).first), const Size(22, 22));
+        expect(tester.getSize(find.byType(AppIcon).first), const Size(24, 24));
         expect(tester.getSize(tile()), const Size(38, 38));
         expect(tester.getSize(find.byType(AppIconButton)).height, 48);
 
@@ -67,4 +76,17 @@ void main() {
       });
     }
   }
+
+  testWidgets('a screen can request the chevron back glyph', (tester) async {
+    await pumpHeader(
+      tester,
+      375,
+      locale: AppLocalizationConfig.arabic,
+      title: 'عنوان',
+      backIcon: AppIcons.back,
+    );
+
+    expect(findAppIcon(AppIcons.back), findsOneWidget);
+    expect(findAppIcon(AppIcons.backArrow), findsNothing);
+  });
 }

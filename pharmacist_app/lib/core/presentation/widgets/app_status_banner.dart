@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/context_extensions.dart';
 import '../../theme/tokens/tokens.dart';
+import 'app_icon_button.dart';
 import 'app_status_pill.dart';
 import 'media/app_animated_status_icon.dart';
-import 'media/app_icon.dart';
 
 /// An inline notice above or inside a screen's content.
 ///
@@ -89,14 +89,33 @@ class AppStatusBanner extends StatelessWidget {
                   ),
                   if (actionLabel != null) ...<Widget>[
                     const SizedBox(height: AppSpacing.xxs),
-                    GestureDetector(
+                    Semantics(
+                      container: true,
+                      button: true,
+                      label: actionLabel,
                       onTap: onActionPressed,
-                      child: Text(
-                        actionLabel!,
-                        style: AppTypography.captionSemiBold.copyWith(
-                          color: palette.base,
-                          decoration: TextDecoration.underline,
-                          decorationColor: palette.base,
+                      child: ExcludeSemantics(
+                        child: InkWell(
+                          onTap: onActionPressed,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minWidth: AppDimensions.minTapTarget,
+                              minHeight: AppDimensions.minTapTarget,
+                            ),
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              widthFactor: 1,
+                              heightFactor: 1,
+                              child: Text(
+                                actionLabel!,
+                                style: AppTypography.captionSemiBold.copyWith(
+                                  color: palette.base,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: palette.base,
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -105,16 +124,13 @@ class AppStatusBanner extends StatelessWidget {
               ),
             ),
             if (onDismiss != null)
-              GestureDetector(
-                onTap: onDismiss,
-                child: Tooltip(
-                  message: l10n.actionClose,
-                  child: AppIcon(
-                    AppIcons.close,
-                    size: AppDimensions.iconXs,
-                    color: palette.foreground,
-                  ),
-                ),
+              AppIconButton(
+                icon: AppIcons.close,
+                tooltip: l10n.actionClose,
+                onPressed: onDismiss,
+                iconSize: AppDimensions.iconXs,
+                iconColor: palette.foreground,
+                tileSize: AppDimensions.iconXs,
               ),
           ],
         ),

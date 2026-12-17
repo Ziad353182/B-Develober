@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_notification_kit/flutter_notification_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pharmacist_app/features/notifications/domain/notification_type_registry.dart';
@@ -59,6 +61,27 @@ void main() {
           reason: channel.id,
         );
       }
+    });
+
+    test('channel text follows the app language', () {
+      final ar = NotificationTypeRegistry.kitConfig();
+      final en = NotificationTypeRegistry.kitConfig(locale: const Locale('en'));
+
+      final arOrders = ar.channelById(NotificationTypeRegistry.ordersChannelId);
+      final enOrders = en.channelById(NotificationTypeRegistry.ordersChannelId);
+      final arOffers = ar.channelById(NotificationTypeRegistry.offersChannelId);
+      final enOffers = en.channelById(NotificationTypeRegistry.offersChannelId);
+      final arAlerts = ar.channelById(NotificationTypeRegistry.alertsChannelId);
+      final enAlerts = en.channelById(NotificationTypeRegistry.alertsChannelId);
+
+      expect(arOrders?.name, 'الطلبات');
+      expect(arOrders?.description, 'تحديثات طلبات الروشتات والردود');
+      expect(enOrders?.name, 'Orders');
+      expect(enOrders?.description, 'Prescription request updates and replies');
+      expect(arOffers?.name, 'العروض والأسعار');
+      expect(enOffers?.name, 'Offers & prices');
+      expect(arAlerts?.name, 'تنبيهات الحساب');
+      expect(enAlerts?.name, 'Account alerts');
     });
 
     test('retention is configurable', () {

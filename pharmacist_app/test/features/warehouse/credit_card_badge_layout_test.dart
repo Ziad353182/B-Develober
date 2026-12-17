@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pharmacist_app/app/di/service_locator.dart';
@@ -12,6 +13,8 @@ import '../../support/test_harness.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUpAll(loadAppFonts);
+
   setUp(() async {
     await resetDependencies();
     registerWarehouseModule();
@@ -25,6 +28,7 @@ void main() {
     WidgetTester tester,
     double width, {
     double textScale = 1,
+    Locale locale = AppLocalizationConfig.arabic,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = Size(width, 2400);
@@ -37,6 +41,7 @@ void main() {
           warehouseId: MockWarehouseRepository.primaryWarehouseId,
           onRequestCredit: () async {},
         ),
+        locale: locale,
         textScaleFactor: textScale,
       ),
     );
@@ -76,6 +81,17 @@ void main() {
   testWidgets('no overflow at 360 and scale 1.3', (tester) async {
     await pumpAt(tester, 360, textScale: 1.3);
 
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('english credit badge is not truncated at 375', (tester) async {
+    await pumpAt(tester, 375, locale: AppLocalizationConfig.english);
+
+    final l10n = await loadLocalizations(AppLocalizationConfig.english);
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.text(l10n.creditNotActivatedForPharmacy),
+    );
+    expect(paragraph.didExceedMaxLines, isFalse);
     expect(tester.takeException(), isNull);
   });
 }

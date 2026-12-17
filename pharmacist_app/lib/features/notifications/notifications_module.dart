@@ -12,6 +12,8 @@ import 'package:hive_ce/hive.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../app/di/service_locator.dart';
+import '../../core/localization/app_localization_config.dart';
+import '../../core/localization/locale_controller.dart';
 import '../../core/logging/app_logger.dart';
 import 'data/in_memory_notification_local_data_source.dart';
 import 'data/mock_notification_remote_data_source.dart';
@@ -54,7 +56,12 @@ Future<void> registerNotificationsModule({
     return;
   }
 
-  final config = NotificationTypeRegistry.kitConfig();
+  // The composition root restores the language before feature modules run,
+  // so the channels are created in the language the app opens in.
+  final locale = serviceLocator.isRegistered<LocaleController>()
+      ? serviceLocator<LocaleController>().state
+      : AppLocalizationConfig.fallbackLocale;
+  final config = NotificationTypeRegistry.kitConfig(locale: locale);
   final NotificationLogger logger = serviceLocator.isRegistered<AppLogger>()
       ? AppLoggerNotificationLogger(serviceLocator<AppLogger>())
       : const NoopNotificationLogger();

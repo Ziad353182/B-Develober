@@ -73,11 +73,6 @@ abstract final class AppDimensions {
   /// device; the reference ring measured 44.
   static const double headerBackTileSize = 38;
 
-  /// Box for the header back caret: the drawn glyph is 15 tall, and the
-  /// caret's own extent is 176 of its 256 box, so 22 of box lands the glyph
-  /// on 15 (8 wide).
-  static const double headerBackIconSize = 22;
-
   /// Illustration-scale glyph, used by empty and error states.
   static const double iconXl = 48;
 

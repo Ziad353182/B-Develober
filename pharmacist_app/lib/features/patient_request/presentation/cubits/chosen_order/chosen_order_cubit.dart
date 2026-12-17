@@ -31,28 +31,36 @@ class ChosenOrderCubit extends Cubit<ChosenOrderState> {
     if (isClosed || sequence != _loadSequence) {
       return;
     }
-    final order = orderResult.valueOrNull;
+    final order = orderResult.fold<ChosenOrder?>(
+      onSuccess: (value) => value,
+      onFailure: (failure) {
+        _logger?.warning(
+          'chosen order load failed (request: $requestId)',
+          error: failure,
+        );
+        emit(ChosenOrderError(failure: failure, requestId: requestId));
+        return null;
+      },
+    );
     if (order == null) {
-      final failure = orderResult.failureOrNull!;
-      _logger?.warning(
-        'chosen order load failed (request: $requestId)',
-        error: failure,
-      );
-      emit(ChosenOrderError(failure: failure, requestId: requestId));
       return;
     }
     final chatResult = await _repository.fetchChatMessages(requestId);
     if (isClosed || sequence != _loadSequence) {
       return;
     }
-    final messages = chatResult.valueOrNull;
+    final messages = chatResult.fold<List<ChatMessage>?>(
+      onSuccess: (value) => value,
+      onFailure: (failure) {
+        _logger?.warning(
+          'chosen order chat load failed (request: $requestId)',
+          error: failure,
+        );
+        emit(ChosenOrderError(failure: failure, requestId: requestId));
+        return null;
+      },
+    );
     if (messages == null) {
-      final failure = chatResult.failureOrNull!;
-      _logger?.warning(
-        'chosen order chat load failed (request: $requestId)',
-        error: failure,
-      );
-      emit(ChosenOrderError(failure: failure, requestId: requestId));
       return;
     }
     emit(ChosenOrderLoaded(order: order, messages: messages));
@@ -70,6 +78,7 @@ class ChosenOrderCubit extends Cubit<ChosenOrderState> {
     if (current is! ChosenOrderLoaded) {
       return;
     }
+    _clearActionFailure(current);
     final next = OrderProgressionRule.nextStatus(current.order.currentStatus);
     if (next == null) {
       _logger?.warning(
@@ -101,6 +110,7 @@ class ChosenOrderCubit extends Cubit<ChosenOrderState> {
     if (current is! ChosenOrderLoaded || requestId == null) {
       return;
     }
+    _clearActionFailure(current);
     // Refused here, before any repository call: the cubit is the only
     // caller path the page has, so the one-step rule cannot depend on
     // whichever repository implementation is registered.
@@ -171,6 +181,7 @@ class ChosenOrderCubit extends Cubit<ChosenOrderState> {
     if (current is! ChosenOrderLoaded || requestId == null) {
       return false;
     }
+    _clearActionFailure(current);
     _actionInFlight = true;
     try {
       final result = await _repository.sendChatMessage(requestId, body.trim());
@@ -207,5 +218,14 @@ class ChosenOrderCubit extends Cubit<ChosenOrderState> {
     } finally {
       _actionInFlight = false;
     }
+  }
+
+  /// Drops the previous action's failure before a new attempt, so a repeated
+  /// identical failure is a state change the page can announce again.
+  void _clearActionFailure(ChosenOrderLoaded current) {
+    if (current.actionFailure == null) {
+      return;
+    }
+    emit(ChosenOrderLoaded(order: current.order, messages: current.messages));
   }
 }

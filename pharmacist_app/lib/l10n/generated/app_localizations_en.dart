@@ -203,6 +203,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String requestHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String requestCountdownBadge(String remaining) {
     return '$remaining min left';
   }
@@ -495,9 +517,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Updates about your orders or account will appear here.';
 
   @override
-  String notificationsUnreadLabel(String count) {
-    return 'You have $count unread notifications';
-  }
+  String get notificationsFilterAll => 'All';
+
+  @override
+  String get notificationsFilterUnread => 'Unread';
+
+  @override
+  String get notificationsFilterRead => 'Read';
+
+  @override
+  String get notificationsFilterLabel => 'Filter notifications';
+
+  @override
+  String get notificationsEmptyUnreadTitle => 'No unread notifications';
+
+  @override
+  String get notificationsEmptyUnreadMessage =>
+      'You\'re all caught up. New updates will appear here.';
+
+  @override
+  String get notificationsEmptyReadTitle => 'No read notifications';
+
+  @override
+  String get notificationsEmptyReadMessage =>
+      'Notifications you open will appear here.';
 
   @override
   String get notificationsPermissionTitle => 'App notifications';
@@ -512,6 +555,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationsStaleMessage =>
       'Showing saved notifications. Check your connection and try again.';
+
+  @override
+  String get notificationsLoadErrorMessage => 'Could not load notifications.';
+
+  @override
+  String get notificationsMarkReadErrorMessage =>
+      'Could not mark the notification as read.';
+
+  @override
+  String get notificationsSkeletonBody =>
+      'A new message just arrived. Open it to read the full details and reply while you can.';
+
+  @override
+  String get notificationsToday => 'Today';
+
+  @override
+  String get notificationsYesterday => 'Yesterday';
+
+  @override
+  String get notificationsJustNow => 'Just now';
+
+  @override
+  String get notificationsUnreadMarker => 'Unread';
+
+  @override
+  String notificationsMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count min ago',
+      one: '1 min ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get registrationTitle => 'Register a new pharmacy';
@@ -708,4 +807,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authRecoverySentIllustration =>
       'An illustration showing a password recovery request was received';
+
+  @override
+  String get notificationsChannelOrdersName => 'Orders';
+
+  @override
+  String get notificationsChannelOrdersDescription =>
+      'Prescription request updates and replies';
+
+  @override
+  String get notificationsChannelOffersName => 'Offers & prices';
+
+  @override
+  String get notificationsChannelOffersDescription =>
+      'Price changes, available products and offers';
+
+  @override
+  String get notificationsChannelAlertsName => 'Account alerts';
+
+  @override
+  String get notificationsChannelAlertsDescription =>
+      'Account status and system alerts';
 }

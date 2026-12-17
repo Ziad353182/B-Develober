@@ -81,6 +81,28 @@ void main() {
     expect(shared.difference(intentionalDuplicates), isEmpty);
   });
 
+  test('notes headings use the notes role bound to the note glyph', () {
+    expect(AppIcons.notes.assetPath, 'assets/icons/note.svg');
+  });
+
+  test('back arrow uses the exported stem arrow and mirrors in Arabic', () {
+    expect(AppIcons.backArrow.assetPath, 'assets/icons/arrow_left.svg');
+    expect(AppIcons.backArrow.isDirectional, isTrue);
+  });
+
+  test('chosen timeline seal uses the exported seal-check glyph', () {
+    expect(AppIcons.sealCheck.assetPath, 'assets/icons/seal_check.svg');
+  });
+
+  test('no role ships a download tray as an upload icon', () {
+    // A tray with a downward arrow means download. The upload glyph
+    // (tray_arrow_up) is a designer export that is not in the repo yet, so
+    // the wrong binding must not stay in the vocabulary.
+    final paths = AppIcons.all.map((icon) => icon.assetPath).toSet();
+
+    expect(paths, isNot(contains('assets/icons/tray_arrow_down.svg')));
+  });
+
   test('only the icons that point somewhere are directional', () {
     final directional = AppIcons.all
         .where((icon) => icon.isDirectional)
@@ -90,6 +112,7 @@ void main() {
     // A camera or a bell mirrored in Arabic looks like a rendering bug, so the
     // flag is deliberately narrow.
     expect(directional, <String>{
+      'assets/icons/arrow_left.svg',
       'assets/icons/caret_left.svg',
       'assets/icons/caret_right.svg',
     });

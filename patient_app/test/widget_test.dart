@@ -53,4 +53,47 @@ void main() {
       TextDirection.ltr,
     );
   });
+
+  testWidgets('splash survives narrow phones, tablet and 1.3 text scale', (
+    tester,
+  ) async {
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    const sizes = <Size>[
+      Size(320, 640),
+      Size(360, 780),
+      Size(375, 812),
+      Size(768, 1024),
+    ];
+    for (final locale in AppLocalizationConfig.supportedLocales) {
+      for (final size in sizes) {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        await tester.pumpWidget(
+          MaterialApp(
+            key: UniqueKey(),
+            locale: locale,
+            localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            supportedLocales: AppLocalizationConfig.supportedLocales,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: const TextScaler.linear(1.3)),
+              child: child!,
+            ),
+            home: const SplashPage(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: 'splash ${locale.languageCode} at $size',
+        );
+      }
+    }
+  });
 }

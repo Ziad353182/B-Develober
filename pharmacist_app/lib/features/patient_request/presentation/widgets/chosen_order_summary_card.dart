@@ -24,6 +24,7 @@ class ChosenOrderSummaryCard extends StatelessWidget {
     final colors = context.appColors;
 
     return AppCard(
+      padding: const EdgeInsets.all(AppSpacing.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -33,7 +34,7 @@ class ChosenOrderSummaryCard extends StatelessWidget {
             subtitle: AppFormatters(Localizations.localeOf(context))
                 .dateTime(order.request.createdAt),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.sm),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -43,14 +44,14 @@ class ChosenOrderSummaryCard extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       l10n.attachedPrescriptionTitle,
-                      style: AppTypography.subtitle.copyWith(
+                      style: AppTypography.captionSemiBold.copyWith(
                         color: colors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xxs),
                     Text(
                       l10n.onePrescriptionImage,
-                      style: AppTypography.captionRegular.copyWith(
+                      style: AppTypography.captionSmall.copyWith(
                         color: colors.textGrey,
                       ),
                     ),
@@ -66,7 +67,7 @@ class ChosenOrderSummaryCard extends StatelessWidget {
                         alignment: AlignmentDirectional.centerStart,
                         child: Text(
                           l10n.viewPrescriptionAction,
-                          style: AppTypography.bodySemiBold.copyWith(
+                          style: AppTypography.captionSemiBold.copyWith(
                             color: colors.textAccent,
                           ),
                         ),
@@ -78,44 +79,47 @@ class ChosenOrderSummaryCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               AppNetworkImage(
                 url: order.request.prescriptionImageUrl,
-                width: 120,
-                height: 84,
+                width: 108,
+                height: 78,
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.sm),
           Container(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
               color: colors.surfaceAccent,
               borderRadius: AppRadius.card,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    AppIcon(
-                      AppIcons.attachment,
-                      size: AppDimensions.iconSm,
-                      color: colors.iconAccent,
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    Text(
-                      l10n.notesTitle,
-                      style: AppTypography.subtitle.copyWith(
-                        color: colors.textPrimary,
-                      ),
-                    ),
-                  ],
+                AppIcon(
+                  AppIcons.notes,
+                  size: AppDimensions.iconXs,
+                  color: colors.iconAccent,
                 ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  order.request.patientNotes.isEmpty
-                      ? l10n.noNotesText
-                      : order.request.patientNotes,
-                  style: AppTypography.bodyRegular.copyWith(
-                    color: colors.textPrimary,
+                const SizedBox(width: AppSpacing.xxs),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        l10n.notesTitle,
+                        style: AppTypography.labelSmall.copyWith(
+                          color: colors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.xxs),
+                      Text(
+                        order.request.patientNotes.isEmpty
+                            ? l10n.noNotesText
+                            : order.request.patientNotes,
+                        style: AppTypography.bodyRegular.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

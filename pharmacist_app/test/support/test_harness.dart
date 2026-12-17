@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pharmacist_app/app/di/service_locator.dart';
@@ -9,6 +10,16 @@ import 'package:pharmacist_app/core/storage/secure_storage_service.dart';
 import 'package:pharmacist_app/core/theme/app_theme.dart';
 import 'package:pharmacist_app/core/theme/tokens/tokens.dart';
 import 'package:pharmacist_app/l10n/generated/app_localizations.dart';
+
+/// Loads the app's bundled ReadexPro faces so layout tests measure the real
+/// glyph widths instead of the square-glyph test font.
+Future<void> loadAppFonts() async {
+  final loader = FontLoader('ReadexPro');
+  for (final weight in <String>['Regular', 'Medium', 'SemiBold', 'Bold']) {
+    loader.addFont(rootBundle.load('assets/fonts/ReadexPro-$weight.ttf'));
+  }
+  await loader.load();
+}
 
 /// Wraps [child] in the localisation and theming the application provides.
 ///

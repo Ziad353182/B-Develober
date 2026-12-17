@@ -152,6 +152,30 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get actionRetry;
 
+  /// No description provided for @actionClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionClose;
+
+  /// No description provided for @actionLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get actionLoading;
+
+  /// No description provided for @stateErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get stateErrorTitle;
+
+  /// No description provided for @stateOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline'**
+  String get stateOfflineTitle;
+
   /// No description provided for @notificationsTitle.
   ///
   /// In en, this message translates to:
@@ -170,11 +194,95 @@ abstract class AppLocalizations {
   /// **'Updates about your orders will appear here.'**
   String get notificationsEmptyMessage;
 
-  /// No description provided for @notificationsUnreadLabel.
+  /// Filter chip label that shows every notification in the inbox
   ///
   /// In en, this message translates to:
-  /// **'You have {count} unread notifications'**
-  String notificationsUnreadLabel(String count);
+  /// **'All'**
+  String get notificationsFilterAll;
+
+  /// Filter chip label that shows only unread notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsFilterUnread;
+
+  /// Filter chip label that shows only read notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get notificationsFilterRead;
+
+  /// Accessibility label for the row of inbox filter chips
+  ///
+  /// In en, this message translates to:
+  /// **'Filter notifications'**
+  String get notificationsFilterLabel;
+
+  /// Empty state title when the Unread filter has no notifications
+  ///
+  /// In en, this message translates to:
+  /// **'No unread notifications'**
+  String get notificationsEmptyUnreadTitle;
+
+  /// Empty state message when the Unread filter has no notifications
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up. New updates will appear here.'**
+  String get notificationsEmptyUnreadMessage;
+
+  /// Empty state title when the Read filter has no notifications
+  ///
+  /// In en, this message translates to:
+  /// **'No read notifications'**
+  String get notificationsEmptyReadTitle;
+
+  /// Empty state message when the Read filter has no notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications you open will appear here.'**
+  String get notificationsEmptyReadMessage;
+
+  /// No description provided for @notificationsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get notificationsToday;
+
+  /// No description provided for @notificationsYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get notificationsYesterday;
+
+  /// No description provided for @notificationsJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get notificationsJustNow;
+
+  /// No description provided for @notificationsUnreadMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsUnreadMarker;
+
+  /// No description provided for @notificationsMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 min ago} other{{count} min ago}}'**
+  String notificationsMinutesAgo(int count);
+
+  /// No description provided for @notificationsHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String notificationsHoursAgo(int count);
+
+  /// No description provided for @notificationsDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String notificationsDaysAgo(int count);
 
   /// No description provided for @notificationsPermissionTitle.
   ///
@@ -205,6 +313,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Showing saved notifications. Check your connection and try again.'**
   String get notificationsStaleMessage;
+
+  /// Shown in the inbox error state when loading notifications fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load notifications.'**
+  String get notificationsLoadErrorMessage;
+
+  /// Shown above the inbox when marking a notification as read fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not mark the notification as read.'**
+  String get notificationsMarkReadErrorMessage;
+
+  /// Placeholder notification body shown while the inbox loads
+  ///
+  /// In en, this message translates to:
+  /// **'A new message just arrived. Open it to read the full details and reply while you can.'**
+  String get notificationsSkeletonBody;
+
+  /// Name of the Android notification channel for orders
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get notificationsChannelOrdersName;
+
+  /// Description of the Android notification channel for orders
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy replies and updates to your order status'**
+  String get notificationsChannelOrdersDescription;
+
+  /// Name of the Android notification channel for system alerts
+  ///
+  /// In en, this message translates to:
+  /// **'System alerts'**
+  String get notificationsChannelAlertsName;
+
+  /// Description of the Android notification channel for system alerts
+  ///
+  /// In en, this message translates to:
+  /// **'Important platform alerts for your account and orders'**
+  String get notificationsChannelAlertsDescription;
 }
 
 class _AppLocalizationsDelegate

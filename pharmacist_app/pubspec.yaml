@@ -149,6 +149,10 @@ flutter:
   assets:
     - assets/illustrations/credit_request_failure.png
     - assets/illustrations/credit_request_success.png
+    - assets/illustrations/notifications_empty.svg
+    - assets/illustrations/send_offer_failure.svg
+    - assets/illustrations/send_offer_success.svg
+    - assets/icons/arrow_left.svg
     - assets/icons/arrows_clockwise.svg
     - assets/icons/arrows_down_up.svg
     - assets/icons/asclepius.svg
@@ -194,6 +198,7 @@ flutter:
     - assets/icons/receipt.svg
     - assets/icons/robot.svg
     - assets/icons/scales.svg
+    - assets/icons/seal_check.svg
     - assets/icons/share_network.svg
     - assets/icons/shield_check.svg
     - assets/icons/sign_out.svg
@@ -201,7 +206,6 @@ flutter:
     - assets/icons/tag.svg
     - assets/icons/translate.svg
     - assets/icons/trash.svg
-    - assets/icons/tray_arrow_down.svg
     - assets/icons/user.svg
     - assets/icons/users.svg
     - assets/icons/warehouse.svg
@@ -210,6 +214,18 @@ flutter:
     - assets/icons/wifi_slash.svg
     - assets/icons/x.svg
     - assets/icons/x_circle.svg
+
+    # Generated placeholder artwork for warehouse product and promo image
+    # slots. Every file is visibly marked TEST; mock data points at these
+    # through `asset://` URLs until the backend supplies real images. Declared
+    # file by file for the same reason as the icons above.
+    - assets/test_images/test_promo_01.png
+    - assets/test_images/test_promo_02.png
+    - assets/test_images/test_promo_03.png
+    - assets/test_images/test_promo_04.png
+    - assets/test_images/test_product_01.png
+    - assets/test_images/test_product_02.png
+    - assets/test_images/test_product_03.png
 
     # The register flow's illustrations. `review_pending.gif` is the
     # designer's own animated artwork for the "under review" state, exported
